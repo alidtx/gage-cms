@@ -12,12 +12,17 @@ class ContactSubmissionTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_success_page_requires_a_confirmation_in_the_current_session(): void
+    {
+        $this->get('/contact/success')->assertRedirect('/contact');
+    }
+
     public function test_public_form_submission_arrives_in_dashboard_and_can_be_viewed_and_deleted(): void
     {
         $this->withoutVite()->get('/contact')->assertOk();
         $data = ['full_name' => 'Alex Smith', 'email_address' => 'alex@example.com', 'phone_number' => '12345',
             'subject' => 'Service inquiry', 'message' => "Hello\nPlease contact me."];
-        $this->post('/contact', $data)->assertSessionHasNoErrors()->assertRedirect('/contact');
+        $this->post('/contact', $data)->assertSessionHasNoErrors()->assertRedirect('/contact/success');
         $this->assertDatabaseHas('contact_submissions', $data);
         $submission = ContactSubmission::firstOrFail();
         $this->actingAs(User::factory()->create())->get('/backend/contact-submissions')

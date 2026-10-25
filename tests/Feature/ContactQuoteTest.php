@@ -35,8 +35,8 @@ class ContactQuoteTest extends TestCase
             'phone_number' => '+9601234567', 'company' => 'Island Resort', 'gage_company' => 'fire',
             'service' => 'fire', 'island' => 'Baa Atoll', 'contact_method' => 'email',
             'consent' => '1', 'message' => 'We need an inspection.',
-        ])->assertSessionHasNoErrors()->assertRedirect('/contact');
-        $this->get('/contact')->assertSee('Your enquiry has been sent to the GAGE team.');
+        ])->assertSessionHasNoErrors()->assertRedirect('/contact/success');
+        $this->get('/contact/success')->assertOk()->assertSee('your enquiry has been sent.')->assertSee('alex@example.com')->assertSee('GAGE Fire Safety');
 
         $submission = ContactSubmission::firstOrFail();
         $this->assertSame('Quote enquiry — GAGE Fire Safety', $submission->subject);

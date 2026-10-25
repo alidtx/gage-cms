@@ -8,6 +8,7 @@ use App\Models\PageContent;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ContactFormController extends Controller
@@ -20,6 +21,19 @@ class ContactFormController extends Controller
             'title' => 'Contact GAGE | Request a Quote',
             'description' => 'Contact GAGE for security, fire safety, training and technology enquiries across the Maldives.',
         ])]);
+    }
+
+    public function success(Request $request, FrontendSeo $seo): View|RedirectResponse
+    {
+        $confirmation = $request->session()->get('contact_confirmation');
+        if (! is_array($confirmation)) {
+            return to_route('contact.create');
+        }
+
+        return view('frontend.pages.form-success', [
+            'confirmation' => $confirmation,
+            'pageSeo' => $seo->forPage('form_success', ['title' => 'Enquiry Sent | GAGE']),
+        ]);
     }
 
     public function store(StoreContactSubmissionRequest $request): RedirectResponse
@@ -39,8 +53,14 @@ class ContactFormController extends Controller
                 .'Preferred contact method: '.($methods[$request->validated('contact_method')] ?? 'Phone or email')."\n"
                 .'Consent to contact and handling of details: Yes';
         }
-        ContactSubmission::create($data);
+        $submission = ContactSubmission::create($data);
+        $request->session()->put('contact_confirmation', [
+            'reference' => 'GAGE-'.str_pad((string) $submission->id, 6, '0', STR_PAD_LEFT),
+            'company' => $company ?? 'GAGE',
+            'service' => $services[$request->validated('service')] ?? 'General enquiry',
+            'email' => $submission->email_address,
+        ]);
 
-        return to_route('contact.create')->with('status', 'Thank you. Your enquiry has been sent to the GAGE team.');
+        return to_route('contact.success');
     }
 }

@@ -52,6 +52,7 @@ Route::get('/solutions', [FrontendController::class, 'solution'])->name('fronten
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::get('/contact/success', [ContactFormController::class, 'success'])->name('contact.success');
 Route::get('/contact', [ContactFormController::class, 'create'])->name('contact.create');
 Route::post('/contact', [ContactFormController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
