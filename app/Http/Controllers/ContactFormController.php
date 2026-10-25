@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactSubmissionRequest;
 use App\Models\ContactSubmission;
+use App\Models\PageContent;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use Illuminate\Http\RedirectResponse;
@@ -13,7 +14,9 @@ class ContactFormController extends Controller
 {
     public function create(FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.contact', ['heroContent' => $heroes->forPage('contact'), 'pageSeo' => $seo->forPage('contact', [
+        $pageMap = PageContent::where('page', 'contact')->where('is_active', true)->first()?->content['map'] ?? null;
+
+        return view('frontend.pages.contact', ['pageMap' => $pageMap, 'heroContent' => $heroes->forPage('contact'), 'pageSeo' => $seo->forPage('contact', [
             'title' => 'Contact GAGE | Request a Quote',
             'description' => 'Contact GAGE for security, fire safety, training and technology enquiries across the Maldives.',
         ])]);

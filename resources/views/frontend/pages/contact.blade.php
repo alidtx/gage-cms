@@ -163,24 +163,13 @@
                 </section>
             </aside>
         </div>
-        <div class="relative mt-24 h-[360px] overflow-hidden rounded-[16px] sm:h-[460px]"
-            aria-label="GAGE head office location"><img src="{{ asset('assets/contact-0.jpg') }}"
-                alt="Street map of Malé near GAGE head office" class="h-full w-full object-cover object-[70%_50%]"
-                loading="lazy">
-            <div class="absolute left-4 top-[42%] flex items-center gap-4 sm:left-1/2 sm:top-1/3"><span
-                    class="h-7 w-7 shrink-0 rounded-full border-[5px] border-white bg-black shadow-lg"></span>
-                <div class="w-[220px] rounded-xl bg-white p-5 shadow-sm sm:w-[300px]">
-                    <h2 class="!mt-0 !text-base !tracking-normal">GAGE head office</h2>
-                    <p class="mt-1 text-sm text-muted">H. Noomuraka, 1st Floor, Malé</p><a
-                        href="https://www.google.com/maps/search/?api=1&query=GAGE+Private+Limited+Male+Maldives"
-                        target="_blank" rel="noreferrer"
-                        class="mt-2 inline-flex items-center gap-2 text-sm font-bold">Get directions<svg width="24"
-                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14m-6-6 6 6-6 6" />
-                        </svg></a>
-                </div>
-            </div>
-        </div>
+        @include('frontend.components.map', [
+            'map' => $pageMap ?? [
+                'name' => 'GAGE head office',
+                'address' => 'H. Noomuraka, 1st Floor, Malé',
+                'directions_url' => 'https://www.google.com/maps/search/?api=1&query=GAGE+Private+Limited+Male+Maldives',
+                'image' => asset('assets/contact-0.jpg'),
+            ],
+        ])
     </section>
 @endsection

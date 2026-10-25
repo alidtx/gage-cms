@@ -28,6 +28,14 @@ class FrontendController extends Controller
         return view('frontend.pages.home', ['partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
     }
 
+    public function privacyPolicy(FrontendSeo $seo): View
+    {
+        return view('frontend.pages.privacy-policy', ['pageSeo' => $seo->forPage('privacy_policy', [
+            'title' => 'Privacy Policy | GAGE',
+            'description' => 'How GAGE collects, uses and protects your personal information when you use gage.com.mv.',
+        ])]);
+    }
+
     public function about(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         $page = PageContent::where('page', 'about')->where('is_active', true)->first();

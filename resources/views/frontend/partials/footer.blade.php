@@ -104,7 +104,7 @@
                 class="flex flex-col justify-between gap-4 border-t border-[#25282b] py-7 text-[10px] text-[#9aa0a7] sm:flex-row">
                 <p>© {{ date('Y') }} GAGE Private Limited. All rights reserved.</p>
                 <div class="flex gap-7">
-                    <a href="mailto:info@gage.com.mv?subject=Privacy%20policy">Privacy Policy</a>
+                    <a href="{{ route('frontend.privacy-policy') }}">Privacy Policy</a>
                     <a href="mailto:info@gage.com.mv?subject=Terms%20of%20use">Terms of Use</a>
                 </div>
             </div>

@@ -31,6 +31,7 @@ Route::get('/training/programmes', [ProgrammeController::class, 'index'])->name(
 Route::get('/training/divisions/{division:slug}', [ProgrammeController::class, 'show'])->name('frontend.programmes.show');
 Route::post('/training/divisions/{division:slug}/enquiry', [ProgrammeController::class, 'enquire'])->middleware('throttle:5,1')->name('frontend.programmes.enquire');
 
+Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacy-policy');
 Route::get('/about', [FrontendController::class, 'about'])->name('frontend.about');
 Route::get('/news', [App\Http\Controllers\Frontend\NewsController::class, 'index'])->name('frontend.news');
 Route::get('/news/{slug}/image/{type}', [App\Http\Controllers\Frontend\NewsController::class, 'image'])->name('frontend.news.image');

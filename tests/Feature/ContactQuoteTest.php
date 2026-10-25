@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ContactSubmission;
+use App\Models\PageContent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia;
@@ -11,6 +12,18 @@ use Tests\TestCase;
 class ContactQuoteTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_contact_map_uses_contact_slug_and_validates_embed_output(): void
+    {
+        $page = PageContent::factory()->create([
+            'page' => 'contact', 'is_active' => true,
+            'content' => ['map' => ['name' => 'Our office location', 'address' => 'Test address', 'embed_url' => 'https://www.google.com/maps/embed?pb=test', 'directions_url' => 'https://maps.google.com/']],
+        ]);
+        $this->get('/contact')->assertOk()->assertSee('Our office location')->assertSee('Test address')
+            ->assertSee('src="https://www.google.com/maps/embed?pb=test"', false);
+        $page->update(['content' => ['map' => ['embed_url' => 'https://evil.example/embed', 'directions_url' => 'javascript:alert(1)']]]);
+        $this->get('/contact')->assertOk()->assertDontSee('https://evil.example/embed')->assertDontSee('javascript:alert(1)');
+    }
 
     public function test_quote_is_saved_with_every_detail_and_visible_in_dashboard(): void
     {
