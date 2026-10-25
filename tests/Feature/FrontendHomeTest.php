@@ -27,6 +27,23 @@ class FrontendHomeTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
     }
 
+    public function test_solution_partner_carousel_uses_its_own_page_logos(): void
+    {
+        $page = PageContent::factory()->create([
+            'page' => 'solutions', 'is_active' => true,
+            'content' => ['partners' => [['name' => 'Home Partner', 'logo' => '/storage/pages/1/partners/home.png']]],
+        ]);
+        PageContent::factory()->create([
+            'page' => 'about', 'is_active' => true,
+            'content' => ['partners' => [['name' => 'About Partner', 'logo' => '/storage/pages/2/partners/about.png']]],
+        ]);
+        $this->get('/solutions')->assertOk()->assertSee('/storage/pages/1/partners/home.png')
+            ->assertSee('Trusted by leading resorts, banks and diplomatic missions')
+            ->assertDontSee('/storage/pages/2/partners/about.png')->assertDontSee('>Home Partner<', false);
+        $page->update(['content' => ['partners' => []]]);
+        $this->get('/solutions')->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
+    }
+
     public function test_home_renders_blade_content_and_seo_metadata(): void
     {
         $response = $this->get('/?utm_source=test');

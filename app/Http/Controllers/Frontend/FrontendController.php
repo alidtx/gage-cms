@@ -83,6 +83,8 @@ class FrontendController extends Controller
 
     public function solution(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.solution', ['heroContent' => $heroes->forPage('solution'), 'pageSeo' => $seo->forPage('solution')]);
+        $partners = PageContent::where('page', 'solutions')->where('is_active', true)->first()?->content['partners'] ?? [];
+
+        return view('frontend.pages.solution', ['partners' => $partners, 'heroContent' => $heroes->forPage('solutions'), 'pageSeo' => $seo->forPage('solutions')]);
     }
 }
