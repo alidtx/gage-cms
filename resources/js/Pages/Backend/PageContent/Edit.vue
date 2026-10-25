@@ -159,8 +159,8 @@ function showPreview() {
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.primary_cta.text" label="Primary CTA text" /><Field v-model="form.content.hero.primary_cta.href" label="Primary CTA link" /></div>
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.secondary_cta.text" label="Secondary CTA text" /><Field v-model="form.content.hero.secondary_cta.href" label="Secondary CTA link" /></div>
                                 <p class="text-xs text-gray-500">Buttons are optional. Enter a label and a link, such as /contact or https://example.com.</p>
-                                <div><p class="text-sm font-medium text-gray-700 mb-2">Hero image</p><ImageUpload v-model="form.image" :current-url="pageContent.image_url" :error="form.errors.image" helper-text="JPG, PNG, WebP or GIF, up to 5 MB" /></div>
-                                <Field v-model="form.content.hero.image_alt" label="Image description (alt text)" />
+                                <div v-if="!isHomePage"><p class="text-sm font-medium text-gray-700 mb-2">Hero image</p><ImageUpload v-model="form.image" :current-url="pageContent.image_url" :error="form.errors.image" helper-text="JPG, PNG, WebP or GIF, up to 5 MB" /></div>
+                                <Field v-if="!isHomePage" v-model="form.content.hero.image_alt" label="Image description (alt text)" />
                                 <div v-if="isHomePage" class="space-y-3">
                                     <label for="hero-video" class="block text-sm font-medium text-gray-700">Hero video (optional)</label>
                                     <video v-if="videoUrl" :src="videoUrl" controls preload="metadata" class="w-full max-h-64 rounded-xl bg-gray-900"></video>
