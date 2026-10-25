@@ -95,7 +95,7 @@
                         @checked(old('consent')) type="checkbox" name="consent" required
                         class="mt-1 h-5 w-5 shrink-0 accent-black"><span>I agree to GAGE
                         contacting me about this enquiry and to the handling of my details as described in the <a
-                            href="mailto:info@gage.com.mv?subject=Privacy%20policy"
+                            href="{{ route('frontend.privacy-policy') }}" target="_blank" rel="noopener noreferrer"
                             class="underline underline-offset-2">Privacy
                             Policy</a>.</span></label><button type="submit"
                     class="mt-7 inline-flex items-center gap-3 rounded-md bg-black px-6 py-4 text-sm font-bold text-white">Send
