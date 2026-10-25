@@ -63,7 +63,7 @@ function removeVideo() {
     if (videoInput.value) videoInput.value.value = '';
 }
 const tab = ref('hero');
-const tabs = ['hero', 'sections', 'team', 'partners', 'contact', 'maps', 'faq', 'seo', 'raw'];
+const tabs = ['hero', 'sections', 'team', 'partners', 'maps', 'faq', 'seo', 'raw'];
 const raw = ref('');
 const rawError = ref('');
 const preview = ref(false);
