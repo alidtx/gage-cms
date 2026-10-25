@@ -10,6 +10,16 @@ class FrontendHomeTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_projects_section_reads_its_key_and_case_sensitive_statistics(): void
+    {
+        PageContent::factory()->create([
+            'page' => 'home', 'is_active' => true,
+            'content' => ['sections' => [['key' => 'PROJECTS & CLIENTS', 'title' => 'Our island projects', 'subtitle' => 'Updated project summary', 'Number' => 47, 'number' => 33]]],
+        ]);
+        $this->get('/')->assertOk()->assertSee('Our island projects')->assertSee('Updated project summary')
+            ->assertSee('>47</strong>', false)->assertSee('>33</strong>', false)->assertSee('assets/map.png');
+    }
+
     public function test_home_partner_carousel_uses_home_page_logos(): void
     {
         $page = PageContent::factory()->create([

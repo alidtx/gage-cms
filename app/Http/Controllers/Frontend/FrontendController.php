@@ -23,9 +23,15 @@ class FrontendController extends Controller
 
         $entities = Entity::active()->with('media')->ordered()->get();
 
-        $partners = PageContent::where('page', 'home')->where('is_active', true)->first()?->content['partners'] ?? [];
+        $homePage = PageContent::where('page', 'home')->where('is_active', true)->first();
+        $partners = $homePage?->content['partners'] ?? [];
+        $projectsSection = collect($homePage?->content['sections'] ?? [])->first(function (array $section): bool {
+            $key = strtolower(trim(preg_replace('/[^a-zA-Z0-9]+/', '_', $section['key'] ?? ''), '_'));
 
-        return view('frontend.pages.home', ['partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
+            return $key === 'projects_clients';
+        }) ?? [];
+
+        return view('frontend.pages.home', ['projectsSection' => $projectsSection, 'partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
     }
 
     public function privacyPolicy(FrontendSeo $seo): View
