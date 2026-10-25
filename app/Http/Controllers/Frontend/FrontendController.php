@@ -23,7 +23,9 @@ class FrontendController extends Controller
 
         $entities = Entity::active()->with('media')->ordered()->get();
 
-        return view('frontend.pages.home', ['entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
+        $partners = PageContent::where('page', 'home')->where('is_active', true)->first()?->content['partners'] ?? [];
+
+        return view('frontend.pages.home', ['partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
     }
 
     public function about(Request $request, FrontendHero $heroes, FrontendSeo $seo): View

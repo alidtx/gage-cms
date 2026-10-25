@@ -11,7 +11,10 @@
         @if (!empty($heading))
             <h2 class="max-w-[800px]">{{ $heading }}</h2>
         @endif
-        <div class="brand-carousel mt-12" data-brand-carousel role="region" aria-label="{{ $label ?? 'Partner logos' }}">
+        @if (!empty($caption))
+            <p class="mb-6 text-center text-base font-bold">{{ $caption }}</p>
+        @endif
+        <div class="brand-carousel {{ $carouselClass ?? 'mt-12' }}" data-brand-carousel role="region" aria-label="{{ $label ?? 'Partner logos' }}">
             <button class="brand-carousel-arrow" type="button" data-brand-previous aria-label="Previous partners" aria-controls="{{ $trackId }}"><span aria-hidden="true">&#8592;</span></button>
             <div class="brand-carousel-track" id="{{ $trackId }}" tabindex="0" aria-label="Partner logos">
                 @foreach ($logos as $partner)

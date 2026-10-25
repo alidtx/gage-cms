@@ -5,24 +5,30 @@ document.querySelectorAll('[data-brand-carousel]').forEach(carousel => {
     const next = carousel.querySelector('[data-brand-next]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const originals = [...track.children];
-    originals.forEach(item => {
-        const clone = item.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.inert = true;
-        track.append(clone);
-    });
-    const loopWidth = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+    if (!originals.length) return;
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+    const updateControls = () => {
+        previous.disabled = maxScroll() <= 1;
+        next.disabled = maxScroll() <= 1;
+    };
+    updateControls();
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(updateControls).observe(track);
+    } else {
+        window.addEventListener('resize', updateControls);
+    }
     let position = track.scrollLeft;
     let lastTime = 0;
     let interacting = false;
     let resumeAt = 0;
-    previous.disabled = false;
-    next.disabled = false;
 
     const move = direction => {
-        const width = loopWidth();
-        if (!width) return;
-        position = (track.scrollLeft + direction * (originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap)) + width) % width;
+        const width = maxScroll();
+        if (width <= 1) return;
+        const step = originals[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).gap) || 0);
+        position = direction > 0 && track.scrollLeft >= width - 1 ? 0
+            : direction < 0 && track.scrollLeft <= 1 ? width
+            : Math.max(0, Math.min(width, track.scrollLeft + direction * step));
         track.scrollLeft = position;
         resumeAt = performance.now() + 2500;
     };
@@ -42,9 +48,9 @@ document.querySelectorAll('[data-brand-carousel]').forEach(carousel => {
         lastTime = time;
         if (!reducedMotion.matches && !document.hidden && !interacting &&
             !carousel.matches(':hover') && !carousel.contains(document.activeElement) && time >= resumeAt) {
-            const width = loopWidth();
-            if (width > 0) {
-                position = (position + elapsed * 0.03) % width;
+            const width = maxScroll();
+            if (width > 1) {
+                position = position >= width ? 0 : Math.min(width, position + elapsed * 0.03);
                 track.scrollLeft = position;
             }
         }
