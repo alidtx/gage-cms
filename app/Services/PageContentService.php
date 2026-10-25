@@ -16,14 +16,40 @@ class PageContentService
         $data['page'] = $data['slug'];
         unset($data['slug']);
         $data['content'] ??= $pageContent->content ?? [];
+        $partnerPaths = [];
+        $oldPartners = $pageContent->content['partners'] ?? [];
+        $teamPaths = [];
+        $oldTeam = $pageContent->content['team'] ?? [];
         $upload = null;
         $videoPath = null;
         $oldVideo = $pageContent->content['hero']['video_url'] ?? null;
         $previous = $pageContent->media;
         try {
-            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, $oldVideo): void {
-                $pageContent->fill(collect($data)->except(['image', 'hero_video', 'remove_hero_video'])->all())->save();
+            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, $oldVideo): void {
+                $pageContent->fill(collect($data)->except(['image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos'])->all())->save();
                 $content = $pageContent->content ?? [];
+                foreach ($data['team_photos'] ?? [] as $index => $photo) {
+                    if (! $photo instanceof UploadedFile || ! isset($content['team'][$index])) {
+                        continue;
+                    }
+                    $path = $photo->store('pages/'.$pageContent->id.'/team', 'public');
+                    if (! $path) {
+                        throw new \RuntimeException('Unable to store the team photo.');
+                    }
+                    $teamPaths[] = $path;
+                    $content['team'][$index]['image'] = '/storage/'.$path;
+                }
+                foreach ($data['partner_logos'] ?? [] as $index => $photo) {
+                    if (! $photo instanceof UploadedFile || ! isset($content['partners'][$index])) {
+                        continue;
+                    }
+                    $path = $photo->store('pages/'.$pageContent->id.'/partners', 'public');
+                    if (! $path) {
+                        throw new \RuntimeException('Unable to store the partner logo.');
+                    }
+                    $partnerPaths[] = $path;
+                    $content['partners'][$index]['logo'] = '/storage/'.$path;
+                }
                 if (($data['hero_video'] ?? null) instanceof UploadedFile) {
                     $videoPath = $data['hero_video']->store('pages/'.$pageContent->id.'/hero-videos', 'public');
                     if (! $videoPath) {
@@ -42,6 +68,8 @@ class PageContentService
                 }
             });
         } catch (Throwable $exception) {
+            Storage::disk('public')->delete($teamPaths);
+            Storage::disk('public')->delete($partnerPaths);
             if ($videoPath) {
                 Storage::disk('public')->delete($videoPath);
             }
@@ -49,6 +77,26 @@ class PageContentService
                 Storage::delete($upload->src);
             }
             throw $exception;
+        }
+
+        $currentImages = array_column($pageContent->content['team'] ?? [], 'image');
+        $teamPrefix = '/storage/pages/'.$pageContent->id.'/team/';
+        foreach (array_column($oldTeam, 'image') as $oldImage) {
+            if (is_string($oldImage) && str_starts_with($oldImage, $teamPrefix)
+                && basename($oldImage) === substr($oldImage, strlen($teamPrefix))
+                && ! in_array($oldImage, $currentImages, true)) {
+                Storage::disk('public')->delete(substr($oldImage, strlen('/storage/')));
+            }
+        }
+
+        $currentImages = array_column($pageContent->content['partners'] ?? [], 'logo');
+        $partnerPrefix = '/storage/pages/'.$pageContent->id.'/partners/';
+        foreach (array_column($oldPartners, 'logo') as $oldImage) {
+            if (is_string($oldImage) && str_starts_with($oldImage, $partnerPrefix)
+                && basename($oldImage) === substr($oldImage, strlen($partnerPrefix))
+                && ! in_array($oldImage, $currentImages, true)) {
+                Storage::disk('public')->delete(substr($oldImage, strlen('/storage/')));
+            }
         }
 
         $prefix = '/storage/pages/'.$pageContent->id.'/hero-videos/';

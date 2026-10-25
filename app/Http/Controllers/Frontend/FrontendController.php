@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Division;
 use App\Models\Entity;
 use App\Models\News;
+use App\Models\PageContent;
 use App\Models\Service;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
@@ -27,13 +28,16 @@ class FrontendController extends Controller
 
     public function about(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.about', ['heroContent' => $heroes->forPage('about'), 'pageSeo' => $seo->forPage('about')]);
+        $page = PageContent::where('page', 'about')->where('is_active', true)->first();
+
+        return view('frontend.pages.about', ['partners' => $page?->content['partners'] ?? [], 'teamMembers' => $page ? ($page->content['team'] ?? []) : null, 'heroContent' => $heroes->forPage('about'), 'pageSeo' => $seo->forPage('about')]);
     }
 
     public function gageSecurity(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-security', ['services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage_security'), 'pageSeo' => $seo->forPage('gage_security')]);
     }
+
     public function gageSecurityDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-security-detail', ['services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage-security-detail'), 'pageSeo' => $seo->forPage('gage-security-detail')]);
@@ -43,10 +47,12 @@ class FrontendController extends Controller
     {
         return view('frontend.pages.gage-fire-safety', ['services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage_fire_safety'), 'pageSeo' => $seo->forPage('gage_fire_safety')]);
     }
+
     public function gageFireSafetyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-fire-safety-detail', ['services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage-fire-safety-detail'), 'pageSeo' => $seo->forPage('gage-fire-safety-detail')]);
     }
+
     public function gageTrainingInstruction(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-training-instruction', ['divisions' => Division::where('is_published', true)->withCount(['programmes' => fn ($query) => $query->published()])->orderBy('sort_order')->orderBy('number')->get(), 'companyTheme' => 'training', 'heroContent' => $heroes->forPage('gage_training_instruction'), 'pageSeo' => $seo->forPage('gage_training_instruction')]);
@@ -56,10 +62,12 @@ class FrontendController extends Controller
     {
         return view('frontend.pages.gage-technology', ['services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage_technology'), 'pageSeo' => $seo->forPage('gage_technology')]);
     }
+
     public function gageTechnologyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-technology-details', ['services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage-technology-detail'), 'pageSeo' => $seo->forPage('gage-technology-detail')]);
     }
+
     public function gageProjectClient(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-project-client', ['heroContent' => $heroes->forPage('gage_project_client'), 'pageSeo' => $seo->forPage('gage_project_client')]);
@@ -70,6 +78,7 @@ class FrontendController extends Controller
     {
         return Service::with('media')->whereHas('entity', fn ($query) => $query->active()->whereIn('slug', [$slug, str_replace('_', '-', $slug)]))->orderBy('id')->get();
     }
+
     public function solution(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.solution', ['heroContent' => $heroes->forPage('solution'), 'pageSeo' => $seo->forPage('solution')]);

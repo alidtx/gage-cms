@@ -14,6 +14,50 @@ class PageContentTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_team_photos_upload_preserve_replace_and_validate(): void
+    {
+        Storage::fake('public');
+        $page = PageContent::factory()->create();
+        $this->actingAs(User::factory()->create());
+        $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
+        $team = [['name' => 'Ahmed', 'image' => 'https://example.com/old.jpg']];
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => $team]), 'team_photos' => [UploadedFile::fake()->image('photo.jpg')]])->assertSessionHasNoErrors();
+        $team = $page->fresh()->content['team'];
+        $path = substr($team[0]['image'], strlen('/storage/'));
+        Storage::disk('public')->assertExists($path);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => $team])])->assertSessionHasNoErrors();
+        $this->assertSame($team, $page->fresh()->content['team']);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => $team]), 'team_photos' => [UploadedFile::fake()->create('bad.txt', 10, 'text/plain')]])->assertSessionHasErrors('team_photos.0');
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => $team]), 'team_photos' => [UploadedFile::fake()->image('new.png')]])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($path);
+        $newPath = substr($page->fresh()->content['team'][0]['image'], strlen('/storage/'));
+        Storage::disk('public')->assertExists($newPath);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => []])])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($newPath);
+    }
+
+    public function test_partner_logos_upload_preserve_replace_and_validate(): void
+    {
+        Storage::fake('public');
+        $page = PageContent::factory()->create();
+        $this->actingAs(User::factory()->create());
+        $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
+        $team = [['name' => 'Ahmed', 'logo' => 'https://example.com/old.jpg']];
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => $team]), 'partner_logos' => [UploadedFile::fake()->image('photo.jpg')]])->assertSessionHasNoErrors();
+        $team = $page->fresh()->content['partners'];
+        $path = substr($team[0]['logo'], strlen('/storage/'));
+        Storage::disk('public')->assertExists($path);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => $team])])->assertSessionHasNoErrors();
+        $this->assertSame($team, $page->fresh()->content['partners']);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => $team]), 'partner_logos' => [UploadedFile::fake()->create('bad.txt', 10, 'text/plain')]])->assertSessionHasErrors('partner_logos.0');
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => $team]), 'partner_logos' => [UploadedFile::fake()->image('new.png')]])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($path);
+        $newPath = substr($page->fresh()->content['partners'][0]['logo'], strlen('/storage/'));
+        Storage::disk('public')->assertExists($newPath);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => []])])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($newPath);
+    }
+
     public function test_hero_video_upload_preservation_replacement_and_removal(): void
     {
         Storage::fake('public');

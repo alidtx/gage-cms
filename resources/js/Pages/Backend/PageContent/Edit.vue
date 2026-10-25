@@ -67,7 +67,7 @@ const tabs = ['hero', 'sections', 'team', 'partners', 'contact', 'maps', 'faq', 
 const raw = ref('');
 const rawError = ref('');
 const preview = ref(false);
-const liveJson = computed(() => JSON.stringify(form.content, null, 2));
+const liveJson = computed(() => JSON.stringify(form.content, (key, value) => key === '_photo' ? undefined : value, 2));
 function changeTab(next) {
     if (tab.value === 'raw' && next !== 'raw' && !applyJson()) return;
     if (next === 'raw') raw.value = liveJson.value;
@@ -104,7 +104,7 @@ function applyJson() {
 }
 function save() {
     if (form.processing || (tab.value === 'raw' && !applyJson())) return;
-    form.transform(data => ({ ...data, _method: 'put', content: JSON.stringify(data.content), meta: JSON.stringify(data.meta) }))
+    form.transform(data => ({ ...data, _method: 'put', partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => key === '_photo' ? undefined : value), meta: JSON.stringify(data.meta) }))
         .post(route('backend.pages.update', props.pageContent.id), {
             forceFormData: true, preserveScroll: true,
             onSuccess: () => { form.image = null; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); if (videoInput.value) videoInput.value.value = ''; form.defaults(); toast.success('Page saved.'); },
@@ -190,14 +190,14 @@ function showPreview() {
                             <template v-else-if="tab === 'team'">
                                 <div class="flex justify-between gap-4"><p class="text-sm text-gray-500">Team members for this page.</p><button type="button" @click="form.content.team.push({ name: '', role: '', bio: '', image: '', tags: [] })" class="text-sm text-blue-600">+ Add Member</button></div>
                                 <div v-for="(member, index) in form.content.team" :key="index" class="border border-gray-200 rounded-xl p-4 space-y-3">
-                                    <div class="grid sm:grid-cols-2 gap-3"><Field v-model="member.name" label="Name" /><Field v-model="member.role" label="Role" /></div><Field v-model="member.bio" label="Biography" multiline /><Field v-model="member.image" label="Photo URL" />
+                                    <div class="grid sm:grid-cols-2 gap-3"><Field v-model="member.name" label="Name" /><Field v-model="member.role" label="Role" /></div><Field v-model="member.bio" label="Biography" multiline /><div><p class="text-sm font-medium text-gray-700 mb-2">Photo</p><ImageUpload v-model="member._photo" :current-url="member.image || null" :error="form.errors[`team_photos.${index}`]" accepted-type="image/jpeg,image/png,image/webp,image/gif" helper-text="JPG, PNG, WebP or GIF, up to 5 MB. Save Changes to upload." /></div>
                                     <Field :model-value="(member.tags || []).join(', ')" @update:model-value="member.tags = $event.split(',').map(value => value.trim()).filter(Boolean)" label="Tags (comma-separated)" />
                                     <button type="button" @click="form.content.team.splice(index, 1)" class="text-sm text-red-500">Remove member</button>
                                 </div>
                             </template>
                             <template v-else-if="tab === 'partners'">
                                 <div class="flex justify-between gap-4"><p class="text-sm text-gray-500">Logos shown in the Trusted Brands section.</p><button type="button" @click="form.content.partners.push({ name: '', logo: '' })" class="text-sm text-blue-600">+ Add Partner</button></div>
-                                <div class="grid sm:grid-cols-2 gap-3"><div v-for="(partner, index) in form.content.partners" :key="index" class="border border-gray-200 rounded-xl p-4 space-y-3"><Field v-model="partner.name" label="Name" /><Field v-model="partner.logo" label="Logo URL" /><button type="button" @click="form.content.partners.splice(index, 1)" class="text-sm text-red-500">Remove partner</button></div></div>
+                                <div class="grid sm:grid-cols-2 gap-3"><div v-for="(partner, index) in form.content.partners" :key="index" class="border border-gray-200 rounded-xl p-4 space-y-3"><Field v-model="partner.name" label="Name" /><div><p class="text-sm font-medium text-gray-700 mb-2">Logo</p><ImageUpload v-model="partner._photo" :current-url="partner.logo || null" :error="form.errors[`partner_logos.${index}`]" accepted-type="image/jpeg,image/png,image/webp,image/gif" helper-text="JPG, PNG, WebP or GIF, up to 5 MB. Save Changes to upload." /></div><button type="button" @click="form.content.partners.splice(index, 1)" class="text-sm text-red-500">Remove partner</button></div></div>
                             </template>
                             <template v-else-if="tab === 'contact'">
                                 <div class="grid sm:grid-cols-2 gap-4"><Field v-model="form.content.contact.phone" label="Phone" /><Field v-model="form.content.contact.email" label="Email" type="email" /></div><Field v-model="form.content.contact.address" label="Address" multiline />

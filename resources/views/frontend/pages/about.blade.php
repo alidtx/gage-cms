@@ -286,165 +286,25 @@
             </article>
         </div>
     </section>
-    <section class="section container">
-        <p class="eyebrow"><span></span>LEADERSHIP</p>
-        <h2>Leadership you can reach.</h2>
-        <p class="section-intro max-w-[930px]">Every contract we sign is owned at the top. Our leaders stay close to
-            the work — from system design and approvals through to annual maintenance — and are directly contactable
-            by the clients we serve.</p>
-        <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#000000 7%,#f4f5f7);border-color:#000000"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Abdulla Riyaz</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Chairman &amp; Founder</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#000000 7%,#f4f5f7);border-color:#000000"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Ameer Shaah</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Managing Director</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#000000 7%,#f4f5f7);border-color:#000000"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Raya Riyaz</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Deputy Managing Director</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#000000 7%,#f4f5f7);border-color:#000000"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Imran Ahmed Waheed</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Chief Operating Officer, GAGE Security</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#c61026 7%,#f4f5f7);border-color:#c61026"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Umair Ahmed</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Chief Operating Officer, GAGE Fire Safety</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#2430ce 7%,#f4f5f7);border-color:#2430ce"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Ahmed Nasir</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Head of GAGE Training Institute</p>
-            </article>
-            <article>
-                <div class="flex aspect-[.88] flex-col items-center justify-center rounded-t-[14px] border-b-[5px]"
-                    style="background:color-mix(in srgb,#197379 7%,#f4f5f7);border-color:#197379"><svg aria-hidden="true"
-                        focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="#b9bec4" stroke-width="1.5" aria-hidden="true">
-                        <rect x="4" y="3" width="16" height="18" rx="2" />
-                        <circle cx="12" cy="9" r="3" />
-                        <path d="M7 19c0-6 10-6 10 0" />
-                    </svg><span class="mt-3 text-[10px] tracking-[2px] text-[#9aa0a7]">PORTRAIT</span></div>
-                <h3 class="mt-6 text-lg font-bold">Arif Thowfeek</h3>
-                <p class="mt-1 text-sm leading-6 text-muted">Director, GAGE Technology</p>
-            </article>
-        </div>
-    </section>
-    <section class="container pb-[120px]">
-        <p class="eyebrow"><span></span>BRANDS WE WORK WITH</p>
-        <h2>Trusted global brands, installed and<br class="hidden lg:block"> supported locally.</h2>
-        <div class="brand-carousel mt-12" data-brand-carousel role="region" aria-label="Brands we work with">
-            <button class="brand-carousel-arrow" type="button" data-brand-previous aria-label="Previous brands"
-                aria-controls="about-brand-track" disabled><span aria-hidden="true">&#8592;</span></button>
-            <div class="brand-carousel-track" id="about-brand-track" tabindex="0" aria-label="Brand logos">
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-13.png') }}" alt="AJAX"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-15.jpg') }}" alt="GST"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-14.png') }}" alt="Sunreach"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/brand-notifier.png') }}" alt="Notifier by Honeywell"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/brand-cofem.png') }}" alt="Cofem"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/brand-bosch.png') }}" alt="Bosch"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-12.png') }}" alt="WBOX Technologies"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-7.jpg') }}" alt="Aruba"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-6.jpg') }}" alt="Avigilon"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-5.png') }}" alt="Axis Communications"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-8.jpg') }}" alt="Cisco"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-11.png') }}" alt="CP PLUS"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-4.jpg') }}" alt="HI-FOCUS"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-3.png') }}" alt="Honeywell"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-2.png') }}" alt="IDIS"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-10.jpg') }}" alt="Imou"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-9.png') }}" alt="Intelbras"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-                <div class="flex h-20 items-center justify-center rounded-lg border border-[#dfe2e7] px-4"><img
-                        src="{{ asset('assets/about-16.png') }}" alt="Palo Alto Networks"
-                        class="max-h-14 max-w-full object-contain" loading="lazy"></div>
-            </div>
-            <button class="brand-carousel-arrow" type="button" data-brand-next aria-label="Next brands"
-                aria-controls="about-brand-track"><span aria-hidden="true">&#8594;</span></button>
-        </div>
-    </section>
+    @include('frontend.components.team', [
+        'members' => $teamMembers ?? [
+            ['name' => 'Abdulla Riyaz', 'role' => 'Chairman & Founder', 'color' => '#000000'],
+            ['name' => 'Ameer Shaah', 'role' => 'Managing Director', 'color' => '#000000'],
+            ['name' => 'Raya Riyaz', 'role' => 'Deputy Managing Director', 'color' => '#000000'],
+            ['name' => 'Imran Ahmed Waheed', 'role' => 'Chief Operating Officer, GAGE Security', 'color' => '#000000'],
+            ['name' => 'Umair Ahmed', 'role' => 'Chief Operating Officer, GAGE Fire Safety', 'color' => '#c61026'],
+            ['name' => 'Ahmed Nasir', 'role' => 'Head of GAGE Training Institute', 'color' => '#2430ce'],
+            ['name' => 'Arif Thowfeek', 'role' => 'Director, GAGE Technology', 'color' => '#197379']
+        ],
+        'heading' => 'Leadership you can reach.',
+        'eyebrow' => 'LEADERSHIP',
+        'description' => 'Every contract we sign is owned at the top. Our leaders stay close to the work — from system design and approvals through to annual maintenance — and are directly contactable by the clients we serve.',
+    ])
+    @include('frontend.components.partners', [
+        'partners' => $partners,
+        'eyebrow' => 'BRANDS WE WORK WITH',
+        'heading' => 'Trusted global brands, installed and supported locally.',
+    ])
     <section class="container pb-[120px]">
         <p class="eyebrow"><span></span>OUR COMPANIES</p>
         <h2>Meet the GAGE companies.</h2>
