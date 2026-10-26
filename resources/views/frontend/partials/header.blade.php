@@ -9,8 +9,8 @@
                             d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3">
                         </path>
                     </svg>
-                    <span class="hidden text-gray-400 sm:inline font-normal">Round-the-clock support</span> +960 330
-                    4055</a>
+                    <span class="hidden text-gray-400 sm:inline font-normal">Round-the-clock support</span> +960 4009
+                    199</a>
                 <a href="mailto:info@gage.com.mv" class="hidden items-center gap-2 sm:flex">
                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -19,7 +19,7 @@
                         </rect>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7">
                         </path>
-                    </svg>info@gage.com.mv</a>
+                    </svg>goc@@gage.com.mv</a>
             </div>
             <a href="https://shop.gage.com.mv" target="_blank" rel="noreferrer" class="flex items-center gap-1">
                 <span class="hidden md:inline">Shop safety &amp; security products at </span>GAGE Store<svg
