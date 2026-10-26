@@ -10,6 +10,7 @@ use App\Models\PageContent;
 use App\Models\Service;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
+use App\Services\WeatherForecast;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -49,9 +50,9 @@ class FrontendController extends Controller
         return view('frontend.pages.about', ['partners' => $page?->content['partners'] ?? [], 'teamMembers' => $page ? ($page->content['team'] ?? []) : null, 'heroContent' => $heroes->forPage('about'), 'pageSeo' => $seo->forPage('about')]);
     }
 
-    public function gageSecurity(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
+    public function gageSecurity(Request $request, FrontendHero $heroes, FrontendSeo $seo, WeatherForecast $weather): View
     {
-        return view('frontend.pages.gage-security', ['services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage_security'), 'pageSeo' => $seo->forPage('gage_security')]);
+        return view('frontend.pages.gage-security', ['forecast' => $weather->days(), 'services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage_security'), 'pageSeo' => $seo->forPage('gage_security')]);
     }
 
     public function gageSecurityDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View

@@ -181,3 +181,6 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
 }
 
 .weather-forecast > .weather-day:first-child { border-left: 0; padding-left: 0; }
+
+.weather-credit { color: #9aa0a7; font-size: 8px; }
+.weather-reading img { width: 18px; height: 18px; object-fit: contain; }
