@@ -1,5 +1,5 @@
 <div class="bg-black text-white">
-        <div class="container flex min-h-10 items-center justify-between gap-4 text-[12px] font-semibold">
+        <div class="topbar-content container flex min-h-10 items-center justify-between gap-4 text-[12px] font-semibold">
             <div class="flex items-center gap-6">
                 <a class="flex items-center gap-2" href="tel:+9603304055">
                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -21,6 +21,9 @@
                         </path>
                     </svg>goc@@gage.com.mv</a>
             </div>
+            @if (request()->routeIs('frontend.gage-security'))
+                @include('frontend.components.weather-forecast')
+            @endif
             <a href="https://shop.gage.com.mv" target="_blank" rel="noreferrer" class="flex items-center gap-1">
                 <span class="hidden md:inline">Shop safety &amp; security products at </span>GAGE Store<svg
                     xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
