@@ -82,47 +82,12 @@
             </div>
         </div>
     </section>
-    <section class="section bg-[#f0f1fc]">
-        <div class="container">
-            <p class="eyebrow text-[#2430ce]"><span></span>DELIVERY MODELS</p>
-            <h2>Training that comes to you.</h2>
-            <div class="mt-10 grid gap-6 md:grid-cols-3">
-                <article class="rounded-[16px] border border-[#e5e7eb] bg-white p-8"><span
-                        class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#dfe1fa] text-[#2430ce]"><svg
-                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.6" aria-hidden="true">
-                            <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z" />
-                            <path d="m8 12 3 3 5-6" />
-                        </svg></span>
-                    <h3 class="text-lg font-bold">On-site mobile classes</h3>
-                    <p class="mt-3 text-sm leading-6 text-muted">Classes conducted on site â€” for example, at resorts
-                        for hospitality students and staff.</p>
-                </article>
-                <article class="rounded-[16px] border border-[#e5e7eb] bg-white p-8"><span
-                        class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#dfe1fa] text-[#2430ce]"><svg
-                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.6" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M12 7v5l3 2M5 3 2 6m17-3 3 3" />
-                        </svg></span>
-                    <h3 class="text-lg font-bold">Weekend &amp; evening classes</h3>
-                    <p class="mt-3 text-sm leading-6 text-muted">For students in MalÃ© and other islands who work
-                        daytime jobs.</p>
-                </article>
-                <article class="rounded-[16px] border border-[#e5e7eb] bg-white p-8"><span
-                        class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#dfe1fa] text-[#2430ce]"><svg
-                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.6" aria-hidden="true">
-                            <rect x="3" y="4" width="18" height="13" rx="2" />
-                            <path d="M8 21h8m-4-4v4" />
-                        </svg></span>
-                    <h3 class="text-lg font-bold">Virtual classrooms</h3>
-                    <p class="mt-3 text-sm leading-6 text-muted">For learners out of reach or in more remote
-                        locations.</p>
-                </article>
-            </div>
-        </div>
-    </section>
+    @include('frontend.components.category-news', [
+        'articles' => $trainingNews,
+        'heading' => 'Program and training updates.',
+        'eyebrow' => 'PROGRAM & TRAINING',
+        'categorySlug' => 'program_and_training',
+    ])
     <section class="section container">
         <p class="eyebrow text-[#2430ce]"><span></span>INDUSTRY FOCUS</p>
         <h2>Sectors we serve.</h2>

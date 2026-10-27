@@ -72,7 +72,11 @@ class FrontendController extends Controller
 
     public function gageTrainingInstruction(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-training-instruction', ['divisions' => Division::where('is_published', true)->withCount(['programmes' => fn ($query) => $query->published()])->orderBy('sort_order')->orderBy('number')->get(), 'companyTheme' => 'training', 'heroContent' => $heroes->forPage('gage_training_instruction'), 'pageSeo' => $seo->forPage('gage_training_instruction')]);
+        $trainingNews = News::publiclyVisible()->with('category')
+            ->whereHas('category', fn ($query) => $query->where('slug', 'program_and_training'))
+            ->orderByDesc('published_at')->orderByDesc('id')->limit(3)->get();
+
+        return view('frontend.pages.gage-training-instruction', ['trainingNews' => $trainingNews, 'divisions' => Division::where('is_published', true)->withCount(['programmes' => fn ($query) => $query->published()])->orderBy('sort_order')->orderBy('number')->get(), 'companyTheme' => 'training', 'heroContent' => $heroes->forPage('gage_training_instruction'), 'pageSeo' => $seo->forPage('gage_training_instruction')]);
     }
 
     public function gageTechnology(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
