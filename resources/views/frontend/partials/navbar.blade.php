@@ -1,4 +1,4 @@
-<nav aria-label="Main navigation" class="main-nav flex">
+<nav id="main-navigation" aria-label="Main navigation" class="main-nav flex">
                 <a href="{{ route('frontend.about') }}" @if(request()->routeIs('frontend.about')) aria-current="page" @endif>About</a>
                 <div class="nav-dropdown">
                     <a @if(request()->routeIs('frontend.gage-security*', 'frontend.gage-fire-safety*', 'frontend.gage-training-instruction', 'frontend.gage-technology*', 'frontend.programmes.*')) class="company-menu-active" @endif href="{{ route('frontend.home') }}#companies">Our Companies <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13"

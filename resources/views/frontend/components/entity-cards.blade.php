@@ -24,7 +24,7 @@
                     <p class="min-h-[130px] text-sm leading-[1.65] text-muted">{{ $entity->short_description }}</p>
                     @if($safeLink)
                         <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold" href="{{ $link }}" style="color: {{ $color }};">
-                            {{ $entity->name }}
+                           Explore 
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
                         </a>
                     @else

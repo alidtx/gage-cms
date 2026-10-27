@@ -230,3 +230,26 @@ body:has(.about-hero) #main-content > section.container:not(.section) { padding-
 @media (min-width: 1024px) {
     #main-content { --section-space: 80px; }
 }
+
+.mobile-menu-toggle, .mobile-submenu-toggle { display: none; }
+@media (max-width: 1199px) {
+ .site-header > .container, .site-header.is-scrolled > .container { min-height: 76px; height: auto; flex-wrap: wrap; gap: 0; padding-block: 14px; }
+ .site-header img, .site-header.is-scrolled img { width: 190px; max-width: 48vw; }
+ .navigation-ready .mobile-menu-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid #dfe2e7; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--company-color); background: #fff; cursor: pointer; }
+ .site-header .main-nav { position: static; width: 100%; flex: 0 0 100%; display: flex; flex-flow: column nowrap; align-items: stretch; gap: 0; padding: 12px 0 0; margin-top: 12px; background: transparent; box-shadow: none; max-height: calc(100dvh - 120px); overflow-y: auto; overflow-x: hidden; }
+ .navigation-ready:not(.navigation-open) .main-nav { display: none; }
+ .site-header .main-nav > a, .site-header .nav-dropdown > a { display: flex; align-items: center; min-height: 48px; padding: 12px 8px; font-size: 14px; }
+ .site-header .nav-dropdown { display: grid; grid-template-columns: 1fr 44px; width: 100%; }
+ .site-header .nav-dropdown > a svg { display: none; }
+ .mobile-submenu-toggle { display: block; border: 0; background: transparent; color: var(--company-color); font-size: 24px; cursor: pointer; }
+ .site-header .main-nav .dropdown-panel { display: none; position: static; grid-column: 1 / -1; min-width: 0; width: auto; padding: 0 0 8px 14px; box-shadow: none; background: #ffffff80; border-radius: 8px; }
+ .site-header .main-nav .submenu-open > .dropdown-panel { display: block; }
+ .site-header .dropdown-panel a { display: block; padding: 12px; white-space: normal; }
+ .site-header .main-nav > .header-cta { justify-content: center; margin-top: 12px; padding: 14px 20px; }
+}
+
+@media (max-width: 1199px) {
+    .site-header .main-nav > * { flex-shrink: 0; min-width: 0; }
+    .site-header .main-nav > a { width: 100%; box-sizing: border-box; white-space: normal; }
+    .site-header .nav-dropdown { grid-template-columns: minmax(0, 1fr) 44px; }
+}
