@@ -3,7 +3,7 @@
     @include('frontend.components.hero', [
         'hero' => \App\Services\FrontendHero::merge([
             'variant' => 'split',
-            'section_class' => 'bg-black text-white ZoomOutAnimation',
+            'section_class' => 'about-hero bg-black text-white ZoomOutAnimation',
             'container_class' => 'container pb-20 pt-10',
             'grid_class' => 'grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24',
             'heading_class' => 'mt-7 text-[38px] font-bold leading-[1.1] tracking-[-1px] sm:text-[56px]',

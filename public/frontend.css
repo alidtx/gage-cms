@@ -184,3 +184,49 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
 
 .weather-credit { color: #9aa0a7; font-size: 8px; }
 .weather-reading img { width: 18px; height: 18px; object-fit: contain; }
+
+/* Home page section rhythm; shared components retain their other-page spacing. */
+body:has(.home-hero) { --home-section-space: 40px; }
+body:has(.home-hero) #companies,
+body:has(.home-hero) #about > .section,
+body:has(.home-hero) #solutions { padding-block: var(--home-section-space); }
+body:has(.home-hero) #projects,
+body:has(.home-hero) #clients { margin-top: var(--home-section-space); }
+body:has(.home-hero) #news,
+body:has(.home-hero) #contact { padding-bottom: var(--home-section-space); }
+@media (min-width: 640px) {
+    body:has(.home-hero) { --home-section-space: 60px; }
+}
+@media (min-width: 1024px) {
+    body:has(.home-hero) { --home-section-space: 80px; }
+}
+
+/* About page uses the same responsive section spacing as Home. */
+body:has(.about-hero) { --about-section-space: 40px; }
+body:has(.about-hero) #main-content > .section,
+body:has(.about-hero) #main-content > section > .section { padding-block: var(--about-section-space); }
+body:has(.about-hero) #main-content > .section.pb-0 { padding-bottom: 0; }
+body:has(.about-hero) #main-content > section.container:not(.section) { padding-bottom: var(--about-section-space); }
+@media (min-width: 640px) {
+    body:has(.about-hero) { --about-section-space: 60px; }
+}
+@media (min-width: 1024px) {
+    body:has(.about-hero) { --about-section-space: 80px; }
+}
+
+/* Consistent section spacing throughout the public website. */
+#main-content { --section-space: 40px; }
+#main-content .section { padding-block: var(--section-space); }
+#main-content .section.pb-0 { padding-bottom: 0; }
+#main-content .mt-\[120px\],
+#main-content .mt-\[160px\],
+#main-content .mt-24 { margin-top: var(--section-space); }
+#main-content section.pb-\[120px\] { padding-bottom: var(--section-space); }
+#main-content section.py-\[100px\],
+#main-content section.py-\[120px\] { padding-block: var(--section-space); }
+@media (min-width: 640px) {
+    #main-content { --section-space: 60px; }
+}
+@media (min-width: 1024px) {
+    #main-content { --section-space: 80px; }
+}
