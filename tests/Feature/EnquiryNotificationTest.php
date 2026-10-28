@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\AdminEnquiryMail;
 use App\Models\ContactSubmission;
 use App\Models\ProgrammeGroup;
 use App\Models\TrainingEnquiry;
@@ -43,6 +44,7 @@ class EnquiryNotificationTest extends TestCase
         $message = Mail::mailer('array')->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
         $this->assertSame('updated@example.com', $message->getTo()[0]->getAddress());
         $this->assertStringContainsString('Security enquiry', $message->getHtmlBody());
+        $this->assertStringContainsString('Security enquiry', $message->getTextBody());
         $this->assertStringContainsString(route('backend.contact-submissions.show', $submission), $message->getHtmlBody());
 
         $this->actingAs($admin)->withoutVite()->get(route('backend.notifications.index'))
@@ -73,7 +75,7 @@ class EnquiryNotificationTest extends TestCase
         $this->assertSame('Learner — First Aid', $notification->data['message']);
         $this->assertDatabaseCount('jobs', 1);
         $url = route('backend.training-enquiries.index', ['enquiry' => $enquiry->id]);
-        $this->assertStringContainsString($url, (new NewEnquiry($enquiry))->toMail($admin)->render()->toHtml());
+        $this->assertStringContainsString($url, (new NewEnquiry($enquiry))->toMail($admin)->render());
         $this->actingAs($admin)->post(route('backend.notifications.open', $notification->id))->assertRedirect($url);
         $this->withoutVite()->get($url)->assertInertia(fn (Assert $page) => $page->where('selectedEnquiry.id', $enquiry->id));
     }
@@ -96,6 +98,18 @@ class EnquiryNotificationTest extends TestCase
         $this->patch(route('backend.notifications.read-all'))->assertRedirect();
         $this->assertSame(0, $other->unreadNotifications()->count());
         $this->assertNull($notification->fresh()->read_at);
+    }
+
+    public function test_custom_mailable_escapes_submitted_content(): void
+    {
+        $submission = ContactSubmission::factory()->create(['subject' => '<script>alert(1)</script>']);
+        $admin = User::factory()->create();
+        $mail = (new NewEnquiry($submission))->toMail($admin);
+
+        $this->assertInstanceOf(AdminEnquiryMail::class, $mail);
+        $mail->assertSeeInHtml('<script>alert(1)</script>');
+        $this->assertStringNotContainsString('<script>', $mail->render());
+        $mail->assertSeeInText('View enquiry in CMS:');
     }
 
     public function test_missing_recipient_does_not_notify_arbitrary_registered_users(): void

@@ -2,11 +2,11 @@
 
 namespace App\Notifications;
 
+use App\Mail\AdminEnquiryMail;
 use App\Models\ContactSubmission;
 use App\Models\TrainingEnquiry;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class NewEnquiry extends Notification implements ShouldQueue
@@ -45,22 +45,9 @@ class NewEnquiry extends Notification implements ShouldQueue
         ];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toMail(object $notifiable): AdminEnquiryMail
     {
-        $contact = $this->enquiry instanceof ContactSubmission;
-        $data = $this->toDatabase($notifiable);
-        $email = $contact ? $this->enquiry->email_address : $this->enquiry->email;
-        $url = $contact
-            ? route('backend.contact-submissions.show', $this->enquiry->id)
-            : route('backend.training-enquiries.index', ['enquiry' => $this->enquiry->id]);
-
-        return (new MailMessage)
-            ->subject($data['title'].' | GAGE')
-            ->greeting('Hello '.$notifiable->name.',')
-            ->line($data['message'])
-            ->line('Email: '.$email)
-            ->line('Phone: '.(($contact ? $this->enquiry->phone_number : $this->enquiry->phone) ?: 'Not provided'))
-            ->action('View enquiry in CMS', $url)
-            ->line('Sign in to the CMS to review the full details.');
+        return (new AdminEnquiryMail($this->enquiry, $notifiable->name))
+            ->to($notifiable->email);
     }
 }
