@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\EnquirySubmitted;
 use App\Http\Requests\StoreContactSubmissionRequest;
 use App\Models\ContactSubmission;
 use App\Models\PageContent;
@@ -9,6 +10,7 @@ use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ContactFormController extends Controller
@@ -53,7 +55,12 @@ class ContactFormController extends Controller
                 .'Preferred contact method: '.($methods[$request->validated('contact_method')] ?? 'Phone or email')."\n"
                 .'Consent to contact and handling of details: Yes';
         }
-        $submission = ContactSubmission::create($data);
+        $submission = DB::transaction(function () use ($data): ContactSubmission {
+            $submission = ContactSubmission::create($data);
+            EnquirySubmitted::dispatch($submission);
+
+            return $submission;
+        });
         $request->session()->put('contact_confirmation', [
             'reference' => 'GAGE-'.str_pad((string) $submission->id, 6, '0', STR_PAD_LEFT),
             'company' => $company ?? 'GAGE',

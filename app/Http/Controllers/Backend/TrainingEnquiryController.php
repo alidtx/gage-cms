@@ -6,14 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\SaveTrainingEnquiryRequest;
 use App\Models\TrainingEnquiry;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class TrainingEnquiryController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        return Inertia::render('Backend/Program/Enquiries', ['enquiries' => TrainingEnquiry::with('programme:id,title')->latest('id')->paginate(15)]);
+        return Inertia::render('Backend/Program/Enquiries', ['selectedEnquiry' => $request->filled('enquiry') ? TrainingEnquiry::findOrFail($request->integer('enquiry')) : null, 'enquiries' => TrainingEnquiry::with('programme:id,title')->latest('id')->paginate(15)]);
     }
 
     public function update(SaveTrainingEnquiryRequest $request, TrainingEnquiry $trainingEnquiry): RedirectResponse

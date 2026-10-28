@@ -1,6 +1,6 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { Link } from '@inertiajs/vue3';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { Link, router, usePage, usePoll } from '@inertiajs/vue3';
 
 const programMenu = [
     { route: 'backend.programs.index', pattern: 'backend.programs.*', label: 'Programs' },
@@ -54,41 +54,13 @@ onUnmounted(() => {
 });
 
 
-const notifications = ref([
-    {
-        id: 1,
-        title: 'New page published',
-        message: '"About Us" was published successfully.',
-        time: '2 min ago',
-        icon: 'fa-file-alt',
-        color: 'bg-blue-500',
-        unread: true,
-    },
-    {
-        id: 2,
-        title: 'SEO issue detected',
-        message: '3 pages are missing meta descriptions.',
-        time: '15 min ago',
-        icon: 'fa-exclamation-triangle',
-        color: 'bg-red-500',
-        unread: true,
-    },
-    {
-        id: 3,
-        title: 'Redirect added',
-        message: 'A new 301 redirect was created.',
-        time: '1 hour ago',
-        icon: 'fa-random',
-        color: 'bg-yellow-500',
-        unread: false,
-    },
-]);
-
-const unreadCount = ref(notifications.value.filter((n) => n.unread).length);
+const page = usePage();
+const notifications = computed(() => page.props.notificationFeed?.items ?? []);
+const unreadCount = computed(() => page.props.notificationFeed?.unreadCount ?? 0);
+usePoll(30000, { only: ['notificationFeed'] });
 
 const markAllAsRead = () => {
-    notifications.value.forEach((n) => (n.unread = false));
-    unreadCount.value = 0;
+    router.patch(route('backend.notifications.read-all'), {}, { preserveScroll: true });
 };
 </script>
 
@@ -287,12 +259,11 @@ const markAllAsRead = () => {
 
                                     <div class="max-h-96 overflow-y-auto">
                                         <template v-if="notifications.length">
-                                            <a v-for="n in notifications" :key="n.id" href="#"
-                                                class="flex items-start space-x-3 px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-b-0"
+                                            <Link v-for="n in notifications" :key="n.id" :href="route('backend.notifications.open', n.id)" method="post" as="button" @click="closeNotifications"
+                                                class="flex w-full text-left items-start space-x-3 px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-b-0"
                                                 :class="{ 'bg-blue-50/50': n.unread }">
-                                                <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-white"
-                                                    :class="n.color">
-                                                    <i class="fas text-sm" :class="n.icon"></i>
+                                                <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-white bg-indigo-600">
+                                                    <i class="fas fa-envelope text-sm"></i>
                                                 </div>
                                                 <div class="flex-1 min-w-0">
                                                     <p class="text-sm font-semibold text-gray-800 truncate">
@@ -305,7 +276,7 @@ const markAllAsRead = () => {
                                                 </div>
                                                 <span v-if="n.unread"
                                                     class="flex-shrink-0 w-2 h-2 bg-blue-500 rounded-full mt-2"></span>
-                                            </a>
+                                            </Link>
                                         </template>
                                         <div v-else class="px-4 py-8 text-center text-sm text-gray-500">
                                             No notifications
@@ -313,9 +284,9 @@ const markAllAsRead = () => {
                                     </div>
 
                                     <div class="px-4 py-2 border-t border-gray-100 text-center">
-                                        <a href="#" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
+                                        <Link :href="route('backend.notifications.index')" @click="closeNotifications" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
                                             View all notifications
-                                        </a>
+                                        </Link>
                                     </div>
                                 </div>
                             </transition>

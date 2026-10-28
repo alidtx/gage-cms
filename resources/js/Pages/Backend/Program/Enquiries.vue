@@ -2,10 +2,11 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
-defineProps({enquiries:Object});
+import { ref, watch } from 'vue';
+const props = defineProps({enquiries:Object, selectedEnquiry:Object});
 const selected=ref(null), form=useForm({status:'new'}), deletion=useForm({});
 function open(item){selected.value=item;form.status=item.status;form.clearErrors();}
+watch(() => props.selectedEnquiry, item => { if (item) open(item); }, { immediate: true });
 function save(){form.put(route('backend.training-enquiries.update',selected.value.id),{preserveScroll:true,onSuccess:()=>selected.value=null});}
 function remove(item){if(confirm('Delete this training enquiry?'))deletion.delete(route('backend.training-enquiries.destroy',item.id),{preserveScroll:true,onSuccess:()=>selected.value=null});}
 </script>

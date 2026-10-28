@@ -9,6 +9,7 @@ use App\Http\Controllers\Backend\GlobalSettingController;
 use App\Http\Controllers\Backend\IslandReachSettingController;
 use App\Http\Controllers\Backend\NewsCategoryController;
 use App\Http\Controllers\Backend\NewsController;
+use App\Http\Controllers\Backend\NotificationController;
 use App\Http\Controllers\Backend\PageContentController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProgramController;
@@ -63,6 +64,10 @@ Route::middleware('auth')
     ->prefix('backend')
     ->name('backend.')
     ->group(function () {
+
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::post('/notifications/{notification}/open', [NotificationController::class, 'open'])->name('notifications.open');
 
         Route::get('/sitemap', [SiteMapController::class, 'index'])->name('sitemap.index');
         Route::put('/sitemap', [SiteMapController::class, 'update'])->name('sitemap.update');

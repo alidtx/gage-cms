@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Events\EnquirySubmitted;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTrainingEnquiryRequest;
 use App\Models\Division;
@@ -9,6 +10,7 @@ use App\Models\ProgrammeGroup;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ProgrammeController extends Controller
@@ -35,7 +37,10 @@ class ProgrammeController extends Controller
         $data = $request->validated();
         $program = $division->programmes()->published()->findOrFail($data['programme_id']);
         unset($data['programme_id']);
-        $program->enquiries()->create([...$data, 'programme_label' => $program->title, 'status' => 'new', 'source_page' => route('frontend.programmes.show', $division->slug), 'submitted_ip' => $request->ip()]);
+        DB::transaction(function () use ($program, $data, $division, $request): void {
+            $enquiry = $program->enquiries()->create([...$data, 'programme_label' => $program->title, 'status' => 'new', 'source_page' => route('frontend.programmes.show', $division->slug), 'submitted_ip' => $request->ip()]);
+            EnquirySubmitted::dispatch($enquiry);
+        });
 
         return redirect()->to(route('frontend.programmes.show', $division->slug).'#training-enquiry')->with('training_success', 'Thank you. We have received your training enquiry and will contact you.');
     }

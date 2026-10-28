@@ -31,6 +31,16 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'notificationFeed' => fn () => $request->user() ? [
+                'unreadCount' => $request->user()->unreadNotifications()->count(),
+                'items' => $request->user()->notifications()->latest()->limit(8)->get()->map(fn ($notification) => [
+                    'id' => $notification->id,
+                    'title' => $notification->data['title'] ?? 'Notification',
+                    'message' => $notification->data['message'] ?? '',
+                    'time' => $notification->created_at->diffForHumans(),
+                    'unread' => $notification->read_at === null,
+                ]),
+            ] : null,
             'auth' => [
                 'user' => $request->user(),
             ],
