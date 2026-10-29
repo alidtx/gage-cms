@@ -14,6 +14,58 @@ class PageContentTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_section_and_card_images_upload_reorder_replace_and_remove(): void
+    {
+        Storage::fake('public');
+        $page = PageContent::factory()->create();
+        $this->actingAs(User::factory()->create());
+        $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
+        $sections = [
+            ['type' => 'text_image', 'title' => 'Overview', 'image_alt' => 'Our officers'],
+            ['type' => 'image_cards', 'items' => [['title' => 'Patrol', 'image_alt' => 'Patrol team']]],
+        ];
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['sections' => $sections]),
+            'section_images' => [
+                ['image' => UploadedFile::fake()->image('overview.jpg')],
+                ['items' => [UploadedFile::fake()->image('patrol.png')]],
+            ]])->assertSessionHasNoErrors();
+        $sections = $page->fresh()->content['sections'];
+        $overviewPath = substr($sections[0]['image'], 9);
+        $cardPath = substr($sections[1]['items'][0]['image'], 9);
+        Storage::disk('public')->assertExists([$overviewPath, $cardPath]);
+        $this->assertSame('Patrol team', $sections[1]['items'][0]['image_alt']);
+
+        $sections = array_reverse($sections);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['sections' => $sections])])->assertSessionHasNoErrors();
+        $this->assertSame($sections, $page->fresh()->content['sections']);
+        Storage::disk('public')->assertExists([$overviewPath, $cardPath]);
+
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['sections' => $sections]),
+            'section_images' => [['items' => [UploadedFile::fake()->image('new.png')]]]])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($cardPath);
+        $sections = $page->fresh()->content['sections'];
+        $newPath = substr($sections[0]['items'][0]['image'], 9);
+        Storage::disk('public')->assertExists($newPath);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['sections' => []])])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing([$overviewPath, $newPath]);
+    }
+
+    public function test_section_images_reject_invalid_files_and_ignore_orphan_uploads(): void
+    {
+        Storage::fake('public');
+        $page = PageContent::factory()->create();
+        $this->actingAs(User::factory()->create());
+        $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put', 'content' => json_encode(['sections' => []])];
+        $this->post('/backend/pages/'.$page->id, [...$data, 'section_images' => [
+            ['image' => UploadedFile::fake()->create('bad.svg', 1, 'image/svg+xml'),
+                'items' => [UploadedFile::fake()->image('large.jpg')->size(5121)]],
+        ]])->assertSessionHasErrors(['section_images.0.image', 'section_images.0.items.0']);
+        $this->post('/backend/pages/'.$page->id, [...$data, 'section_images' => [
+            ['image' => UploadedFile::fake()->image('orphan.png')],
+        ]])->assertSessionHasNoErrors();
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+
     public function test_team_photos_upload_preserve_replace_and_validate(): void
     {
         Storage::fake('public');

@@ -16,6 +16,8 @@ class PageContentService
         $data['page'] = $data['slug'];
         unset($data['slug']);
         $data['content'] ??= $pageContent->content ?? [];
+        $sectionPaths = [];
+        $oldSectionImages = $this->sectionImages($pageContent->content['sections'] ?? []);
         $partnerPaths = [];
         $oldPartners = $pageContent->content['partners'] ?? [];
         $teamPaths = [];
@@ -25,9 +27,22 @@ class PageContentService
         $oldVideo = $pageContent->content['hero']['video_url'] ?? null;
         $previous = $pageContent->media;
         try {
-            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, $oldVideo): void {
-                $pageContent->fill(collect($data)->except(['image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos'])->all())->save();
+            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, &$sectionPaths, $oldVideo): void {
+                $pageContent->fill(collect($data)->except(['image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images'])->all())->save();
                 $content = $pageContent->content ?? [];
+                foreach ($data['section_images'] ?? [] as $index => $images) {
+                    if (! isset($content['sections'][$index])) {
+                        continue;
+                    }
+                    if (($images['image'] ?? null) instanceof UploadedFile) {
+                        $content['sections'][$index]['image'] = $this->storeSectionImage($pageContent, $images['image'], $sectionPaths);
+                    }
+                    foreach ($images['items'] ?? [] as $itemIndex => $image) {
+                        if ($image instanceof UploadedFile && isset($content['sections'][$index]['items'][$itemIndex])) {
+                            $content['sections'][$index]['items'][$itemIndex]['image'] = $this->storeSectionImage($pageContent, $image, $sectionPaths);
+                        }
+                    }
+                }
                 foreach ($data['team_photos'] ?? [] as $index => $photo) {
                     if (! $photo instanceof UploadedFile || ! isset($content['team'][$index])) {
                         continue;
@@ -68,6 +83,7 @@ class PageContentService
                 }
             });
         } catch (Throwable $exception) {
+            Storage::disk('public')->delete($sectionPaths);
             Storage::disk('public')->delete($teamPaths);
             Storage::disk('public')->delete($partnerPaths);
             if ($videoPath) {
@@ -77,6 +93,16 @@ class PageContentService
                 Storage::delete($upload->src);
             }
             throw $exception;
+        }
+
+        $currentSectionImages = $this->sectionImages($pageContent->content['sections'] ?? []);
+        $sectionPrefix = '/storage/pages/'.$pageContent->id.'/sections/';
+        foreach ($oldSectionImages as $oldImage) {
+            if (str_starts_with($oldImage, $sectionPrefix)
+                && basename($oldImage) === substr($oldImage, strlen($sectionPrefix))
+                && ! in_array($oldImage, $currentSectionImages, true)) {
+                Storage::disk('public')->delete(substr($oldImage, strlen('/storage/')));
+            }
         }
 
         $currentImages = array_column($pageContent->content['team'] ?? [], 'image');
@@ -108,6 +134,36 @@ class PageContentService
         if ($upload && $previous && $previous->fileable_type === PageContent::class && $previous->fileable_id === $pageContent->id) {
             MediaService::delete($previous);
         }
+    }
+
+    /** @param list<string> $paths */
+    private function storeSectionImage(PageContent $page, UploadedFile $image, array &$paths): string
+    {
+        $path = $image->store('pages/'.$page->id.'/sections', 'public');
+        if (! $path) {
+            throw new \RuntimeException('Unable to store the section image.');
+        }
+        $paths[] = $path;
+
+        return '/storage/'.$path;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $sections
+     * @return list<string>
+     */
+    private function sectionImages(array $sections): array
+    {
+        $images = [];
+        foreach ($sections as $section) {
+            foreach ([$section, ...($section['items'] ?? [])] as $entry) {
+                if (is_string($entry['image'] ?? null)) {
+                    $images[] = $entry['image'];
+                }
+            }
+        }
+
+        return $images;
     }
 
     public function delete(PageContent $pageContent): void
