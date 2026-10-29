@@ -37,6 +37,8 @@ class SavePageContentRequest extends FormRequest
             'is_active' => ['sometimes', 'boolean'],
             'is_featured' => ['sometimes', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:2147483647'],
+            'remove_image' => ['sometimes', 'boolean'],
+            'content.hero.image_hidden' => ['sometimes', 'boolean'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
             'partner_logos' => ['sometimes', 'array', 'max:100'],
             'partner_logos.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],

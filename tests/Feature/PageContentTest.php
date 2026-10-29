@@ -240,6 +240,29 @@ class PageContentTest extends TestCase
         $this->assertSame(['existing' => 'preserved'], $legacy->fresh()->content);
     }
 
+    public function test_hero_image_can_be_removed_and_replaced_without_restoring_template_image(): void
+    {
+        Storage::fake();
+        $page = PageContent::factory()->create(['page' => 'gage-security-detail', 'is_active' => true]);
+        $this->actingAs(User::factory()->create());
+        $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
+        $url = '/backend/pages/'.$page->id;
+        $this->post($url, [...$data, 'image' => UploadedFile::fake()->image('hero.png')])->assertSessionHasNoErrors();
+        $oldImage = $page->fresh()->media;
+        $this->post($url, [...$data, 'remove_image' => true])->assertSessionHasNoErrors();
+        $this->assertNull($page->fresh()->media_id);
+        Storage::assertMissing($oldImage->src);
+        $hero = app(AppServicesFrontendHero::class)->forPage($page->page);
+        $this->assertNull($hero['image']);
+        $this->assertNull(AppServicesFrontendHero::merge(['image' => ['src' => 'default.jpg']], $hero)['image']);
+        $this->post($url, $data)->assertSessionHasNoErrors();
+        $this->assertTrue($page->fresh()->content['hero']['image_hidden']);
+        $this->post($url, [...$data, 'image' => UploadedFile::fake()->image('replacement.png'), 'remove_image' => true])->assertSessionHasNoErrors();
+        $this->assertNotNull($page->fresh()->media_id);
+        $this->assertFalse($page->fresh()->content['hero']['image_hidden']);
+        Storage::assertExists($page->fresh()->media->src);
+    }
+
     public function test_page_images_status_and_soft_delete(): void
     {
         Storage::fake();

@@ -28,7 +28,7 @@ class PageContentService
         $previous = $pageContent->media;
         try {
             DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, &$sectionPaths, $oldVideo): void {
-                $pageContent->fill(collect($data)->except(['image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images'])->all())->save();
+                $pageContent->fill(collect($data)->except(['image', 'remove_image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images'])->all())->save();
                 $content = $pageContent->content ?? [];
                 foreach ($data['section_images'] ?? [] as $index => $images) {
                     if (! isset($content['sections'][$index])) {
@@ -75,6 +75,13 @@ class PageContentService
                     unset($content['hero']['video_url']);
                 } elseif ($oldVideo) {
                     $content['hero']['video_url'] = $oldVideo;
+                }
+                if (($data['image'] ?? null) instanceof UploadedFile) {
+                    $content['hero']['image_hidden'] = false;
+                } elseif ($data['remove_image'] ?? false) {
+                    $content['hero']['image_hidden'] = true;
+                    $content['hero']['image_alt'] = '';
+                    $pageContent->media_id = null;
                 }
                 $pageContent->update(['content' => $content]);
                 if (($data['image'] ?? null) instanceof UploadedFile) {
@@ -131,7 +138,7 @@ class PageContentService
             Storage::disk('public')->delete(substr($oldVideo, strlen('/storage/')));
         }
 
-        if ($upload && $previous && $previous->fileable_type === PageContent::class && $previous->fileable_id === $pageContent->id) {
+        if (($upload || ($data['remove_image'] ?? false)) && $previous && $previous->fileable_type === PageContent::class && $previous->fileable_id === $pageContent->id) {
             MediaService::delete($previous);
         }
     }

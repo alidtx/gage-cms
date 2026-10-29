@@ -45,6 +45,9 @@ class FrontendHero
                 'alt' => $text(data_get($content, 'image_alt')) ?: $page->name,
             ];
         }
+        if (data_get($content, 'image_hidden', false)) {
+            $defaults['image'] = null;
+        }
         $video = data_get($content, 'video_url');
         if ($slug === 'home' && is_string($video) && str_starts_with($video, "/storage/pages/{$page->id}/hero-videos/") && ! str_contains($video, '..') && Storage::disk('public')->exists(substr($video, 9))) {
             $defaults['video'] = $video;

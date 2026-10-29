@@ -43,12 +43,20 @@ const form = useForm({
     content: contentDefaults(props.pageContent.content),
     meta: { tagline: '', short_description: '', icon: '🏢', icon_type: 'emoji', primary_color: '#2563eb', secondary_color: '#111827', ...props.pageContent.meta },
     image: null,
+    remove_image: false,
     hero_video: null,
     remove_hero_video: false,
 });
 watch(() => form.name, name => {
     form.slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 });
+watch(() => form.image, file => { if (file) form.remove_image = false; });
+function removeHeroImage() {
+    form.image = null;
+    form.remove_image = true;
+    form.content.hero.image_alt = '';
+    form.clearErrors('image');
+}
 const videoInput = ref(null);
 const localVideo = ref(null);
 watch(() => form.hero_video, file => {
@@ -121,7 +129,7 @@ function save() {
     form.transform(data => ({ ...data, _method: 'put', section_images: data.content.sections.map(section => ({ image: section._photo ?? null, items: (section.items ?? []).map(item => item._photo ?? null) })), partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => key === '_photo' ? undefined : value), meta: JSON.stringify(data.meta) }))
         .post(route('backend.pages.update', props.pageContent.id), {
             forceFormData: true, preserveScroll: true,
-            onSuccess: () => { form.image = null; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); if (videoInput.value) videoInput.value.value = ''; form.defaults(); toast.success('Page saved.'); },
+            onSuccess: () => { form.image = null; form.remove_image = false; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); if (videoInput.value) videoInput.value.value = ''; form.defaults(); toast.success('Page saved.'); },
             onError: () => toast.error('Please check the highlighted errors.'),
         });
 }
@@ -173,7 +181,7 @@ function showPreview() {
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.primary_cta.text" label="Primary CTA text" /><Field v-model="form.content.hero.primary_cta.href" label="Primary CTA link" /></div>
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.secondary_cta.text" label="Secondary CTA text" /><Field v-model="form.content.hero.secondary_cta.href" label="Secondary CTA link" /></div>
                                 <p class="text-xs text-gray-500">Buttons are optional. Enter a label and a link, such as /contact or https://example.com.</p>
-                                <div v-if="!isHomePage"><p class="text-sm font-medium text-gray-700 mb-2">Hero image</p><ImageUpload v-model="form.image" :current-url="pageContent.image_url" :error="form.errors.image" helper-text="JPG, PNG, WebP or GIF, up to 5 MB" /></div>
+                                <div v-if="!isHomePage"><p class="text-sm font-medium text-gray-700 mb-2">Hero image</p><ImageUpload v-model="form.image" :current-url="form.remove_image ? null : pageContent.image_url" :error="form.errors.image" helper-text="JPG, PNG, WebP or GIF, up to 5 MB" /><button v-if="form.image || (!form.remove_image && pageContent.image_url)" type="button" @click="removeHeroImage" class="mt-3 text-sm text-red-600">Remove image</button><p v-if="form.remove_image" class="mt-2 text-sm text-gray-500">Image will be removed when you save changes.</p></div>
                                 <Field v-if="!isHomePage" v-model="form.content.hero.image_alt" label="Image description (alt text)" />
                                 <div v-if="isHomePage" class="space-y-3">
                                     <label for="hero-video" class="block text-sm font-medium text-gray-700">Hero video (optional)</label>
@@ -263,7 +271,7 @@ function showPreview() {
             <div class="p-6 space-y-5">
                 <div class="flex justify-between items-center"><h3 class="font-semibold">Page content preview</h3><button type="button" @click="preview = false" aria-label="Close preview">✕</button></div>
                 <video v-if="videoUrl" :src="videoUrl" :poster="pageContent.image_url || undefined" controls preload="metadata" class="w-full max-h-64 rounded-xl"></video>
-                <img v-else-if="pageContent.image_url" :src="pageContent.image_url" alt="" class="w-full max-h-64 object-cover rounded-xl" />
+                <img v-else-if="!form.remove_image && pageContent.image_url" :src="pageContent.image_url" alt="" class="w-full max-h-64 object-cover rounded-xl" />
                 <p class="text-sm text-gray-500">{{ form.content.hero.badge.text }}</p><h2 class="text-3xl font-bold">{{ form.content.hero.title_line_1 }}</h2><p>{{ form.content.hero.subtitle }}</p>
                 <span v-if="form.content.hero.primary_cta.text" class="inline-block rounded-xl bg-blue-600 text-white px-4 py-2">{{ form.content.hero.primary_cta.text }}</span>
                 <span v-if="form.content.hero.secondary_cta.text" class="inline-block rounded-xl border border-gray-300 px-4 py-2">{{ form.content.hero.secondary_cta.text }}</span>
