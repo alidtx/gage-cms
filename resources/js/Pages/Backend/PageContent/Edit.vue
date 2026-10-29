@@ -165,7 +165,7 @@ function showPreview() {
                         <div role="tablist" aria-label="Page content" class="flex overflow-x-auto border-b border-gray-200 bg-gray-50">
                             <button v-for="item in tabs" :key="item" type="button" role="tab" :aria-selected="tab === item" @click="changeTab(item)" class="px-4 py-3 text-sm font-semibold capitalize whitespace-nowrap border-b-2" :class="tab === item ? 'text-blue-600 border-blue-600 bg-white' : 'text-gray-500 border-transparent'">{{ item === 'raw' ? 'Raw JSON' : item === 'seo' ? 'SEO' : item === 'faq' ? 'FAQ' : item }}</button>
                         </div>
-                        <div class="p-6 space-y-4" role="tabpanel" :aria-label="tab">
+                        <div class="p-6 space-y-4" :class="{ 'max-h-[70vh] overflow-y-auto overflow-x-hidden overscroll-y-contain': tab === 'sections' }" :style="tab === 'sections' ? { scrollbarGutter: 'stable' } : undefined" :tabindex="tab === 'sections' ? 0 : undefined" role="tabpanel" :aria-label="tab">
                             <template v-if="tab === 'hero'">
                                 <p class="text-sm text-gray-500">Edit the hero heading, description, buttons and media for this page. Company logos and page layouts are managed by the website template.</p>
                                 <Field v-model="form.content.hero.badge.text" label="Eyebrow (small text above heading)" />
