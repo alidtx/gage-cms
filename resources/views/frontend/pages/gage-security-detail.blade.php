@@ -249,7 +249,7 @@
 
         @endif
         @include('frontend.components.faq', ['faqs' => $faqs])
-            <div class="mt-[120px]">
+            {{-- <div class="mt-[120px]">
                 <p class="eyebrow"><span></span>RELATED SERVICES</p>
                 <h2>You may also need.</h2>
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
@@ -300,7 +300,7 @@
                             </svg></a>
                     </article>
                 </div>
-            </div>
+            </div> --}}
             <div
                 class="mt-[120px] flex flex-col justify-between gap-9 rounded-[24px] bg-black px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
                 <div>
