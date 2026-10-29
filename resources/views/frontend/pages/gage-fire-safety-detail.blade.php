@@ -44,7 +44,10 @@
         ], $heroContent),
     ])
     <section class="section container">
-        <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-24">
+        @if ($includedSection !== null)
+            @include('frontend.components.whats-included', ['section' => $includedSection])
+        @else
+            <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-24">
             <div>
                 <p class="eyebrow"><span></span>WHAT’S INCLUDED</p>
                 <h2>Every component, left<br>spotless.</h2>
@@ -85,6 +88,7 @@
                     class="absolute inset-0 h-full w-full object-cover [clip-path:inset(0_0_0_50%)]" loading="lazy"><span
                     class="absolute inset-y-0 left-1/2 w-px bg-white/60" aria-hidden="true"></span></figure>
         </div>
+        @endif
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>WHO WE SERVE</p>
             <h2>From home kitchens to resort kitchens.</h2>

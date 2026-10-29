@@ -45,6 +45,9 @@
             $heroContent),
     ])  
         <section class="section container">
+            @if ($includedSection !== null)
+            @include('frontend.components.whats-included', ['section' => $includedSection])
+        @else
             <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-24">
                 <div>
                     <p class="eyebrow"><span></span>WHAT’S INCLUDED</p>
@@ -79,6 +82,7 @@
                     alt="GAGE security officer checking visitor credentials at a resort entrance"
                     class="aspect-[1.08] w-full rounded-[16px] object-cover" loading="lazy">
             </div>
+        @endif
             <div class="mt-[120px]">
                 <p class="eyebrow"><span></span>WHO WE SERVE</p>
                 <h2>Protection for every kind of property.</h2>

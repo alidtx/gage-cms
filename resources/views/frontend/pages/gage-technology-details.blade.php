@@ -47,7 +47,10 @@
     ])
  
     <section class="section container">
-        <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-24">
+        @if ($includedSection !== null)
+            @include('frontend.components.whats-included', ['section' => $includedSection])
+        @else
+            <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-24">
             <div>
                 <p class="eyebrow"><span></span>WHAT’S INCLUDED</p>
                 <h2>A system designed<br>around your site.</h2>
@@ -86,6 +89,7 @@
                 alt="GAGE engineers reviewing surveillance footage in a control room"
                 class="aspect-[1.08] w-full rounded-[16px] object-cover" loading="lazy">
         </div>
+        @endif
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>WHO WE SERVE</p>
             <h2>Built for the way the Maldives works.</h2>
