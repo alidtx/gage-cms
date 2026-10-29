@@ -233,53 +233,7 @@
                 </p>
             </article>
         </div>
-        <div class="mt-[120px]">
-            <p class="eyebrow"><span></span>FAQ</p>
-            <h2>Questions we’re often asked.</h2>
-            <div class="physical-faq mt-10 border-t border-[#c9cdd3]">
-                <details class="border-b border-[#c9cdd3] py-6" open>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        How often should a kitchen hood be cleaned?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">It depends on how much and what you cook. Busy
-                        commercial kitchens need cleaning more often than household kitchens — we’ll recommend a schedule
-                        after inspecting your system.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Do you clean the fire suppression system too?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. Every service includes cleaning all nozzles in
-                        the fire suppression system and flushing and degreasing the suppression pipes.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Will cleaning disrupt our kitchen service?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">We schedule each visit around your service hours to
-                        keep disruption to a minimum.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Can you service kitchens at resorts outside Malé?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. Our team services kitchens at resorts and
-                        properties across the Maldives.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        What records do we receive after a service?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">You receive a service record for your files and
-                        audits, with a recommended date for your next cleaning.</p>
-                </details>
-            </div>
-        </div>
+        @include('frontend.components.faq', ['faqs' => $faqs])
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>RELATED SERVICES</p>
             <h2>You may also need.</h2>

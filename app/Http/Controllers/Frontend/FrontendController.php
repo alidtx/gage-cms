@@ -57,7 +57,7 @@ class FrontendController extends Controller
 
     public function gageSecurityDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-security-detail', ['services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage-security-detail'), 'pageSeo' => $seo->forPage('gage-security-detail')]);
+        return view('frontend.pages.gage-security-detail', ['faqs' => $this->pageFaqs('gage-security-detail'), 'services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage-security-detail'), 'pageSeo' => $seo->forPage('gage-security-detail')]);
     }
 
     public function gageFireSafety(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
@@ -67,7 +67,7 @@ class FrontendController extends Controller
 
     public function gageFireSafetyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-fire-safety-detail', ['services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage-fire-safety-detail'), 'pageSeo' => $seo->forPage('gage-fire-safety-detail')]);
+        return view('frontend.pages.gage-fire-safety-detail', ['faqs' => $this->pageFaqs('gage-fire-safety-detail'), 'services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage-fire-safety-detail'), 'pageSeo' => $seo->forPage('gage-fire-safety-detail')]);
     }
 
     public function gageTrainingInstruction(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
@@ -86,12 +86,28 @@ class FrontendController extends Controller
 
     public function gageTechnologyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-technology-details', ['services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage-technology-detail'), 'pageSeo' => $seo->forPage('gage-technology-detail')]);
+        return view('frontend.pages.gage-technology-details', ['faqs' => $this->pageFaqs('gage-technology-detail'), 'services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage-technology-detail'), 'pageSeo' => $seo->forPage('gage-technology-detail')]);
     }
 
     public function gageProjectClient(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.gage-project-client', ['heroContent' => $heroes->forPage('gage_project_client'), 'pageSeo' => $seo->forPage('gage_project_client')]);
+    }
+
+    /** @return list<array{question: string, answer: string}> */
+    private function pageFaqs(string $slug): array
+    {
+        $page = PageContent::where('page', str_replace('-', '_', $slug))->where('is_active', true)->first()
+            ?? PageContent::where('page', $slug)->where('is_active', true)->first();
+        $faqs = $page?->content['faqs'] ?? [];
+
+        if (! is_array($faqs)) {
+            return [];
+        }
+
+        return array_values(array_filter($faqs, static fn (mixed $faq): bool => is_array($faq)
+            && is_string($faq['question'] ?? null) && trim($faq['question']) !== ''
+            && is_string($faq['answer'] ?? null) && trim($faq['answer']) !== ''));
     }
 
     /** @return Collection<int, Service> */

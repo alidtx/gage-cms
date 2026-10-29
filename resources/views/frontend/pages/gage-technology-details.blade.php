@@ -235,52 +235,7 @@
                     banks and institutions.</p>
             </article>
         </div>
-        <div class="mt-[120px]">
-            <p class="eyebrow"><span></span>FAQ</p>
-            <h2>Questions we’re often asked.</h2>
-            <div class="physical-faq mt-10 border-t border-[#c9cdd3]">
-                <details class="border-b border-[#c9cdd3] py-6" open>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Can I view my cameras remotely?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. We set up secure remote viewing so authorised
-                        people can watch live and recorded footage on mobile and desktop.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        How long is footage stored?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Storage is sized during design. We’ll recommend a
-                        recording period based on your camera count, resolution and needs.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Can you upgrade or take over an existing CCTV system?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Contact our engineers to confirm whether your
-                        existing system can be upgraded or brought under support.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Can CCTV work with our access control and alarms?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. As part of our ELV &amp; integrated technology
-                        service, we can bring CCTV, access control and intrusion alarms into one manageable system.</p>
-                </details>
-                <details class="border-b border-[#c9cdd3] py-6">
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                        Do you offer maintenance contracts?<span
-                            class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                            aria-hidden="true"></span></summary>
-                    <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. Preventive maintenance and annual maintenance
-                        contracts (AMC) keep your system running and extend its life.</p>
-                </details>
-            </div>
-        </div>
+        @include('frontend.components.faq', ['faqs' => $faqs])
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>RELATED SERVICES</p>
             <h2>You may also need.</h2>

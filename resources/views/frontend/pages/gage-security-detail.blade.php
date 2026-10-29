@@ -235,60 +235,7 @@
                         missions — and three-time GOLD100 awardee.</p>
                 </article>
             </div>
-            <div class="mt-[120px]">
-                <p class="eyebrow"><span></span>FAQ</p>
-                <h2>Questions we’re often asked.</h2>
-                <div class="physical-faq mt-10 border-t border-[#c9cdd3]">
-                    <details class="border-b border-[#c9cdd3] py-6" open>
-                        <summary
-                            class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                            Are your officers trained and certified?<span
-                                class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                                aria-hidden="true"></span></summary>
-                        <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. Our officers are trained through GAGE
-                            Training Institute, whose Certificate I in Security Officer Training is approved by the Maldives
-                            Qualifications Authority. The course covers access control, patrol techniques, observation,
-                            report writing, basic fire training and first aid.</p>
-                    </details>
-                    <details class="border-b border-[#c9cdd3] py-6">
-                        <summary
-                            class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                            Can you provide officers at resorts outside Malé?<span
-                                class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                                aria-hidden="true"></span></summary>
-                        <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. We deploy officers to resorts and
-                            properties across the Maldives.</p>
-                    </details>
-                    <details class="border-b border-[#c9cdd3] py-6">
-                        <summary
-                            class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                            How quickly can you start?<span
-                                class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                                aria-hidden="true"></span></summary>
-                        <p class="mt-5 pr-10 text-sm leading-7 text-muted">Contact our security team to confirm the
-                            deployment timeline for your property.</p>
-                    </details>
-                    <details class="border-b border-[#c9cdd3] py-6">
-                        <summary
-                            class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                            Can officers work alongside our existing CCTV or control room?<span
-                                class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                                aria-hidden="true"></span></summary>
-                        <p class="mt-5 pr-10 text-sm leading-7 text-muted">Yes. Officers can monitor your CCTV and work
-                            with your control room procedures. If you need new systems, our Security System service can
-                            design them for you.</p>
-                    </details>
-                    <details class="border-b border-[#c9cdd3] py-6">
-                        <summary
-                            class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-bold">
-                            What reports will we receive?<span
-                                class="faq-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dfe2e7] text-xl"
-                                aria-hidden="true"></span></summary>
-                        <p class="mt-5 pr-10 text-sm leading-7 text-muted">Daily occurrence logs and incident reports, with
-                            regular performance reviews with your management team.</p>
-                    </details>
-                </div>
-            </div>
+            @include('frontend.components.faq', ['faqs' => $faqs])
             <div class="mt-[120px]">
                 <p class="eyebrow"><span></span>RELATED SERVICES</p>
                 <h2>You may also need.</h2>
