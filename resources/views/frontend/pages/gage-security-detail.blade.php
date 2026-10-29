@@ -43,7 +43,7 @@
                 'breadcrumb' => ['title' => 'Service', 'class' => 'mb-10 flex gap-3 text-xs text-[#b9bec4]'],
             ],
             $heroContent),
-    ])  
+    ])
         <section class="section container">
             @if ($includedSection !== null)
             @include('frontend.components.whats-included', ['section' => $includedSection])
@@ -197,6 +197,9 @@
             </div>
         </section>
         <section class="section container">
+            @if ($whySection !== null)
+            @include('frontend.components.why-gage', ['section' => $whySection])
+        @else
             <p class="eyebrow"><span></span>WHY GAGE SECURITY</p>
             <h2>Standards you can see in every officer.</h2>
             <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -243,7 +246,9 @@
                         missions — and three-time GOLD100 awardee.</p>
                 </article>
             </div>
-            @include('frontend.components.faq', ['faqs' => $faqs])
+
+        @endif
+        @include('frontend.components.faq', ['faqs' => $faqs])
             <div class="mt-[120px]">
                 <p class="eyebrow"><span></span>RELATED SERVICES</p>
                 <h2>You may also need.</h2>

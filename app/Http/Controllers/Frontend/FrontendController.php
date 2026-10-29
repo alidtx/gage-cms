@@ -57,7 +57,7 @@ class FrontendController extends Controller
 
     public function gageSecurityDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-security-detail', ['audienceSection' => $this->pageSection('gage-security-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-security-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-security-detail'), 'services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage-security-detail'), 'pageSeo' => $seo->forPage('gage-security-detail')]);
+        return view('frontend.pages.gage-security-detail', ['whySection' => $this->pageSection('gage-security-detail', 'why_gage_security'), 'audienceSection' => $this->pageSection('gage-security-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-security-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-security-detail'), 'services' => $this->companyServices('gage_security'), 'companyTheme' => 'security', 'heroContent' => $heroes->forPage('gage-security-detail'), 'pageSeo' => $seo->forPage('gage-security-detail')]);
     }
 
     public function gageFireSafety(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
@@ -67,7 +67,7 @@ class FrontendController extends Controller
 
     public function gageFireSafetyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-fire-safety-detail', ['audienceSection' => $this->pageSection('gage-fire-safety-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-fire-safety-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-fire-safety-detail'), 'services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage-fire-safety-detail'), 'pageSeo' => $seo->forPage('gage-fire-safety-detail')]);
+        return view('frontend.pages.gage-fire-safety-detail', ['whySection' => $this->pageSection('gage-fire-safety-detail', 'why_gage_fire_safety'), 'audienceSection' => $this->pageSection('gage-fire-safety-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-fire-safety-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-fire-safety-detail'), 'services' => $this->companyServices('gage_fire_safety'), 'companyTheme' => 'fire-safety', 'heroContent' => $heroes->forPage('gage-fire-safety-detail'), 'pageSeo' => $seo->forPage('gage-fire-safety-detail')]);
     }
 
     public function gageTrainingInstruction(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
@@ -86,7 +86,7 @@ class FrontendController extends Controller
 
     public function gageTechnologyDetail(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        return view('frontend.pages.gage-technology-details', ['audienceSection' => $this->pageSection('gage-technology-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-technology-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-technology-detail'), 'services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage-technology-detail'), 'pageSeo' => $seo->forPage('gage-technology-detail')]);
+        return view('frontend.pages.gage-technology-details', ['whySection' => $this->pageSection('gage-technology-detail', 'why_gage_technology'), 'audienceSection' => $this->pageSection('gage-technology-detail', 'who_we_serve'), 'includedSection' => $this->pageSection('gage-technology-detail', 'whats_included'), 'faqs' => $this->pageFaqs('gage-technology-detail'), 'services' => $this->companyServices('gage_technology'), 'companyTheme' => 'technology', 'heroContent' => $heroes->forPage('gage-technology-detail'), 'pageSeo' => $seo->forPage('gage-technology-detail')]);
     }
 
     public function gageProjectClient(Request $request, FrontendHero $heroes, FrontendSeo $seo): View

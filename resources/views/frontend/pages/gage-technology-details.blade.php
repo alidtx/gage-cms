@@ -45,7 +45,7 @@
             ],
             $heroContent),
     ])
- 
+
     <section class="section container">
         @if ($includedSection !== null)
             @include('frontend.components.whats-included', ['section' => $includedSection])
@@ -198,7 +198,10 @@
         </div>
     </section>
     <section class="section container">
-        <p class="eyebrow"><span></span>WHY GAGE TECHNOLOGY</p>
+        @if ($whySection !== null)
+            @include('frontend.components.why-gage', ['section' => $whySection])
+        @else
+            <p class="eyebrow"><span></span>WHY GAGE TECHNOLOGY</p>
         <h2>One partner from design to support.</h2>
         <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <article><span
@@ -243,6 +246,8 @@
                     banks and institutions.</p>
             </article>
         </div>
+
+        @endif
         @include('frontend.components.faq', ['faqs' => $faqs])
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>RELATED SERVICES</p>

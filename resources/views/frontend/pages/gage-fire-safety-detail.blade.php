@@ -196,7 +196,10 @@
         </div>
     </section>
     <section class="section container">
-        <p class="eyebrow"><span></span>WHY GAGE FIRE SAFETY</p>
+        @if ($whySection !== null)
+            @include('frontend.components.why-gage', ['section' => $whySection])
+        @else
+            <p class="eyebrow"><span></span>WHY GAGE FIRE SAFETY</p>
         <h2>Fire safety specialists, not just cleaners.</h2>
         <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <article><span
@@ -241,6 +244,8 @@
                 </p>
             </article>
         </div>
+
+        @endif
         @include('frontend.components.faq', ['faqs' => $faqs])
         <div class="mt-[120px]">
             <p class="eyebrow"><span></span>RELATED SERVICES</p>

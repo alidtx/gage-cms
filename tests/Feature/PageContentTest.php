@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\PageContent;
 use App\Models\User;
+use App\Services\FrontendHero;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -252,9 +253,9 @@ class PageContentTest extends TestCase
         $this->post($url, [...$data, 'remove_image' => true])->assertSessionHasNoErrors();
         $this->assertNull($page->fresh()->media_id);
         Storage::assertMissing($oldImage->src);
-        $hero = app(AppServicesFrontendHero::class)->forPage($page->page);
+        $hero = app(FrontendHero::class)->forPage($page->page);
         $this->assertNull($hero['image']);
-        $this->assertNull(AppServicesFrontendHero::merge(['image' => ['src' => 'default.jpg']], $hero)['image']);
+        $this->assertNull(FrontendHero::merge(['image' => ['src' => 'default.jpg']], $hero)['image']);
         $this->post($url, $data)->assertSessionHasNoErrors();
         $this->assertTrue($page->fresh()->content['hero']['image_hidden']);
         $this->post($url, [...$data, 'image' => UploadedFile::fake()->image('replacement.png'), 'remove_image' => true])->assertSessionHasNoErrors();
