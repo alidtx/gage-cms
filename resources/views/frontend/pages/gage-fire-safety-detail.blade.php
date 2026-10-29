@@ -89,7 +89,10 @@
                     class="absolute inset-y-0 left-1/2 w-px bg-white/60" aria-hidden="true"></span></figure>
         </div>
         @endif
-        <div class="mt-[120px]">
+        @if ($audienceSection !== null)
+            @include('frontend.components.who-we-serve', ['section' => $audienceSection])
+        @else
+            <div class="mt-[120px]">
             <p class="eyebrow"><span></span>WHO WE SERVE</p>
             <h2>From home kitchens to resort kitchens.</h2>
             <p class="section-intro">We clean and maintain kitchen exhaust systems of every size, meeting the highest
@@ -138,6 +141,7 @@
                 </article>
             </div>
         </div>
+        @endif
         <div
             class="mt-[120px] flex flex-col items-start justify-between gap-6 rounded-[16px] bg-[#c61026] p-10 text-white lg:flex-row lg:items-center">
             <div class="flex items-start gap-6"><span class="hidden sm:block"><span

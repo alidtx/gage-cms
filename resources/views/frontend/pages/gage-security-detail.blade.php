@@ -83,6 +83,9 @@
                     class="aspect-[1.08] w-full rounded-[16px] object-cover" loading="lazy">
             </div>
         @endif
+            @if ($audienceSection !== null)
+            @include('frontend.components.who-we-serve', ['section' => $audienceSection])
+        @else
             <div class="mt-[120px]">
                 <p class="eyebrow"><span></span>WHO WE SERVE</p>
                 <h2>Protection for every kind of property.</h2>
@@ -133,6 +136,7 @@
                     </article>
                 </div>
             </div>
+        @endif
             <div
                 class="mt-[120px] flex flex-col items-start justify-between gap-6 rounded-[16px] bg-black p-10 text-white lg:flex-row lg:items-center">
                 <div class="flex items-start gap-6"><span class="hidden sm:block"><span

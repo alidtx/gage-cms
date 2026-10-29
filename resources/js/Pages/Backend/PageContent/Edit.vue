@@ -16,6 +16,13 @@ function sectionKey(item) {
     if (!sectionKeys.has(item)) sectionKeys.set(item, ++nextSectionKey);
     return sectionKeys.get(item);
 }
+const expandedDescriptions = ref(new Set());
+function hasDescription(item) {
+    return typeof item.description === 'string' && item.description.trim() !== '';
+}
+function showDescription(item) {
+    return hasDescription(item) || expandedDescriptions.value.has(sectionKey(item));
+}
 const props = defineProps({ pageContent: Object });
 const copy = value => JSON.parse(JSON.stringify(value));
 function contentDefaults(value) {
@@ -184,10 +191,16 @@ function showPreview() {
                                     <div class="flex items-center justify-between"><h4 class="font-semibold text-gray-700">{{ section.title || 'New section' }}</h4><div class="flex gap-3"><button type="button" :disabled="index === 0" @click="move(form.content.sections, index, -1)" aria-label="Move section up" class="disabled:opacity-30">↑</button><button type="button" :disabled="index === form.content.sections.length - 1" @click="move(form.content.sections, index, 1)" aria-label="Move section down" class="disabled:opacity-30">↓</button><button type="button" @click="form.content.sections.splice(index, 1)" class="text-red-500 text-sm">Delete</button></div></div>
                                     <div class="grid sm:grid-cols-2 gap-3"><Field v-model="section.key" label="Key" /><label class="text-sm text-gray-700">Layout type<select v-model="section.type" class="block w-full mt-1 rounded-lg border-gray-200"><option v-if="section.type && !['cards', 'text_image', 'image_cards', 'benefits', 'statistics', 'cta'].includes(section.type)" :value="section.type">{{ section.type }} (existing)</option><option value="cards">Cards / custom section</option><option value="text_image">Text + image</option><option value="image_cards">Image cards</option><option value="benefits">Benefits</option><option value="statistics">Statistics</option><option value="cta">Call to action</option></select></label><Field v-model="section.title" label="Title" /><Field v-model="section.subtitle" label="Subtitle / description" :multiline="section.type === 'text_image'" /></div>
                                     <SectionImage v-if="section.type === 'text_image'" :entry="section" :error="form.errors[`section_images.${index}.image`]" :alt-error="form.errors[`content.sections.${index}.image_alt`]" />
+                                    <p v-if="section.key === 'who_we_serve'" class="text-xs text-gray-500">Card icons: hotel, bank, factory, building, Font Awesome, or an emoji. Descriptions are optional.</p>
                                     <CustomFields v-model="form.content.sections[index]"  :reserved="['key', 'type', 'title', 'subtitle', 'items', 'image', 'image_alt', '_photo']" />
                                     <div class="border-t border-gray-200 pt-3"><div class="flex justify-between text-sm"><span>Items ({{ section.items?.length || 0 }})</span><button type="button" @click="(section.items ??= []).push({ title: '', icon: '', description: '' })" class="text-blue-600">+ Add Item</button></div>
                                         <div v-for="(item, itemIndex) in section.items" :key="sectionKey(item)" class="bg-white rounded-lg border border-gray-200 p-3 mt-3 space-y-2">
-                                            <div class="grid sm:grid-cols-2 gap-2"><Field v-model="item.title" label="Title" /><Field v-model="item.icon" label="Icon" /></div><Field v-model="item.description" label="Short description" />
+                                            <div class="grid sm:grid-cols-2 gap-2"><Field v-model="item.title" label="Title" /><Field v-model="item.icon" label="Icon" /></div><p class="text-xs text-gray-500">Icon: fa-solid fa-house, pasted Font Awesome &lt;i&gt; markup, or an emoji.</p>
+                                            <div v-if="showDescription(item)" class="space-y-2">
+                                                <Field v-model="item.description" label="Short description (optional)" />
+                                                <button v-if="!hasDescription(item)" type="button" @click="expandedDescriptions.delete(sectionKey(item))" class="text-xs text-gray-500">Hide description</button>
+                                            </div>
+                                            <button v-else type="button" @click="expandedDescriptions.add(sectionKey(item))" class="text-sm text-blue-600">+ Add description</button>
                                             <SectionImage v-if="section.type === 'image_cards'" :entry="item" :error="form.errors[`section_images.${index}.items.${itemIndex}`]" :alt-error="form.errors[`content.sections.${index}.items.${itemIndex}.image_alt`]" />
                                             <CustomFields v-model="section.items[itemIndex]"  :reserved="['title', 'icon', 'description', 'image', 'image_alt', '_photo']" />
                                             <div class="flex justify-end gap-3 text-xs"><button type="button" @click="move(section.items, itemIndex, -1)" :disabled="itemIndex === 0">Move up</button><button type="button" @click="move(section.items, itemIndex, 1)" :disabled="itemIndex === section.items.length - 1">Move down</button><button type="button" @click="section.items.splice(itemIndex, 1)" class="text-red-500">Remove item</button></div>
@@ -254,7 +267,7 @@ function showPreview() {
                 <p class="text-sm text-gray-500">{{ form.content.hero.badge.text }}</p><h2 class="text-3xl font-bold">{{ form.content.hero.title_line_1 }}</h2><p>{{ form.content.hero.subtitle }}</p>
                 <span v-if="form.content.hero.primary_cta.text" class="inline-block rounded-xl bg-blue-600 text-white px-4 py-2">{{ form.content.hero.primary_cta.text }}</span>
                 <span v-if="form.content.hero.secondary_cta.text" class="inline-block rounded-xl border border-gray-300 px-4 py-2">{{ form.content.hero.secondary_cta.text }}</span>
-                <div v-for="(section, index) in form.content.sections" :key="sectionKey(section)" class="border-t pt-4"><h3 class="text-xl font-semibold">{{ section.title }}</h3><p>{{ section.subtitle }}</p><div v-for="(item, i) in section.items" :key="i" class="mt-3"><h4 class="font-medium">{{ item.title }}</h4><p class="text-gray-600">{{ item.description }}</p></div></div>
+                <div v-for="(section, index) in form.content.sections" :key="sectionKey(section)" class="border-t pt-4"><h3 class="text-xl font-semibold">{{ section.title }}</h3><p>{{ section.subtitle }}</p><div v-for="(item, i) in section.items" :key="i" class="mt-3"><h4 class="font-medium">{{ item.title }}</h4><p v-if="hasDescription(item)" class="text-gray-600">{{ item.description }}</p></div></div>
                 <section v-if="form.content.faqs.length" class="border-t pt-4 space-y-3"><h3 class="text-xl font-semibold">Frequently Asked Questions</h3><details v-for="(faq, index) in form.content.faqs" :key="index" class="border border-gray-200 rounded-xl p-4"><summary class="cursor-pointer font-medium text-gray-800">{{ faq.question }}</summary><p class="mt-3 text-gray-600 whitespace-pre-line">{{ faq.answer }}</p></details></section>
                 <div v-if="form.content.team.length" class="border-t pt-4"><h3 class="font-semibold">Team</h3><p v-for="(member, i) in form.content.team" :key="i">{{ member.name }} — {{ member.role }}</p></div>
                 <div v-if="form.content.partners.length" class="border-t pt-4"><h3 class="font-semibold">Partners</h3><p>{{ form.content.partners.map(partner => partner.name).join(', ') }}</p></div>

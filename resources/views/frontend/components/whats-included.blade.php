@@ -29,7 +29,7 @@
                 <ul class="mt-7 space-y-3 text-sm leading-6 text-muted">
                     @foreach ($items as $item)
                         <li class="flex gap-3">
-                            <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-extrabold" style="color:{{ $accent }};background:{{ $tint }};" aria-hidden="true">✓</span>
+                            <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-xs font-extrabold" style="color:{{ $accent }};background:{{ $tint }};" aria-hidden="true">@include('frontend.components.section-icon', ['icon' => $text($item['icon'] ?? '') ?: '✓'])</span>
                             <div style="overflow-wrap:anywhere;">
                                 {{ $text($item['title'] ?? '') ?: $text($item['description'] ?? '') }}
                                 @if ($text($item['title'] ?? '') !== '' && $text($item['description'] ?? '') !== '')

@@ -21,6 +21,7 @@
 @if(filled($seo['twitter_site']))<meta name="twitter:site" content="{{ $seo['twitter_site'] }}">@endif
 <link rel="stylesheet" href="{{ asset('styles.css') }}?v={{ filemtime(public_path('styles.css')) }}">
 <link rel="stylesheet" href="{{ asset('frontend.css') }}?v={{ filemtime(public_path('frontend.css')) }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 @stack('styles')
 <script type="application/ld+json">{!! json_encode($seo['schema'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) !!}</script>
 @if($seo['gtm'])
