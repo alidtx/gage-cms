@@ -148,7 +148,7 @@
                 real-life, hands-on scenarios.</p>
             <div class="mt-12 grid gap-6 md:grid-cols-2">
                 <article class="overflow-hidden rounded-[16px] bg-white text-black"><img
-                        src="./public/assets/fire-page-1.jpg" alt="Thimarafushi Island Training Center"
+                        src="{{ asset('assets/fire-page-1.jpg') }}" alt="Thimarafushi Island Training Center"
                         class="aspect-[1.9] w-full object-cover" loading="lazy">
                     <div class="p-7">
                         <p class="text-xs font-bold tracking-wide text-[#c61026]">● OPERATIONAL</p>
@@ -164,7 +164,7 @@
                     </div>
                 </article>
                 <article class="overflow-hidden rounded-[16px] bg-white text-black"><img
-                        src="./public/assets/fire-page-2.jpg" alt="Thulusdoo Training Facility"
+                        src="{{ asset('assets/fire-page-2.jpg') }}" alt="Thulusdoo Training Facility"
                         class="aspect-[1.9] w-full object-cover" loading="lazy">
                     <div class="p-7">
                         <p class="text-xs font-bold tracking-wide text-[#c61026]">● COMING SOON</p>
