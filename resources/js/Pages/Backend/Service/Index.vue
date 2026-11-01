@@ -2,26 +2,25 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { computed, ref, watch, onUnmounted } from 'vue';
+import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 defineProps({ services: Object, entities: Array });
 const editing = ref(null);
 const imageUrl = ref(null);
-const form = useForm({ title: '', description: '', link: '', entity_id: '', icon: null });
-const iconInput = ref(null);
-const localIconUrl = ref(null);
-const iconPreview = computed(() => localIconUrl.value || imageUrl.value);
-watch(() => form.icon, file => {
-    if (localIconUrl.value) URL.revokeObjectURL(localIconUrl.value);
-    localIconUrl.value = file ? URL.createObjectURL(new Blob([file], { type: 'image/svg+xml' })) : null;
-});
-onUnmounted(() => { if (localIconUrl.value) URL.revokeObjectURL(localIconUrl.value); });
+const form = useForm({ title: '', description: '', link: '', entity_id: '', icon: '' });
+function iconClasses(value) {
+    const input = (value || '').trim();
+    const match = input.match(/^<i\s+class=["']([^"']+)["']\s*>\s*<\/i>$/i);
+    const classes = match ? match[1] : input;
+    return /^(?:fa-solid|fa-regular|fa-brands|fas|far|fab|fa)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/.test(classes) ? classes : '';
+}
+const iconPreview = computed(() => iconClasses(form.icon));
 const deletion = useForm({});
 const busy = computed(() => form.processing || deletion.processing);
-function reset() { editing.value = null; imageUrl.value = null; if (iconInput.value) iconInput.value.value = ''; form.reset(); form.clearErrors(); }
+function reset() { editing.value = null; imageUrl.value = null; form.reset(); form.clearErrors(); }
 function edit(service) {
     reset(); editing.value = service.id; imageUrl.value = service.icon_url;
-    for (const key of ['title', 'description', 'link', 'entity_id']) form[key] = service[key] ?? '';
+    for (const key of ['title', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
     document.getElementById('service-title')?.focus();
 }
 function save() {
@@ -75,13 +74,12 @@ function remove(service) {
                             class="text-xs text-gray-500">{{ (form.description || '').length }}/160 characters</span>
                         <InputError :message="form.errors.description" />
                     </label>
-                    <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700">SVG Icon<input
-                                ref="iconInput" type="file" accept=".svg"
-                                @change="form.icon = $event.target.files?.[0] || null"
-                                class="block mt-2 text-sm" /></label>
-                        <p class="text-xs text-gray-500 mt-2">Static SVG, up to 64 KB. Leave empty to keep the existing
-                            icon.</p><img v-if="iconPreview" :src="iconPreview" alt="SVG icon preview" class="w-14 h-14 mt-2"
-                            />
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700">Font Awesome icon
+                            <input v-model="form.icon" maxlength="255" placeholder='&lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;' class="mt-2 w-full border-gray-200 rounded-xl" />
+                        </label>
+                        <p class="text-xs text-gray-500 mt-2">Paste Font Awesome HTML or classes, e.g. fa-solid fa-house. Leave empty to remove the icon.</p>
+                        <i v-if="iconPreview" :class="iconPreview" class="block text-3xl mt-3" aria-hidden="true"></i>
                         <InputError :message="form.errors.icon" />
                     </div>
                 </fieldset>
@@ -105,7 +103,7 @@ function remove(service) {
                         </thead>
                         <tbody class="divide-y divide-gray-100">
                             <tr v-for="service in services.data" :key="service.id">
-                                <td class="px-5 py-4"><img v-if="service.icon_url" :src="service.icon_url"
+                                <td class="px-5 py-4"><i v-if="iconClasses(service.icon)" :class="iconClasses(service.icon)" class="text-3xl" aria-hidden="true"></i><img v-else-if="service.icon_url" :src="service.icon_url"
                                         :alt="service.title" class="w-14 h-14 rounded-lg object-cover" /><span v-else
                                         class="text-gray-400">—</span></td>
                                 <td class="px-5 py-4 text-gray-900">{{ service.title }}</td>

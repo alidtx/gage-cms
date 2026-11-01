@@ -15,6 +15,25 @@ class ServiceTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_font_awesome_icons_save_render_and_clear_for_all_entities(): void
+    {
+        $this->actingAs(User::factory()->create());
+        foreach (['gage_security', 'gage_fire_safety', 'gage_technology'] as $slug) {
+            $entity = Entity::factory()->create(['slug' => $slug, 'is_active' => true]);
+            $data = ['title' => 'Icon service', 'entity_id' => $entity->id, 'icon' => '<i class="fa-solid fa-house"></i>'];
+            $this->post('/backend/services', $data)->assertSessionHasNoErrors();
+            $service = Service::latest('id')->firstOrFail();
+            $this->assertSame('fa-solid fa-house', $service->icon);
+            $this->get('/'.str_replace('_', '-', $slug))->assertOk()
+                ->assertSee('<i class="fa-solid fa-house" aria-hidden="true"></i>', false);
+            $this->put('/backend/services/'.$service->id, [...$data, 'icon' => '<i class="fa-solid fa-house" onclick="alert(1)"></i>'])->assertSessionHasErrors('icon');
+            $this->put('/backend/services/'.$service->id, [...$data, 'icon' => 'fa-solid fa-shield'])->assertSessionHasNoErrors();
+            $this->assertSame('fa-solid fa-shield', $service->fresh()->icon);
+            $this->put('/backend/services/'.$service->id, [...$data, 'icon' => ''])->assertSessionHasNoErrors();
+            $this->assertNull($service->fresh()->icon);
+        }
+    }
+
     public function test_services_can_be_created_updated_and_deleted(): void
     {
         $entity = Entity::factory()->create();

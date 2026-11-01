@@ -23,6 +23,8 @@ class ServiceManager
                     $upload = MediaService::upload($data['icon'], 'services/'.$service->id, 'Service SVG Icon', fileable: $service);
                     $upload->update(['type' => 'image']);
                     $service->update(['media_id' => $upload->id, 'icon' => null]);
+                } elseif (array_key_exists('icon', $data)) {
+                    $service->update(['icon' => $data['icon'], 'media_id' => null]);
                 }
             });
         } catch (Throwable $exception) {
@@ -31,7 +33,7 @@ class ServiceManager
             }
             throw $exception;
         }
-        if ($upload && $previous && $previous->fileable_type === Service::class && $previous->fileable_id === $service->id) {
+        if (($upload || array_key_exists('icon', $data)) && $previous && $previous->fileable_type === Service::class && $previous->fileable_id === $service->id) {
             MediaService::delete($previous);
         }
     }

@@ -13,11 +13,19 @@ class SaveServiceRequest extends FormRequest
         return $this->user() !== null;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $icon = $this->input('icon');
+        if (is_string($icon) && preg_match('/^\s*<i\s+class=(["\'])([a-z0-9 -]+)\1\s*>\s*<\/i>\s*$/i', $icon, $matches)) {
+            $this->merge(['icon' => trim($matches[2])]);
+        }
+    }
+
     public function rules(): array
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'icon' => ['nullable', 'file', 'max:64', function (string $attribute, mixed $value, \Closure $fail): void {
+            'icon' => $this->hasFile('icon') ? ['nullable', 'file', 'max:64', function (string $attribute, mixed $value, \Closure $fail): void {
                 if (! $value instanceof UploadedFile || ! $value->isValid()) {
                     return;
                 }
@@ -49,7 +57,7 @@ class SaveServiceRequest extends FormRequest
                     libxml_clear_errors();
                     libxml_use_internal_errors($previous);
                 }
-            }],
+            }] : ['nullable', 'string', 'max:255', 'regex:/^(?:fa-solid|fa-regular|fa-brands|fas|far|fab|fa)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/'],
             'link' => ['nullable', 'string', 'max:2048', 'regex:~^(?:/(?!/)[^\\s\\\\]*|https?://[^\\s\\\\]+)$~i'],
             'description' => ['nullable', 'string', 'max:160'],
             'entity_id' => ['required', 'integer', Rule::exists('entities', 'id')->whereNull('deleted_at')],
