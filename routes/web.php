@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\SiteMapController;
 use App\Http\Controllers\Backend\SocialLinkController;
 use App\Http\Controllers\Backend\TrainingEnquiryController;
+use App\Http\Controllers\Backend\UrlRedirectController;
 use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\Frontend\EntityImageController;
 use App\Http\Controllers\Frontend\FrontendController;
@@ -68,6 +69,8 @@ Route::middleware('auth')
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
         Route::post('/notifications/{notification}/open', [NotificationController::class, 'open'])->name('notifications.open');
+
+        Route::resource('url-redirects', UrlRedirectController::class)->parameters(['url-redirects' => 'urlRedirect'])->only(['index', 'store', 'update', 'destroy']);
 
         Route::get('/sitemap', [SiteMapController::class, 'index'])->name('sitemap.index');
         Route::put('/sitemap', [SiteMapController::class, 'update'])->name('sitemap.update');

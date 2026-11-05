@@ -8,7 +8,8 @@ const programMenu = [
     { route: 'backend.programme-groups.index', pattern: 'backend.programme-groups.*', label: 'Programme Groups' },
     { route: 'backend.training-enquiries.index', pattern: 'backend.training-enquiries.*', label: 'Training Enquiries' },
 ];
-const openDropdown = ref(programMenu.some(item => route().current(item.pattern)) ? 'programs' : route().current('backend.sitemap.*') || route().current('backend.pages.*') ? 'content' : null);
+const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global-settings.*', 'backend.url-redirects.*'];
+const openDropdown = ref(programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
 
 const toggleDropdown = (key) => {
     openDropdown.value = openDropdown.value === key ? null : key;
@@ -182,6 +183,12 @@ const markAllAsRead = () => {
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-sitemap w-4"></i>
                             <span>Sitemap</span>
+                        </Link>
+                        <Link :href="route('backend.url-redirects.index')"
+                            :aria-current="route().current('backend.url-redirects.*') ? 'page' : undefined"
+                            :class="{ 'bg-blue-600 text-white': route().current('backend.url-redirects.*') }"
+                            class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
+                            <i class="fas fa-random w-4" aria-hidden="true"></i><span>URL Redirects</span>
                         </Link>
                         <!-- <a href="#redirects"
                             class="sub-item flex items-center justify-between px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
