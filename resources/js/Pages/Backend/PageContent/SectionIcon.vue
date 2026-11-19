@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref, watch, onUnmounted } from 'vue';
-const props = defineProps({ entry: Object, error: String });
+const props = defineProps({ entry: Object, error: String, currentUrl: String });
 const localUrl = ref(null);
 const input = ref(null);
 const localError = ref('');
-const savedUrl = computed(() => /^\/storage\/pages\/\d+\/sections\/[a-zA-Z0-9-]+\.svg$/.test(props.entry.icon || '') ? props.entry.icon : null);
+const savedUrl = computed(() => props.entry.icon && props.currentUrl ? props.currentUrl : /^\/storage\/pages\/\d+\/sections\/[a-zA-Z0-9-]+\.svg$/.test(props.entry.icon || '') ? props.entry.icon : null);
 watch(() => props.entry._icon, file => {
     if (localUrl.value) URL.revokeObjectURL(localUrl.value);
     localUrl.value = file ? URL.createObjectURL(file) : null;

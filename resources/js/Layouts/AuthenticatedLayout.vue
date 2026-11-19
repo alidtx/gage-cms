@@ -56,6 +56,12 @@ onUnmounted(() => {
 
 
 const page = usePage();
+const currentUser = computed(() => page.props.auth?.user);
+const userInitials = computed(() => {
+    const names = (currentUser.value?.name || '').trim().split(/\s+/).filter(Boolean);
+    return (names.length > 1 ? [names[0], names[names.length - 1]] : names)
+        .map(name => Array.from(name)[0]).join('').toUpperCase() || 'U';
+});
 const notifications = computed(() => page.props.notificationFeed?.items ?? []);
 const unreadCount = computed(() => page.props.notificationFeed?.unreadCount ?? 0);
 usePoll(30000, { only: ['notificationFeed'] });
@@ -301,11 +307,11 @@ const markAllAsRead = () => {
                         <div class="flex items-center space-x-3">
                             <div
                                 class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
-                                AT
+                                {{ userInitials }}
                             </div>
                             <div>
-                                <p class="text-sm font-semibold text-gray-800">Ali Taleb</p>
-                                <p class="text-xs text-gray-500">Administrator</p>
+                                <p class="text-sm font-semibold text-gray-800">{{ currentUser?.name || 'Account' }}</p>
+                                <p class="text-xs text-gray-500">{{ currentUser?.email }}</p>
                             </div>
                         </div>
                     </div>

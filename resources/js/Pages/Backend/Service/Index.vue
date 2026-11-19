@@ -1,12 +1,14 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/InputError.vue';
+import SectionIcon from '../PageContent/SectionIcon.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 defineProps({ services: Object, entities: Array });
 const editing = ref(null);
 const imageUrl = ref(null);
+const iconEntry = ref({ icon: '', _icon: null });
 const form = useForm({ title: '', description: '', link: '', entity_id: '', icon: '' });
 function iconClasses(value) {
     const input = (value || '').trim();
@@ -14,18 +16,22 @@ function iconClasses(value) {
     const classes = match ? match[1] : input;
     return /^(?:fa-solid|fa-regular|fa-brands|fas|far|fab|fa)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/.test(classes) ? classes : '';
 }
-const iconPreview = computed(() => iconClasses(form.icon));
 const deletion = useForm({});
 const busy = computed(() => form.processing || deletion.processing);
-function reset() { editing.value = null; imageUrl.value = null; form.reset(); form.clearErrors(); }
+function reset() { editing.value = null; imageUrl.value = null; iconEntry.value = { icon: '', _icon: null }; form.reset(); form.clearErrors(); }
 function edit(service) {
     reset(); editing.value = service.id; imageUrl.value = service.icon_url;
+    iconEntry.value = { icon: service.icon || service.icon_url || '', _icon: null };
     for (const key of ['title', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
     document.getElementById('service-title')?.focus();
 }
 function save() {
     if (busy.value) return;
-    form.transform(data => ({ ...data, ...(editing.value ? { _method: 'put' } : {}) }))
+    form.transform(({ icon, ...data }) => ({
+        ...data,
+        ...(iconEntry.value._icon ? { icon: iconEntry.value._icon } : !iconEntry.value.icon ? { icon: null } : {}),
+        ...(editing.value ? { _method: 'put' } : {}),
+    }))
         .post(route(editing.value ? 'backend.services.update' : 'backend.services.store', editing.value || undefined), {
             forceFormData: true, preserveScroll: true,
             onSuccess: () => { reset(); toast.success('Service saved.'); },
@@ -75,12 +81,7 @@ function remove(service) {
                         <InputError :message="form.errors.description" />
                     </label>
                     <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700">Font Awesome icon
-                            <input v-model="form.icon" maxlength="255" placeholder='&lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;' class="mt-2 w-full border-gray-200 rounded-xl" />
-                        </label>
-                        <p class="text-xs text-gray-500 mt-2">Paste Font Awesome HTML or classes, e.g. fa-solid fa-house. Leave empty to remove the icon.</p>
-                        <i v-if="iconPreview" :class="iconPreview" class="block text-3xl mt-3" aria-hidden="true"></i>
-                        <InputError :message="form.errors.icon" />
+                        <SectionIcon :entry="iconEntry" :current-url="imageUrl" :error="form.errors.icon" />
                     </div>
                 </fieldset>
                 <div class="mt-6 flex justify-end gap-3"><button v-if="editing" type="button" @click="reset"
@@ -104,7 +105,7 @@ function remove(service) {
                         <tbody class="divide-y divide-gray-100">
                             <tr v-for="service in services.data" :key="service.id">
                                 <td class="px-5 py-4"><i v-if="iconClasses(service.icon)" :class="iconClasses(service.icon)" class="text-3xl" aria-hidden="true"></i><img v-else-if="service.icon_url" :src="service.icon_url"
-                                        :alt="service.title" class="w-14 h-14 rounded-lg object-cover" /><span v-else
+                                        :alt="service.title" class="w-14 h-14 rounded-lg object-contain" /><span v-else
                                         class="text-gray-400">—</span></td>
                                 <td class="px-5 py-4 text-gray-900">{{ service.title }}</td>
                                 <td class="px-5 py-4 text-sm text-gray-600">{{ service.entity?.name || '—' }}</td>
