@@ -6,6 +6,7 @@ import Field from '../Entity/EntityField.vue';
 import MapPreview from './MapPreview.vue';
 import CustomFields from './CustomFields.vue';
 import SectionImage from './SectionImage.vue';
+import SectionIcon from './SectionIcon.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch, onUnmounted } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -89,7 +90,7 @@ const tabs = ['hero', 'sections', 'team', 'partners', 'maps', 'faq', 'seo', 'raw
 const raw = ref('');
 const rawError = ref('');
 const preview = ref(false);
-const liveJson = computed(() => JSON.stringify(form.content, (key, value) => key === '_photo' ? undefined : value, 2));
+const liveJson = computed(() => JSON.stringify(form.content, (key, value) => ['_photo', '_icon'].includes(key) ? undefined : value, 2));
 function changeTab(next) {
     if (tab.value === 'raw' && next !== 'raw' && !applyJson()) return;
     if (next === 'raw') raw.value = liveJson.value;
@@ -126,7 +127,7 @@ function applyJson() {
 }
 function save() {
     if (form.processing || (tab.value === 'raw' && !applyJson())) return;
-    form.transform(data => ({ ...data, _method: 'put', section_images: data.content.sections.map(section => ({ image: section._photo ?? null, items: (section.items ?? []).map(item => item._photo ?? null) })), partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => key === '_photo' ? undefined : value), meta: JSON.stringify(data.meta) }))
+    form.transform(data => ({ ...data, _method: 'put', section_icons: data.content.sections.map(section => (section.items ?? []).map(item => item._icon ?? null)), section_images: data.content.sections.map(section => ({ image: section._photo ?? null, items: (section.items ?? []).map(item => item._photo ?? null) })), partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => ['_photo', '_icon'].includes(key) ? undefined : value), meta: JSON.stringify(data.meta) }))
         .post(route('backend.pages.update', props.pageContent.id), {
             forceFormData: true, preserveScroll: true,
             onSuccess: () => { form.image = null; form.remove_image = false; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); if (videoInput.value) videoInput.value.value = ''; form.defaults(); toast.success('Page saved.'); },
@@ -203,14 +204,14 @@ function showPreview() {
                                     <CustomFields v-model="form.content.sections[index]"  :reserved="['key', 'type', 'title', 'subtitle', 'items', 'image', 'image_alt', '_photo']" />
                                     <div class="border-t border-gray-200 pt-3"><div class="flex justify-between text-sm"><span>Items ({{ section.items?.length || 0 }})</span><button type="button" @click="(section.items ??= []).push({ title: '', icon: '', description: '' })" class="text-blue-600">+ Add Item</button></div>
                                         <div v-for="(item, itemIndex) in section.items" :key="sectionKey(item)" class="bg-white rounded-lg border border-gray-200 p-3 mt-3 space-y-2">
-                                            <div class="grid sm:grid-cols-2 gap-2"><Field v-model="item.title" label="Title" /><Field v-model="item.icon" label="Icon" /></div><p class="text-xs text-gray-500">Icon: fa-solid fa-house, pasted Font Awesome &lt;i&gt; markup, or an emoji.</p>
+                                            <div class="grid sm:grid-cols-2 gap-2"><Field v-model="item.title" label="Title" /><SectionIcon :entry="item" :error="form.errors[`section_icons.${index}.${itemIndex}`] || form.errors[`content.sections.${index}.items.${itemIndex}.icon`]" /></div>
                                             <div v-if="showDescription(item)" class="space-y-2">
                                                 <Field v-model="item.description" label="Short description (optional)" />
                                                 <button v-if="!hasDescription(item)" type="button" @click="expandedDescriptions.delete(sectionKey(item))" class="text-xs text-gray-500">Hide description</button>
                                             </div>
                                             <button v-else type="button" @click="expandedDescriptions.add(sectionKey(item))" class="text-sm text-blue-600">+ Add description</button>
                                             <SectionImage v-if="section.type === 'image_cards'" :entry="item" :error="form.errors[`section_images.${index}.items.${itemIndex}`]" :alt-error="form.errors[`content.sections.${index}.items.${itemIndex}.image_alt`]" />
-                                            <CustomFields v-model="section.items[itemIndex]"  :reserved="['title', 'icon', 'description', 'image', 'image_alt', '_photo']" />
+                                            <CustomFields v-model="section.items[itemIndex]"  :reserved="['title', 'icon', 'description', 'image', 'image_alt', '_photo', '_icon']" />
                                             <div class="flex justify-end gap-3 text-xs"><button type="button" @click="move(section.items, itemIndex, -1)" :disabled="itemIndex === 0">Move up</button><button type="button" @click="move(section.items, itemIndex, 1)" :disabled="itemIndex === section.items.length - 1">Move down</button><button type="button" @click="section.items.splice(itemIndex, 1)" class="text-red-500">Remove item</button></div>
                                         </div>
                                     </div>

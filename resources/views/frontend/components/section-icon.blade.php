@@ -19,7 +19,9 @@
     ];
 
 @endphp
-@if ($isFontAwesome)
+@if (preg_match('~^/storage/pages/[0-9]+/sections/[a-zA-Z0-9-]+\.svg$~', $icon))
+    <img src="{{ $icon }}" alt="" aria-hidden="true" style="width:25px;height:25px;max-width:100%;max-height:100%;object-fit:contain;" loading="lazy">
+@elseif ($isFontAwesome)
     <i class="{{ implode(' ', $safeTokens) }}" aria-hidden="true"></i>
 @elseif (isset($icons[$icon]))
     <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icons[$icon] }}" /></svg>

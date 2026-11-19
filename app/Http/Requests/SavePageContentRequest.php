@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\StaticSvg;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -42,6 +43,10 @@ class SavePageContentRequest extends FormRequest
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
             'partner_logos' => ['sometimes', 'array', 'max:100'],
             'partner_logos.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+            'section_icons' => ['sometimes', 'array', 'max:100'],
+            'section_icons.*' => ['array', 'max:100'],
+            'section_icons.*.*' => ['nullable', 'file', 'max:64', new StaticSvg],
+            'content.sections.*.items.*.icon' => ['nullable', 'string', 'max:2048'],
             'section_images' => ['sometimes', 'array', 'max:100'],
             'section_images.*' => ['array:image,items'],
             'section_images.*.image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],

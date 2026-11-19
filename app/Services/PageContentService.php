@@ -6,6 +6,7 @@ use App\Models\PageContent;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Throwable;
 
 class PageContentService
@@ -28,7 +29,7 @@ class PageContentService
         $previous = $pageContent->media;
         try {
             DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, &$sectionPaths, $oldVideo): void {
-                $pageContent->fill(collect($data)->except(['image', 'remove_image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images'])->all())->save();
+                $pageContent->fill(collect($data)->except(['image', 'remove_image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images', 'section_icons'])->all())->save();
                 $content = $pageContent->content ?? [];
                 foreach ($data['section_images'] ?? [] as $index => $images) {
                     if (! isset($content['sections'][$index])) {
@@ -40,6 +41,18 @@ class PageContentService
                     foreach ($images['items'] ?? [] as $itemIndex => $image) {
                         if ($image instanceof UploadedFile && isset($content['sections'][$index]['items'][$itemIndex])) {
                             $content['sections'][$index]['items'][$itemIndex]['image'] = $this->storeSectionImage($pageContent, $image, $sectionPaths);
+                        }
+                    }
+                }
+                foreach ($data['section_icons'] ?? [] as $index => $icons) {
+                    foreach ($icons as $itemIndex => $icon) {
+                        if ($icon instanceof UploadedFile && isset($content['sections'][$index]['items'][$itemIndex])) {
+                            $path = $icon->storeAs('pages/'.$pageContent->id.'/sections', Str::uuid().'.svg', 'public');
+                            if (! $path) {
+                                throw new \RuntimeException('Unable to store the section icon.');
+                            }
+                            $sectionPaths[] = $path;
+                            $content['sections'][$index]['items'][$itemIndex]['icon'] = '/storage/'.$path;
                         }
                     }
                 }
@@ -164,6 +177,9 @@ class PageContentService
         $images = [];
         foreach ($sections as $section) {
             foreach ([$section, ...($section['items'] ?? [])] as $entry) {
+                if (is_string($entry['icon'] ?? null)) {
+                    $images[] = $entry['icon'];
+                }
                 if (is_string($entry['image'] ?? null)) {
                     $images[] = $entry['image'];
                 }
