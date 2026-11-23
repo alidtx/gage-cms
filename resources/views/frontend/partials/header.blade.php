@@ -9,7 +9,7 @@
                             d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3">
                         </path>
                     </svg>
-                    <span class="hidden text-gray-400 sm:inline font-normal">Round-the-clock support</span> +960 4009
+                    <span class="hidden text-gray-400 sm:inline font-normal">24/7</span> +960 4009
                     199</a>
                 <a href="mailto:info@gage.com.mv" class="hidden items-center gap-2 sm:flex">
                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -25,15 +25,7 @@
                 @include('frontend.components.weather-forecast')
             @endif
             <a href="https://shop.gage.com.mv" target="_blank" rel="noreferrer" class="flex items-center gap-1">
-                <span class="hidden md:inline">Shop safety &amp; security products at </span>GAGE Store<svg
-                    xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right">
-                    <path d="M7 7h10v10">
-                    </path>
-                    <path d="M7 17 17 7">
-                    </path>
-                </svg>
+                <span class="hidden md:inline">Shop Gage Store
             </a>
         </div>
     </div>

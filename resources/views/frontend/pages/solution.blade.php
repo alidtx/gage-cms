@@ -108,7 +108,7 @@
                                 security</li>
                         </ul><a href="./GAGE-Security.html"
                             class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-extrabold"
-                            style="color:#000000">Explore GAGE Security<svg width="17" height="17"
+                            style="color:#000000">Explore<svg width="17" height="17"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 aria-hidden="true">
                                 <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -139,7 +139,7 @@
                                 maintenance contracts (AMC)</li>
                         </ul><a href="./GAGE-Fire-Safety.html"
                             class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-extrabold"
-                            style="color:#c61026">Explore GAGE Fire Safety<svg width="17" height="17"
+                            style="color:#c61026">Explore<svg width="17" height="17"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 aria-hidden="true">
                                 <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -170,7 +170,7 @@
                                 vocational training with a job link</li>
                         </ul><a href="./GAGE-Training-Institute.html"
                             class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-extrabold"
-                            style="color:#2430ce">Explore the Institute<svg width="17" height="17"
+                            style="color:#2430ce">Explore<svg width="17" height="17"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 aria-hidden="true">
                                 <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -201,7 +201,7 @@
                                 maintenance and AMC</li>
                         </ul><a href="./GAGE-Technology.html"
                             class="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-extrabold"
-                            style="color:#197379">Explore GAGE Technology<svg width="17" height="17"
+                            style="color:#197379">Explore<svg width="17" height="17"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 aria-hidden="true">
                                 <path d="M5 12h14m-6-6 6 6-6 6" />
