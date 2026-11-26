@@ -5,7 +5,7 @@
                 $color = match ($entity->category) {
                     'safety' => '#c61026',
                     'training' => '#4800cc',
-                    'consulting', 'marine' => '#197379',
+                    'technology', 'consulting', 'marine' => '#197379',
                     'retail' => '#442424',
                     default => '#000000',
                 };

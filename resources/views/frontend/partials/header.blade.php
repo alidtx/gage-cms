@@ -25,7 +25,7 @@
                 @include('frontend.components.weather-forecast')
             @endif
             <a href="https://shop.gage.com.mv" target="_blank" rel="noreferrer" class="flex items-center gap-1">
-                <span class="hidden md:inline">Shop Gage Store
+                <span class="hidden md:inline">Shop at gage store</span>
             </a>
         </div>
     </div>
