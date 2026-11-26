@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProgramController;
 use App\Http\Controllers\Backend\ProgrammeGroupController;
 use App\Http\Controllers\Backend\ServiceController;
+use App\Http\Controllers\Backend\ServicePageController;
 use App\Http\Controllers\Backend\SiteMapController;
 use App\Http\Controllers\Backend\SocialLinkController;
 use App\Http\Controllers\Backend\TrainingEnquiryController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\PageHeroImageController;
 use App\Http\Controllers\Frontend\ProgrammeController;
 use App\Http\Controllers\Frontend\SeoImageController;
+use App\Http\Controllers\Frontend\ServiceDetailController;
 use App\Http\Controllers\Frontend\ServiceIconController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,15 +35,17 @@ Route::get('/training/programmes', [ProgrammeController::class, 'index'])->name(
 Route::get('/training/divisions/{division:slug}', [ProgrammeController::class, 'show'])->name('frontend.programmes.show');
 Route::post('/training/divisions/{division:slug}/enquiry', [ProgrammeController::class, 'enquire'])->middleware('throttle:5,1')->name('frontend.programmes.enquire');
 
+Route::get('/{company}/services/{slug}', [ServiceDetailController::class, 'show'])->whereIn('company', ['gage-security', 'gage-fire-safety', 'gage-technology'])->name('frontend.services.show');
+
 Route::get('/privacy-policy', [FrontendController::class, 'privacyPolicy'])->name('frontend.privacy-policy');
 Route::get('/about', [FrontendController::class, 'about'])->name('frontend.about');
 Route::get('/news', [App\Http\Controllers\Frontend\NewsController::class, 'index'])->name('frontend.news');
 Route::get('/news/{slug}/image/{type}', [App\Http\Controllers\Frontend\NewsController::class, 'image'])->name('frontend.news.image');
 Route::get('/news/{slug}', [App\Http\Controllers\Frontend\NewsController::class, 'show'])->name('frontend.news.show');
 Route::get('/gage-security', [FrontendController::class, 'gageSecurity'])->name('frontend.gage-security');
-Route::get('/gage-security-detail', [FrontendController::class, 'gageSecurityDetail'])->name('frontend.gage-security-detail');
-Route::get('/gage-fire-safety-detail', [FrontendController::class, 'gageFireSafetyDetail'])->name('frontend.gage-fire-safety-detail');
-Route::get('/gage-technology-detail', [FrontendController::class, 'gageTechnologyDetail'])->name('frontend.gage-technology-detail');
+Route::permanentRedirect('/gage-security-detail', '/gage-security')->name('frontend.gage-security-detail');
+Route::permanentRedirect('/gage-fire-safety-detail', '/gage-fire-safety')->name('frontend.gage-fire-safety-detail');
+Route::permanentRedirect('/gage-technology-detail', '/gage-technology')->name('frontend.gage-technology-detail');
 Route::get('/gage-fire-safety', [FrontendController::class, 'gageFireSafety'])->name('frontend.gage-fire-safety');
 Route::get('/gage-training-instruction', [FrontendController::class, 'gageTrainingInstruction'])->name('frontend.gage-training-instruction');
 Route::get('/gage-technology', [FrontendController::class, 'gageTechnology'])->name('frontend.gage-technology');
@@ -116,6 +120,7 @@ Route::middleware('auth')
             ->name('news-category.index');
         Route::get('/entities/{entity}/image', [EntityController::class, 'image'])->name('entities.image');
         Route::resource('entities', EntityController::class)->only(['index', 'edit', 'store', 'update', 'destroy']);
+        Route::post('/services/{service}/page', [ServicePageController::class, 'store'])->name('services.page');
         Route::get('/services/{service}/image', [ServiceController::class, 'image'])->name('services.image');
         Route::resource('services', ServiceController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('programs', ProgramController::class)->parameters(['programs' => 'program'])->only(['index', 'store', 'update', 'destroy']);

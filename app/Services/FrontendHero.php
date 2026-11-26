@@ -10,12 +10,16 @@ class FrontendHero
     /** @return array<string, mixed> */
     public function forPage(string $slug): array
     {
-        $defaults = [];
         $page = PageContent::with('media')->where('page', str_replace('-', '_', $slug))->where('is_active', true)->first()
             ?? PageContent::with('media')->where('page', str_replace('_', '-', $slug))->where('is_active', true)->first();
-        if (! $page) {
-            return $defaults;
-        }
+
+        return $page ? $this->forRecord($page) : [];
+    }
+
+    public function forRecord(PageContent $page): array
+    {
+        $defaults = [];
+        $slug = $page->page;
         $content = data_get($page->content, 'hero', []);
         $text = static fn (mixed $value): string => is_string($value) ? trim(strip_tags($value)) : '';
         $title = $text(data_get($content, 'title_line_1'));

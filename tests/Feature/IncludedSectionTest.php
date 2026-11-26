@@ -23,7 +23,7 @@ class IncludedSectionTest extends TestCase
                 ]]]]);
         }
         foreach ($slugs as $slug) {
-            $response = $this->get('/'.$slug)->assertOk()->assertSee('Included '.$slug)
+            $response = $this->getDefaultServiceDetail($slug)->assertOk()->assertSee('Included '.$slug)
                 ->assertSee('/storage/'.$slug.'.jpg')->assertSee('Photo '.$slug)
                 ->assertSee('First paragraph')->assertSee('Second paragraph')
                 ->assertSeeInOrder(['First checklist item', 'Second checklist item']);
@@ -38,19 +38,19 @@ class IncludedSectionTest extends TestCase
         PageContent::factory()->create(['page' => 'gage-security-detail', 'is_active' => true,
             'content' => ['sections' => [['key' => 'whats_included', 'title' => '<script>alert(1)</script>',
                 'image' => 'javascript:alert(1)', 'items' => [['description' => 'Description-only point']]]]]]);
-        $this->get('/gage-security-detail')->assertOk()->assertSee('<script>alert(1)</script>')
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()->assertSee('<script>alert(1)</script>')
             ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('javascript:alert(1)', false)
             ->assertSee('Description-only point')->assertDontSee('physical-page-1.jpg');
     }
 
     public function test_default_content_remains_until_an_active_matching_section_is_saved(): void
     {
-        $this->get('/gage-security-detail')->assertOk()->assertSee('Officers on site.');
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()->assertSee('Officers on site.');
         $page = PageContent::factory()->create(['page' => 'gage-security-detail', 'is_active' => false,
             'content' => ['sections' => [['key' => 'whats_included', 'title' => 'Unpublished overview']]]]);
-        $this->get('/gage-security-detail')->assertSee('Officers on site.')->assertDontSee('Unpublished overview');
+        $this->getDefaultServiceDetail('gage-security-detail')->assertSee('Officers on site.')->assertDontSee('Unpublished overview');
         $page->update(['is_active' => true, 'content' => ['sections' => [['key' => 'whats_included', 'title' => '', 'items' => []]]]]);
-        $this->get('/gage-security-detail')->assertDontSee('Officers on site.')
+        $this->getDefaultServiceDetail('gage-security-detail')->assertDontSee('Officers on site.')
             ->assertDontSee('data-section-key="whats_included"', false);
     }
 }

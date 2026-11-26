@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Service;
 use App\Models\SiteMap;
 use DOMDocument;
 use Illuminate\Support\Collection;
@@ -30,7 +31,7 @@ class SiteMapService
                 'include' => $setting?->include ?? true,
                 'priority' => $setting?->priority ?? $defaults['priority'],
                 'change_frequency' => $setting?->change_frequency ?? $defaults['change_frequency'],
-                'page_count' => count(config('sitemap.pages', [])[$type] ?? []),
+                'page_count' => count($this->paths($type)),
             ];
         })->values();
     }
@@ -56,7 +57,7 @@ class SiteMapService
         $seen = [];
 
         foreach ($this->settings()->where('include', true) as $setting) {
-            foreach (config('sitemap.pages', [])[$setting['content_type']] ?? [] as $path) {
+            foreach ($this->paths($setting['content_type']) as $path) {
                 $location = rtrim(config('app.url'), '/').'/'.ltrim($path, '/');
                 if (isset($seen[$location])) {
                     continue;
@@ -85,8 +86,18 @@ class SiteMapService
         Cache::put($this->cacheKey(), $this->generate(), 3600);
     }
 
+    private function paths(string $type): array
+    {
+        $paths = config('sitemap.pages', [])[$type] ?? [];
+        if ($type === 'Services') {
+            $paths = [...$paths, ...Service::with('entity')->whereHas('entity', fn ($query) => $query->where('is_active', true))->get()->map(fn (Service $service) => $service->detailPath())->filter()->all()];
+        }
+
+        return array_values(array_unique($paths));
+    }
+
     private function cacheKey(): string
     {
-        return 'sitemap:'.sha1(config('app.url').json_encode(config('sitemap.pages')));
+        return 'sitemap:'.sha1(config('app.url').json_encode(config('sitemap.pages')).json_encode($this->paths('Services')));
     }
 }

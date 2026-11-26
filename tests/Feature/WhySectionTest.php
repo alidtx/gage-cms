@@ -28,7 +28,7 @@ class WhySectionTest extends TestCase
                 ]]]);
         }
         foreach ($pages as [$slug, $key, $label]) {
-            $response = $this->get('/'.$slug)->assertOk()->assertSee($label)->assertSee('Benefits '.$key)
+            $response = $this->getDefaultServiceDetail($slug)->assertOk()->assertSee($label)->assertSee('Benefits '.$key)
                 ->assertSeeInOrder(['First benefit', 'Second benefit'])->assertSee('<script>alert(1)</script>')
                 ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('Wrong generic section')
                 ->assertSee('<i class="fa-solid fa-shield" aria-hidden="true"></i>', false);

@@ -151,9 +151,9 @@ function showPreview() {
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div class="flex items-center gap-4">
                     <Link :href="route('backend.pages.index')" aria-label="Back to pages" class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center"><i class="fas fa-arrow-left" aria-hidden="true"></i></Link>
-                    <div><h2 class="text-xl font-semibold text-gray-800">{{ form.name }}</h2><p class="text-sm text-gray-500">Editing page · <span class="font-mono text-xs">{{ form.slug }}</span></p></div>
+                    <div><h2 class="text-xl font-semibold text-gray-800">{{ form.name }}</h2><p class="text-sm text-gray-500">{{ pageContent.service_title ? 'Service content: ' + pageContent.service_title + ' · Activate to publish' : 'Editing page' }} · <span class="font-mono text-xs">{{ form.slug }}</span></p></div>
                 </div>
-                <div class="flex gap-3"><button type="button" @click="showPreview" class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm"><i class="fas fa-eye mr-2" aria-hidden="true"></i>Preview</button><button :disabled="form.processing" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold disabled:opacity-50">{{ form.processing ? 'Saving...' : 'Save Changes' }}</button></div>
+                <div class="flex gap-3"><a v-if="pageContent.service_url" :href="pageContent.service_url" target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-xl text-sm">View service</a><button type="button" @click="showPreview" class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm"><i class="fas fa-eye mr-2" aria-hidden="true"></i>Preview</button><button :disabled="form.processing" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold disabled:opacity-50">{{ form.processing ? 'Saving...' : 'Save Changes' }}</button></div>
             </div>
             <div v-if="Object.keys(form.errors).length" role="alert" class="bg-red-50 text-red-700 p-4 rounded-xl mb-5"><p v-for="(message, field) in form.errors" :key="field">{{ field }}: {{ message }}</p></div>
             <fieldset :disabled="form.processing">

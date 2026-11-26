@@ -25,7 +25,7 @@ class PageFaqTest extends TestCase
             ]);
         }
         foreach ($slugs as $slug) {
-            $response = $this->get('/'.$slug)->assertOk()
+            $response = $this->getDefaultServiceDetail($slug)->assertOk()
                 ->assertSeeInOrder(['First '.$slug, 'Second '.$slug])
                 ->assertSee('Answer '.$slug)->assertSee('<script>alert(1)</script>')
                 ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('Incomplete question');
@@ -38,11 +38,11 @@ class PageFaqTest extends TestCase
     public function test_missing_empty_and_inactive_faqs_hide_the_section(): void
     {
         foreach (['gage-security-detail', 'gage-fire-safety-detail', 'gage-technology-detail'] as $slug) {
-            $this->get('/'.$slug)->assertOk()->assertDontSee('data-page-faq', false);
+            $this->getDefaultServiceDetail($slug)->assertOk()->assertDontSee('data-page-faq', false);
             $page = PageContent::factory()->create(['page' => $slug, 'is_active' => true, 'content' => ['faqs' => []]]);
-            $this->get('/'.$slug)->assertOk()->assertDontSee('data-page-faq', false);
+            $this->getDefaultServiceDetail($slug)->assertOk()->assertDontSee('data-page-faq', false);
             $page->update(['is_active' => false, 'content' => ['faqs' => [['question' => 'Hidden question', 'answer' => 'Hidden answer']]]]);
-            $this->get('/'.$slug)->assertOk()->assertDontSee('data-page-faq', false)->assertDontSee('Hidden question');
+            $this->getDefaultServiceDetail($slug)->assertOk()->assertDontSee('data-page-faq', false)->assertDontSee('Hidden question');
         }
     }
 }

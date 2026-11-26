@@ -17,6 +17,12 @@ class FrontendSeo
     {
         $page = PageContent::where('page', str_replace('-', '_', $slug))->where('is_active', true)->first()
             ?? PageContent::where('page', str_replace('_', '-', $slug))->where('is_active', true)->first();
+
+        return $this->forRecord($page, $defaults);
+    }
+
+    public function forRecord(?PageContent $page, array $defaults = []): array
+    {
         foreach (['meta_title' => 'title', 'meta_description' => 'description', 'meta_keywords' => 'keywords'] as $field => $key) {
             $value = data_get($page?->meta, $field);
             if (is_string($value) && trim($value) !== '') {

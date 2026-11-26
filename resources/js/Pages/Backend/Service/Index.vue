@@ -3,13 +3,14 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import SectionIcon from '../PageContent/SectionIcon.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
-defineProps({ services: Object, entities: Array });
+defineProps({ services: Object, entities: Array, pages: Array });
 const editing = ref(null);
 const imageUrl = ref(null);
 const iconEntry = ref({ icon: '', _icon: null });
-const form = useForm({ title: '', description: '', link: '', entity_id: '', icon: '' });
+const form = useForm({ title: '', slug: '', page_content_id: '', description: '', link: '', entity_id: '', icon: '' });
+watch(() => form.title, title => { if (!editing.value) form.slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); });
 function iconClasses(value) {
     const input = (value || '').trim();
     const match = input.match(/^<i\s+class=["']([^"']+)["']\s*>\s*<\/i>$/i);
@@ -22,7 +23,7 @@ function reset() { editing.value = null; imageUrl.value = null; iconEntry.value 
 function edit(service) {
     reset(); editing.value = service.id; imageUrl.value = service.icon_url;
     iconEntry.value = { icon: service.icon || service.icon_url || '', _icon: null };
-    for (const key of ['title', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
+    for (const key of ['title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
     document.getElementById('service-title')?.focus();
 }
 function save() {
@@ -73,7 +74,8 @@ function remove(service) {
                         </select>
                         <InputError :message="form.errors.entity_id" />
                     </label>
-                    <label class="md:col-span-2 block text-sm font-medium text-gray-700">Link<input v-model="form.link" maxlength="2048" placeholder="/gage-security or https://example.com" class="mt-2 w-full border-gray-200 rounded-xl" /><InputError :message="form.errors.link" /></label>
+                    <label class="block text-sm font-medium text-gray-700">Service slug<input v-model="form.slug" required class="mt-2 w-full border-gray-200 rounded-xl" /><InputError :message="form.errors.slug" /></label>
+                    <label class="block text-sm font-medium text-gray-700">Custom page content<select v-model="form.page_content_id" class="mt-2 w-full border-gray-200 rounded-xl"><option value="">Use entity default</option><option v-for="page in pages" :key="page.id" :value="page.id">{{ page.name || page.page }}</option></select><InputError :message="form.errors.page_content_id" /><span class="text-xs text-gray-500">Inactive pages use the entity default. You can create a page after saving this service.</span></label>
                     <label class="md:col-span-2 block text-sm font-medium text-gray-700">Short description<textarea
                             v-model="form.description" maxlength="160" rows="4"
                             class="mt-2 w-full border-gray-200 rounded-xl"></textarea><span
@@ -107,10 +109,10 @@ function remove(service) {
                                 <td class="px-5 py-4"><i v-if="iconClasses(service.icon)" :class="iconClasses(service.icon)" class="text-3xl" aria-hidden="true"></i><img v-else-if="service.icon_url" :src="service.icon_url"
                                         :alt="service.title" class="w-14 h-14 rounded-lg object-contain" /><span v-else
                                         class="text-gray-400">—</span></td>
-                                <td class="px-5 py-4 text-gray-900">{{ service.title }}</td>
+                                <td class="px-5 py-4 text-gray-900">{{ service.title }}<a v-if="service.detail_url" :href="service.detail_url" target="_blank" rel="noopener" class="block text-xs text-blue-600 mt-1">View service</a><p class="text-xs text-gray-500">{{ service.page_active ? 'Custom content active' : 'Using entity default' }}</p></td>
                                 <td class="px-5 py-4 text-sm text-gray-600">{{ service.entity?.name || '—' }}</td>
                                 <td class="px-5 py-4 text-sm text-gray-600">{{ service.description || '—' }}</td>
-                                <td class="px-5 py-4 whitespace-nowrap"><button type="button" @click="edit(service)"
+                                <td class="px-5 py-4 whitespace-nowrap"><Link v-if="service.page_content_id" :href="route('backend.pages.edit', service.page_content_id)" class="block text-blue-600 mb-2">Edit Page Content</Link><Link v-else-if="service.detail_url" :href="route('backend.services.page', service.id)" method="post" as="button" class="block text-blue-600 mb-2">Create Page Content</Link><button type="button" @click="edit(service)"
                                         :disabled="busy" class="text-blue-600 mr-4">Edit</button><button type="button"
                                         @click="remove(service)" :disabled="busy" class="text-red-500">Delete</button>
                                 </td>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SavePageContentRequest;
 use App\Models\PageContent;
+use App\Models\Service;
 use App\Services\PageContentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,7 +50,11 @@ class PageContentController extends Controller
 
     private function data(PageContent $pageContent): array
     {
+        $service = Service::with('entity')->where('page_content_id', $pageContent->id)->first();
+
         return [
+            'service_url' => $service?->detailPath(),
+            'service_title' => $service?->title,
             ...$pageContent->toArray(),
             'name' => $pageContent->name ?? $pageContent->page,
             'slug' => $pageContent->page,

@@ -8,7 +8,7 @@
 <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     @foreach($services as $service)
         @php
-            $link = $service->link;
+            $link = $service->detailPath() ?? $service->link;
             $safeLink = is_string($link) && preg_match('~^(?:/(?!/)[^\\s\\\\]*|https?://[^\\s\\\\]+)$~i', $link);
         @endphp
         <article class="flex flex-col rounded-[16px] border border-[#dfe2e7] bg-white p-8">

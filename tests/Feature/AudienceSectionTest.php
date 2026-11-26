@@ -24,7 +24,7 @@ class AudienceSectionTest extends TestCase
                 ]]]]);
         }
         foreach ($slugs as $slug) {
-            $response = $this->get('/'.$slug)->assertOk()->assertSee('Audience '.$slug)
+            $response = $this->getDefaultServiceDetail($slug)->assertOk()->assertSee('Audience '.$slug)
                 ->assertSeeInOrder(['First card '.$slug, 'Second card'])->assertSee('Customer description');
             foreach (array_diff($slugs, [$slug]) as $other) {
                 $response->assertDontSee('Audience '.$other);
@@ -36,10 +36,10 @@ class AudienceSectionTest extends TestCase
     {
         $page = PageContent::factory()->create(['page' => 'gage-security-detail', 'is_active' => false,
             'content' => ['sections' => [['key' => 'who_we_serve', 'title' => 'Hidden audience']]]]);
-        $this->get('/gage-security-detail')->assertOk()->assertSee('Protection for every kind of property.')
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()->assertSee('Protection for every kind of property.')
             ->assertDontSee('Hidden audience');
         $page->update(['is_active' => true, 'content' => ['sections' => [['key' => 'who_we_serve', 'items' => []]]]]);
-        $this->get('/gage-security-detail')->assertOk()->assertDontSee('Protection for every kind of property.')
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()->assertDontSee('Protection for every kind of property.')
             ->assertDontSee('data-section-key="who_we_serve"', false);
     }
 
@@ -53,7 +53,7 @@ class AudienceSectionTest extends TestCase
                 ]],
                 ['key' => 'whats_included', 'items' => [['title' => 'Protection', 'icon' => 'fa-solid fa-shield']]],
             ]]]);
-        $this->get('/gage-security-detail')->assertOk()
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()
             ->assertSee('<i class="fa-solid fa-house" aria-hidden="true"></i>', false)
             ->assertSee('<i class="fa-solid fa-building" aria-hidden="true"></i>', false)
             ->assertSee('<i class="fa-solid fa-shield" aria-hidden="true"></i>', false)
@@ -67,7 +67,7 @@ class AudienceSectionTest extends TestCase
             'content' => ['sections' => [['key' => 'who_we_serve', 'title' => 'Audience', 'items' => [
                 ['title' => '<script>alert(1)</script>', 'icon' => '<img src=x onerror=alert(1)>'],
             ]]]]]);
-        $this->get('/gage-security-detail')->assertOk()->assertSee('<script>alert(1)</script>')
+        $this->getDefaultServiceDetail('gage-security-detail')->assertOk()->assertSee('<script>alert(1)</script>')
             ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('<img src=x', false);
     }
 }

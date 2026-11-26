@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SaveServiceRequest;
 use App\Models\Entity;
+use App\Models\PageContent;
 use App\Models\Service;
 use App\Services\ServiceManager;
 use Illuminate\Http\RedirectResponse;
@@ -18,11 +19,15 @@ class ServiceController extends Controller
     public function index(): Response
     {
         return Inertia::render('Backend/Service/Index', [
-            'services' => Service::with(['entity:id,name', 'media'])->latest('id')->paginate(12)->through(fn (Service $service) => [
-                ...$service->only(['id', 'title', 'description', 'link', 'entity_id', 'icon']),
+            'services' => Service::with(['entity', 'media', 'pageContent'])->latest('id')->paginate(12)->through(fn (Service $service) => [
+                ...$service->only(['id', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']),
+                'page_content_id' => $service->pageContent?->id,
+                'detail_url' => $service->detailPath(),
+                'page_active' => (bool) $service->pageContent?->is_active,
                 'entity' => $service->entity?->only(['id', 'name']),
                 'icon_url' => $service->media?->name === 'Service SVG Icon' ? route('backend.services.image', $service, false).'?v='.$service->media_id : null,
             ]),
+            'pages' => PageContent::orderBy('name')->get(['id', 'name', 'page']),
             'entities' => Entity::orderBy('name')->get(['id', 'name']),
         ]);
     }
