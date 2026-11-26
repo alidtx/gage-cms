@@ -1,4 +1,4 @@
-<footer class="bg-black text-white ZoomOutAnimation gradientColor">
+<footer class="bg-black text-white ZoomOutAnimation">
         <div class="container pt-20">
             <div class="grid gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-[260px_1.5fr_1fr_1.1fr_.7fr]">
                 <a href="{{ route('frontend.home') }}">
