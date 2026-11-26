@@ -16,11 +16,11 @@
                 <div class="my-10 grid grid-cols-2 gap-6">
                     <div class="border-t-2 border-white pt-6">
                         <strong class="text-[52px] leading-none">{{ $section['items'][0]['value'] ?? $section['Number'] ?? 32 }}</strong>
-                        <p class="mt-2 text-sm leading-5 text-[#b9bec4]">{{ $section['items'][0]['description'] ?? $section['stat_1_description'] ?? 'resorts with fire safety systems installed by GAGE' }}</p>
+                        <p class="mt-2 text-sm leading-5 text-[#b9bec4]">{{ $section['items'][0]['description'] ?? $section['stat_1_description'] ?? 'Resorts with fire safety systems installed by GAGE' }}</p>
                     </div>
                     <div class="border-t-2 border-white pt-6">
                         <strong class="text-[52px] leading-none">{{ $section['items'][1]['value'] ?? $section['number'] ?? 21 }}</strong>
-                        <p class="mt-2 text-sm leading-5 text-[#b9bec4]">{{ $section['items'][1]['description'] ?? $section['stat_2_description'] ?? 'selected buildings and facilities' }}</p>
+                        <p class="mt-2 text-sm leading-5 text-[#b9bec4]">{{ $section['items'][1]['description'] ?? $section['stat_2_description'] ?? 'Selected buildings and facilities' }}</p>
                     </div>
                 </div>
                 <a href="{{ $buttonUrl }}" class="button button-light">{{ $section['button_label'] ?? 'View projects & clients' }}<svg
