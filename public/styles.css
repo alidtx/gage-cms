@@ -4310,8 +4310,25 @@ select.contact-control {
     display: none
 }
 
-.faq-toggle:before {
-    content: "+"
+.faq-toggle {
+    position: relative;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+}
+
+.faq-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .physical-faq details[open] .faq-toggle {
@@ -4320,8 +4337,8 @@ select.contact-control {
     border-color: #000
 }
 
-.physical-faq details[open] .faq-toggle:before {
-    content: "−"
+.physical-faq details[open] .faq-toggle::after {
+    display: none;
 }
 
 .physical-faq summary:focus-visible {
