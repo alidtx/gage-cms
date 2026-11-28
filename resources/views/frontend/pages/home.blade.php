@@ -106,9 +106,8 @@
         <div
             class="mt-6 flex flex-col items-start gap-6 rounded-[16px] bg-[#442424] p-7 text-white sm:flex-row sm:items-center">
             <div class="shrink-0 text-center">
-                <img width="302" height="184" loading="lazy" decoding="async" class="h-20 w-24 object-cover"
-                    alt="" src="{{ asset('assets/security.png') }}">
-                <span class="text-[10px] tracking-[5px]">STORE</span>
+                <img width="3001" height="2791" loading="lazy" decoding="async" class="block h-auto w-24 object-contain"
+                    alt="GAGE Store" src="{{ asset('assets/GAGE Store White.png') }}">
             </div>
             <div class="flex-1">
                 <h3 class="text-2xl font-bold">Safety &amp; security products, now online.</h3>
