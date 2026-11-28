@@ -12,7 +12,7 @@ const props = defineProps({
 const form = useForm({
     facebook:  props.socialLink.facebook  ?? '',
     linkedin:  props.socialLink.linkedin  ?? '',
-    youtube:   props.socialLink.youtube   ?? '',
+    twitter:   props.socialLink.twitter   ?? '',
     instagram: props.socialLink.instagram ?? '',
     whatsapp:  props.socialLink.whatsapp  ?? '',
 });
@@ -22,7 +22,7 @@ const busy = computed(() => form.processing);
 const platforms = [
     { key: 'facebook',  label: 'Facebook',  icon: 'fab fa-facebook-f',  placeholder: 'https://facebook.com/yourpage',  color: 'text-blue-600'   },
     { key: 'linkedin',  label: 'LinkedIn',  icon: 'fab fa-linkedin-in', placeholder: 'https://linkedin.com/company/...', color: 'text-sky-700'    },
-    { key: 'youtube',   label: 'YouTube',   icon: 'fab fa-youtube',     placeholder: 'https://youtube.com/@channel',    color: 'text-red-600'    },
+    { key: 'twitter',   label: 'Twitter',   icon: 'fab fa-twitter',     placeholder: 'https://x.com/yourprofile',    color: 'text-sky-500'    },
     { key: 'instagram', label: 'Instagram', icon: 'fab fa-instagram',   placeholder: 'https://instagram.com/yourpage',  color: 'text-pink-600'   },
     { key: 'whatsapp',  label: 'WhatsApp',  icon: 'fab fa-whatsapp',    placeholder: '+960 7777777',                    color: 'text-green-600'  },
 ];

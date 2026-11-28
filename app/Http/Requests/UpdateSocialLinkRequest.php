@@ -14,22 +14,22 @@ class UpdateSocialLinkRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'facebook'  => ['nullable', 'url', 'max:255'],
-            'linkedin'  => ['nullable', 'url', 'max:255'],
-            'youtube'   => ['nullable', 'url', 'max:255'],
+            'facebook' => ['nullable', 'url', 'max:255'],
+            'linkedin' => ['nullable', 'url', 'max:255'],
+            'twitter' => ['nullable', 'url', 'max:255'],
             'instagram' => ['nullable', 'url', 'max:255'],
-            'whatsapp'  => ['nullable', 'string', 'max:255'],
+            'whatsapp' => ['nullable', 'string', 'max:255'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'facebook'  => 'Facebook URL',
-            'linkedin'  => 'LinkedIn URL',
-            'youtube'   => 'YouTube URL',
+            'facebook' => 'Facebook URL',
+            'linkedin' => 'LinkedIn URL',
+            'twitter' => 'Twitter URL',
             'instagram' => 'Instagram URL',
-            'whatsapp'  => 'WhatsApp number',
+            'whatsapp' => 'WhatsApp number',
         ];
     }
 
@@ -43,7 +43,7 @@ class UpdateSocialLinkRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge(collect([
-            'facebook', 'linkedin', 'youtube', 'instagram', 'whatsapp',
+            'facebook', 'linkedin', 'twitter', 'instagram', 'whatsapp',
         ])->mapWithKeys(fn ($field) => [
             $field => $this->filled($field) ? trim($this->input($field)) : null,
         ])->all());

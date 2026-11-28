@@ -9,7 +9,7 @@ class SocialLink extends Model
     protected $fillable = [
         'facebook',
         'linkedin',
-        'youtube',
+        'twitter',
         'instagram',
         'whatsapp',
     ];

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\SocialLink;
+use App\Models\User;
 use App\Services\FrontendSocialLinks;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -11,10 +12,24 @@ class FrontendSocialLinksTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_can_save_clear_and_validate_twitter_url(): void
+    {
+        $settings = SocialLink::create([]);
+        $this->actingAs(User::factory()->create());
+        $url = route('backend.social-link.update', $settings);
+
+        $this->put($url, ['twitter' => 'https://x.com/gage'])->assertSessionHasNoErrors();
+        $this->assertSame('https://x.com/gage', $settings->fresh()->twitter);
+        $this->put($url, ['twitter' => 'not-a-url'])->assertSessionHasErrors('twitter');
+        $this->assertSame('https://x.com/gage', $settings->fresh()->twitter);
+        $this->put($url, ['twitter' => ''])->assertSessionHasNoErrors();
+        $this->assertNull($settings->fresh()->twitter);
+    }
+
     public function test_footer_uses_configured_social_links_and_hides_unsafe_links(): void
     {
-        SocialLink::create(['facebook' => 'https://facebook.com/example', 'youtube' => 'https://youtube.com/@example', 'whatsapp' => 'https://wa.me/9601234567', 'instagram' => 'javascript:alert(1)']);
-        $this->get('/')->assertOk()->assertSee('https://facebook.com/example', false)->assertSee('https://youtube.com/@example', false)->assertSee('https://wa.me/9601234567', false)->assertDontSee('javascript:alert(1)', false)->assertDontSee('https://www.linkedin.com/company/gage-private-limited/', false)->assertSee('noopener noreferrer', false);
+        SocialLink::create(['facebook' => 'https://facebook.com/example', 'twitter' => 'https://x.com/example', 'whatsapp' => 'https://wa.me/9601234567', 'instagram' => 'javascript:alert(1)']);
+        $this->get('/')->assertOk()->assertSee('https://facebook.com/example', false)->assertSee('https://x.com/example', false)->assertSee('https://wa.me/9601234567', false)->assertDontSee('javascript:alert(1)', false)->assertDontSee('https://www.linkedin.com/company/gage-private-limited/', false)->assertSee('noopener noreferrer', false);
     }
 
     public function test_component_supports_light_theme_and_size_without_querying(): void

@@ -18,11 +18,11 @@ class SocialLinkController extends Controller
 
         if (! $socialLink) {
             $socialLink = new SocialLink([
-                'facebook'  => '',
-                'linkedin'  => '',
-                'youtube'   => '',
+                'facebook' => '',
+                'linkedin' => '',
+                'twitter' => '',
                 'instagram' => '',
-                'whatsapp'  => '',
+                'whatsapp' => '',
             ]);
             $socialLink->id = null;
         }

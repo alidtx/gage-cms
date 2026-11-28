@@ -17,7 +17,7 @@ class FrontendSocialLinks
         }
         $settings = SocialLink::orderBy('id')->first();
         $this->links = [];
-        foreach (['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'whatsapp' => 'WhatsApp'] as $platform => $label) {
+        foreach (['linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'twitter' => 'Twitter', 'whatsapp' => 'WhatsApp'] as $platform => $label) {
             $url = trim((string) $settings?->$platform);
             if (! filter_var($url, FILTER_VALIDATE_URL) || ! in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
                 continue;
