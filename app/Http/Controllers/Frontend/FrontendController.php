@@ -8,6 +8,7 @@ use App\Models\Entity;
 use App\Models\News;
 use App\Models\PageContent;
 use App\Models\Service;
+use App\Models\Solution;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use App\Services\WeatherForecast;
@@ -32,7 +33,7 @@ class FrontendController extends Controller
             return $key === 'projects_clients';
         }) ?? [];
 
-        return view('frontend.pages.home', ['projectsSection' => $projectsSection, 'partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
+        return view('frontend.pages.home', ['solutionCards' => Solution::published()->ordered()->get(), 'projectsSection' => $projectsSection, 'partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
     }
 
     public function privacyPolicy(FrontendSeo $seo): View
@@ -129,12 +130,5 @@ class FrontendController extends Controller
     private function companyServices(string $slug): Collection
     {
         return Service::with(['media', 'entity'])->whereHas('entity', fn ($query) => $query->active()->whereIn('slug', [$slug, str_replace('_', '-', $slug)]))->orderBy('id')->get();
-    }
-
-    public function solution(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
-    {
-        $partners = PageContent::where('page', 'solutions')->where('is_active', true)->first()?->content['partners'] ?? [];
-
-        return view('frontend.pages.solution', ['partners' => $partners, 'heroContent' => $heroes->forPage('solutions'), 'pageSeo' => $seo->forPage('solutions')]);
     }
 }

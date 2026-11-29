@@ -253,173 +253,18 @@
         <p class="section-intro">Tell us what kind of place you run. We’ll bring the right mix of our companies to
             protect it.</p>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                <span class="icon-box">
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hotel">
-                        <path d="M10 22v-6.57">
-                        </path>
-                        <path d="M12 11h.01">
-                        </path>
-                        <path d="M12 7h.01">
-                        </path>
-                        <path d="M14 15.43V22">
-                        </path>
-                        <path d="M15 16a5 5 0 0 0-6 0">
-                        </path>
-                        <path d="M16 11h.01">
-                        </path>
-                        <path d="M16 7h.01">
-                        </path>
-                        <path d="M8 11h.01">
-                        </path>
-                        <path d="M8 7h.01">
-                        </path>
-                        <rect x="4" y="2" width="16" height="20" rx="2">
-                        </rect>
-                    </svg>
-                </span>
-                <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">Resorts &amp; Hotels</h3>
-                <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">Guards, fire systems, staff training and
-                    connectivity for island properties.</p>
-                <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                    href="{{ route('frontend.solutions') }}">Explore<svg
-                        xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-arrow-right">
-                        <path d="M5 12h14">
-                        </path>
-                        <path d="m12 5 7 7-7 7">
-                        </path>
-                    </svg>
-                </a>
-            </article>
-            <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                <span class="icon-box">
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark">
-                        <line x1="3" x2="21" y1="22" y2="22">
-                        </line>
-                        <line x1="6" x2="6" y1="18" y2="11">
-                        </line>
-                        <line x1="10" x2="10" y1="18" y2="11">
-                        </line>
-                        <line x1="14" x2="14" y1="18" y2="11">
-                        </line>
-                        <line x1="18" x2="18" y1="18" y2="11">
-                        </line>
-                        <polygon points="12 2 20 7 4 7">
-                        </polygon>
-                    </svg>
-                </span>
-                <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">Banks &amp; Diplomatic Missions</h3>
-                <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">Discreet, high-assurance security, cash in
-                    transit and fire protection.</p>
-                <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                    href="{{ route('frontend.solutions') }}">Explore<svg
-                        xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-arrow-right">
-                        <path d="M5 12h14">
-                        </path>
-                        <path d="m12 5 7 7-7 7">
-                        </path>
-                    </svg>
-                </a>
-            </article>
-            <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                <span class="icon-box">
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-factory">
-                        <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z">
-                        </path>
-                        <path d="M17 18h1">
-                        </path>
-                        <path d="M12 18h1">
-                        </path>
-                        <path d="M7 18h1">
-                        </path>
-                    </svg>
-                </span>
-                <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">Industrial, Fuel &amp; Utilities</h3>
-                <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">Fire protection and security for power
-                    houses, fuel farms and warehouses.</p>
-                <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                    href="{{ route('frontend.solutions') }}">Explore<svg
-                        xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-arrow-right">
-                        <path d="M5 12h14">
-                        </path>
-                        <path d="m12 5 7 7-7 7">
-                        </path>
-                    </svg>
-                </a>
-            </article>
-            <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                <span class="icon-box">
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2">
-                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z">
-                        </path>
-                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2">
-                        </path>
-                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2">
-                        </path>
-                        <path d="M10 6h4">
-                        </path>
-                        <path d="M10 10h4">
-                        </path>
-                        <path d="M10 14h4">
-                        </path>
-                        <path d="M10 18h4">
-                        </path>
-                    </svg>
-                </span>
-                <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">Residential &amp; Mixed-use</h3>
-                <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">Fire systems, alarms and access control for
-                    high-rise and mixed-use buildings.</p>
-                <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                    href="{{ route('frontend.solutions') }}">Explore<svg
-                        xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-arrow-right">
-                        <path d="M5 12h14">
-                        </path>
-                        <path d="m12 5 7 7-7 7">
-                        </path>
-                    </svg>
-                </a>
-            </article>
-            <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                <span class="icon-box">
-                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24"
-                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane">
-                        <path
-                            d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z">
-                        </path>
-                    </svg>
-                </span>
-                <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">Public Facilities</h3>
-                <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">Safety systems and training for airports,
-                    schools and healthcare facilities.</p>
-                <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                    href="{{ route('frontend.solutions') }}">Explore<svg
-                        xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-arrow-right">
-                        <path d="M5 12h14">
-                        </path>
-                        <path d="m12 5 7 7-7 7">
-                        </path>
-                    </svg>
-                </a>
-            </article>
+            @foreach($solutionCards as $solution)
+                <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
+                    @if($solution->image_path)
+                        <img src="{{ Storage::disk('public')->url($solution->image_path) }}" alt="{{ $solution->title }}" class="mb-4 aspect-video w-full rounded-lg object-cover" loading="lazy">
+                    @else
+                        <span class="icon-box">@include('frontend.components.section-icon', ['icon' => match($solution->slug) { 'resorts-hotels' => 'hotel', 'banks-diplomatic-missions' => 'bank', 'industrial-fuel-utilities' => 'factory', default => 'building' }])</span>
+                    @endif
+                    <h3 class="mt-7 min-h-14 text-lg font-bold leading-6">{{ $solution->title }}</h3>
+                    <p class="mt-2 flex-1 text-sm leading-[1.65] text-muted">{{ $solution->short_description }}</p>
+                    <a class="mt-7 inline-flex items-center gap-2 text-sm font-bold" href="{{ $solution->detailPath() }}">Explore <span aria-hidden="true">→</span></a>
+                </article>
+            @endforeach
         </div>
         @include('frontend.components.projects-summary', ['section' => $projectsSection])
         <div id="clients" class="relative mt-24">

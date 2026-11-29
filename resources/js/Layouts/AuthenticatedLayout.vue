@@ -113,6 +113,7 @@ const markAllAsRead = () => {
                 <Link :href="route('backend.services.index')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-concierge-bell w-5" aria-hidden="true"></i><span>Service</span>
                 </Link>
+                <Link :href="route('backend.solutions.index')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-200 hover:bg-gray-700" :class="{ 'bg-gray-700': route().current('backend.solutions.*') }"><i class="fas fa-layer-group w-5" aria-hidden="true"></i><span>Solutions</span></Link>
                 <div>
                     <button type="button" class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :aria-expanded="isOpen('programs')" aria-controls="program-settings-menu"

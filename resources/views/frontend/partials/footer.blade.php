@@ -62,21 +62,9 @@
                 <div>
                     <h3 class="text-[11px] tracking-[1.5px] text-[#9aa0a7]">SOLUTIONS</h3>
                     <ul class="mt-6 space-y-4 text-sm text-[#b9bec4]">
-                        <li>
-                            <a href="{{ route('frontend.home') }}#solutions">Resorts &amp; Hotels</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('frontend.home') }}#solutions">Banks &amp; Diplomatic Missions</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('frontend.home') }}#solutions">Industrial, Fuel &amp; Utilities</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('frontend.home') }}#solutions">Residential &amp; Mixed-use</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('frontend.home') }}#solutions">Public Facilities</a>
-                        </li>
+                        @foreach($navigationSolutions as $navigationSolution)
+                            <li><a href="{{ $navigationSolution->detailPath() }}">{{ $navigationSolution->title }}</a></li>
+                        @endforeach
                     </ul>
                 </div>
                 <div>

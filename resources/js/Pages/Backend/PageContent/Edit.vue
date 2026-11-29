@@ -7,6 +7,7 @@ import MapPreview from './MapPreview.vue';
 import CustomFields from './CustomFields.vue';
 import SectionImage from './SectionImage.vue';
 import SectionIcon from './SectionIcon.vue';
+import SolutionSections from '../Solution/Sections.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch, onUnmounted } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -151,9 +152,9 @@ function showPreview() {
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div class="flex items-center gap-4">
                     <Link :href="route('backend.pages.index')" aria-label="Back to pages" class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center"><i class="fas fa-arrow-left" aria-hidden="true"></i></Link>
-                    <div><h2 class="text-xl font-semibold text-gray-800">{{ form.name }}</h2><p class="text-sm text-gray-500">{{ pageContent.service_title ? 'Service content: ' + pageContent.service_title + ' · Activate to publish' : 'Editing page' }} · <span class="font-mono text-xs">{{ form.slug }}</span></p></div>
+                    <div><h2 class="text-xl font-semibold text-gray-800">{{ form.name }}</h2><p class="text-sm text-gray-500">{{ pageContent.solution_title ? 'Solution content: ' + pageContent.solution_title + ' · Activate to publish' : pageContent.service_title ? 'Service content: ' + pageContent.service_title + ' · Activate to publish' : 'Editing page' }} · <span class="font-mono text-xs">{{ form.slug }}</span></p></div>
                 </div>
-                <div class="flex gap-3"><a v-if="pageContent.service_url" :href="pageContent.service_url" target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-xl text-sm">View service</a><button type="button" @click="showPreview" class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm"><i class="fas fa-eye mr-2" aria-hidden="true"></i>Preview</button><button :disabled="form.processing" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold disabled:opacity-50">{{ form.processing ? 'Saving...' : 'Save Changes' }}</button></div>
+                <div class="flex gap-3"><a v-if="pageContent.solution_url && form.is_active" :href="pageContent.solution_url" target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-xl text-sm">View solution</a><a v-if="pageContent.service_url" :href="pageContent.service_url" target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-xl text-sm">View service</a><button type="button" @click="showPreview" class="px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm"><i class="fas fa-eye mr-2" aria-hidden="true"></i>Preview</button><button :disabled="form.processing" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold disabled:opacity-50">{{ form.processing ? 'Saving...' : 'Save Changes' }}</button></div>
             </div>
             <div v-if="Object.keys(form.errors).length" role="alert" class="bg-red-50 text-red-700 p-4 rounded-xl mb-5"><p v-for="(message, field) in form.errors" :key="field">{{ field }}: {{ message }}</p></div>
             <fieldset :disabled="form.processing">
@@ -195,6 +196,8 @@ function showPreview() {
                                 </div>
                             </template>
                             <template v-else-if="tab === 'sections'">
+                                <SolutionSections v-if="pageContent.solution_title" :sections="form.content.sections" :templates="pageContent.solution_sections" :errors="form.errors" />
+                                <template v-else>
                                 <div class="flex justify-between gap-4 items-center"><p class="text-sm text-gray-500">Dynamic content sections for this page.</p><button type="button" @click="form.content.sections.push({ key: '', type: 'cards', title: '', subtitle: '', items: [] })" class="text-sm text-blue-600 font-semibold">+ Add Section</button></div>
                                 <div v-for="(section, index) in form.content.sections" :key="sectionKey(section)" class="border border-gray-200 rounded-xl p-4 bg-gray-50 space-y-3">
                                     <div class="flex items-center justify-between"><h4 class="font-semibold text-gray-700">{{ section.title || 'New section' }}</h4><div class="flex gap-3"><button type="button" :disabled="index === 0" @click="move(form.content.sections, index, -1)" aria-label="Move section up" class="disabled:opacity-30">↑</button><button type="button" :disabled="index === form.content.sections.length - 1" @click="move(form.content.sections, index, 1)" aria-label="Move section down" class="disabled:opacity-30">↓</button><button type="button" @click="form.content.sections.splice(index, 1)" class="text-red-500 text-sm">Delete</button></div></div>
@@ -217,6 +220,7 @@ function showPreview() {
                                     </div>
                                 </div>
                                 <p v-if="!form.content.sections.length" class="text-sm text-gray-400 py-6 text-center">No sections yet.</p>
+                                </template>
                             </template>
                             <template v-else-if="tab === 'team'">
                                 <div class="flex justify-between gap-4"><p class="text-sm text-gray-500">Team members for this page.</p><button type="button" @click="form.content.team.push({ name: '', role: '', bio: '', image: '', tags: [] })" class="text-sm text-blue-600">+ Add Member</button></div>

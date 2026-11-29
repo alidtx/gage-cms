@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 <div class="nav-dropdown">
-                    <a @if(request()->routeIs('frontend.solutions')) class="company-menu-active" @endif href="{{ route('frontend.home') }}#solutions">Solutions <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                    <a @if(request()->routeIs('frontend.solutions*')) class="company-menu-active" @endif href="{{ route('frontend.solutions') }}">Solutions <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="13" height="13"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down">
                             <path d="m6 9 6 6 6-6">
@@ -25,11 +25,9 @@
                         </svg>
                     </a>
                     <div class="dropdown-panel">
-                        <a href="{{ route('frontend.solutions') }}">Resorts &amp; Hotels</a>
-                        <a href="{{ route('frontend.solutions') }}">Banks &amp; Diplomatic Missions</a>
-                        <a href="{{ route('frontend.solutions') }}">Industrial, Fuel &amp; Utilities</a>
-                        <a href="{{ route('frontend.solutions') }}">Residential &amp; Mixed-use</a>
-                        <a href="{{ route('frontend.solutions') }}">Public Facilities</a>
+                        @foreach($navigationSolutions as $navigationSolution)
+                            <a href="{{ $navigationSolution->detailPath() }}">{{ $navigationSolution->title }}</a>
+                        @endforeach
                     </div>
                 </div>
                 <a href="{{ route('frontend.gage-project-client')}}" @if(request()->routeIs('frontend.gage-project-client')) aria-current="page" @endif>Projects &amp; Clients</a>

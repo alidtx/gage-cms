@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Service;
 use App\Models\SiteMap;
+use App\Models\Solution;
 use DOMDocument;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -93,11 +94,15 @@ class SiteMapService
             $paths = [...$paths, ...Service::with('entity')->whereHas('entity', fn ($query) => $query->where('is_active', true))->get()->map(fn (Service $service) => $service->detailPath())->filter()->all()];
         }
 
+        if ($type === 'Static Pages') {
+            $paths = [...$paths, '/solutions', ...Solution::published()->ordered()->get()->map(fn (Solution $solution) => $solution->detailPath())->all()];
+        }
+
         return array_values(array_unique($paths));
     }
 
     private function cacheKey(): string
     {
-        return 'sitemap:'.sha1(config('app.url').json_encode(config('sitemap.pages')).json_encode($this->paths('Services')));
+        return 'sitemap:'.sha1(config('app.url').json_encode(config('sitemap.pages')).json_encode($this->paths('Services')).json_encode($this->paths('Static Pages')));
     }
 }

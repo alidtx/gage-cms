@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\PageContent;
+use App\Models\Solution;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -47,11 +48,12 @@ class FrontendHomeTest extends TestCase
             'page' => 'about', 'is_active' => true,
             'content' => ['partners' => [['name' => 'About Partner', 'logo' => '/storage/pages/2/partners/about.png']]],
         ]);
-        $this->get('/solutions')->assertOk()->assertSee('/storage/pages/1/partners/home.png')
+        $solution = Solution::factory()->create(['page_content_id' => $page->id]);
+        $this->get($solution->detailPath())->assertOk()->assertSee('/storage/pages/1/partners/home.png')
             ->assertSee('Trusted by leading resorts, banks and diplomatic missions')
             ->assertDontSee('/storage/pages/2/partners/about.png')->assertDontSee('>Home Partner<', false);
         $page->update(['content' => ['partners' => []]]);
-        $this->get('/solutions')->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
+        $this->get($solution->detailPath())->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
     }
 
     public function test_home_renders_blade_content_and_seo_metadata(): void

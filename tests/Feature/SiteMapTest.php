@@ -18,8 +18,8 @@ class SiteMapTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Backend/SiteMap/Index')
                 ->has('settings', 5)
-                ->where('stats.total', 1)
-                ->where('stats.included', 1)
+                ->where('stats.total', 2)
+                ->where('stats.included', 2)
                 ->where('stats.excluded', 0));
     }
 
@@ -47,7 +47,7 @@ class SiteMapTest extends TestCase
         $document = simplexml_load_string($this->get('/sitemap.xml')->getContent());
         $this->assertCount(0, $document->url);
         $this->withoutVite()->get('/backend/sitemap')->assertInertia(fn (Assert $page) => $page
-            ->where('settings.4.include', false)->where('stats.included', 0)->where('stats.excluded', 1));
+            ->where('settings.4.include', false)->where('stats.included', 0)->where('stats.excluded', 2));
     }
 
     public function test_invalid_settings_are_rejected_without_partial_updates(): void

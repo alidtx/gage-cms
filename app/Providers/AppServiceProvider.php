@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Solution;
 use App\Services\FrontendSeo;
 use App\Services\FrontendSocialLinks;
 use Illuminate\Support\Facades\View;
@@ -28,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('socialLinks', app(FrontendSocialLinks::class)->all());
         });
         View::composer('frontend.layouts.app', function (\Illuminate\View\View $view): void {
+            $view->with('navigationSolutions', Solution::published()->ordered()->get(['id', 'title', 'slug']));
             $view->with('seo', app(FrontendSeo::class)->resolve($view->getData()['pageSeo'] ?? []));
         });
     }

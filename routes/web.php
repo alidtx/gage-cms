@@ -28,6 +28,7 @@ use App\Http\Controllers\Frontend\ProgrammeController;
 use App\Http\Controllers\Frontend\SeoImageController;
 use App\Http\Controllers\Frontend\ServiceDetailController;
 use App\Http\Controllers\Frontend\ServiceIconController;
+use App\Http\Controllers\Frontend\SolutionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontendController::class, 'home'])->name('frontend.home');
@@ -54,7 +55,8 @@ Route::get('/service-icons/{service}', ServiceIconController::class)->name('fron
 Route::get('/entity-images/{entity}', EntityImageController::class)->name('frontend.entity-image');
 Route::get('/page-hero-images/{pageContent}', PageHeroImageController::class)->name('frontend.page-hero-image');
 Route::get('/seo-images/{media}', SeoImageController::class)->name('frontend.seo-image');
-Route::get('/solutions', [FrontendController::class, 'solution'])->name('frontend.solutions');
+Route::get('/solutions', [SolutionController::class, 'index'])->name('frontend.solutions');
+Route::get('/solutions/{slug}', [SolutionController::class, 'show'])->name('frontend.solutions.show');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -122,6 +124,8 @@ Route::middleware('auth')
         Route::resource('entities', EntityController::class)->only(['index', 'edit', 'store', 'update', 'destroy']);
         Route::post('/services/{service}/page', [ServicePageController::class, 'store'])->name('services.page');
         Route::get('/services/{service}/image', [ServiceController::class, 'image'])->name('services.image');
+        Route::post('/solutions/{solution}/page', [App\Http\Controllers\Backend\SolutionController::class, 'page'])->name('solutions.page');
+        Route::resource('solutions', App\Http\Controllers\Backend\SolutionController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('services', ServiceController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('programs', ProgramController::class)->parameters(['programs' => 'program'])->only(['index', 'store', 'update', 'destroy']);
         Route::resource('divisions', DivisionController::class)->parameters(['divisions' => 'division'])->only(['index', 'store', 'update', 'destroy']);

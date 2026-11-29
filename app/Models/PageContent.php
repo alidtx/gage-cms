@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PageContent extends Model
@@ -16,6 +17,11 @@ class PageContent extends Model
     protected function casts(): array
     {
         return ['content' => 'array', 'meta' => 'array', 'is_active' => 'boolean', 'is_featured' => 'boolean', 'sort_order' => 'integer'];
+    }
+
+    public function solution(): HasOne
+    {
+        return $this->hasOne(Solution::class);
     }
 
     public function media(): BelongsTo
