@@ -83,7 +83,7 @@
         <div class="container">
             <p class="eyebrow"><span></span>WHAT WE PROVIDE</p>
             <h2>Four GAGE companies. One resort<br class="hidden lg:block"> partner.</h2>
-            <div class="mt-12 grid gap-6 md:grid-cols-2">
+            <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <article class="flex flex-col overflow-hidden rounded-[16px] border border-[#dfe2e7] bg-white">
                     <div class="flex h-[185px] items-center justify-center" style="background:#000000"><img
                             src="{{ asset('assets/security-hero-logo.png') }}" alt="GAGE Security"
