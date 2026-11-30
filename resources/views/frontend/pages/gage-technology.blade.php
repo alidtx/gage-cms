@@ -73,7 +73,7 @@
                     style="left:93%;top:82%" title="Server &amp; backup room">06</label></div>
             <div class="tech-details rounded-[16px] border border-[#dfe2e7] p-7 sm:p-8">
                 <div class="tech-panel tech-panel-1">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">01 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">01 — NETWORK &amp; CONNECTIVITY SOLUTIONS</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -93,7 +93,7 @@
                         </svg></a>
                 </div>
                 <div class="tech-panel tech-panel-2">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">02 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">02 — ACCESS CONTROL &amp; BIOMETRIC SYSTEMS</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -111,7 +111,7 @@
                         </svg></a>
                 </div>
                 <div class="tech-panel tech-panel-3">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">03 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">03 — CCTV &amp; VIDEO SURVEILLANCE</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -128,7 +128,7 @@
                         </svg></a>
                 </div>
                 <div class="tech-panel tech-panel-4">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">04 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">04 — INTRUSION &amp; ALARM SYSTEMS</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -145,7 +145,7 @@
                         </svg></a>
                 </div>
                 <div class="tech-panel tech-panel-5">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">05 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">05 — COMMUNICATIONS &amp; RADIO SYSTEMS</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -163,7 +163,7 @@
                         </svg></a>
                 </div>
                 <div class="tech-panel tech-panel-6">
-                    <p class="text-xs font-bold tracking-wider text-[#197379]">06 — SELECTED</p>
+                    <p class="text-xs font-bold tracking-wider text-[#197379]">06 — SERVER, STORAGE &amp; BACKUP INFRASTRUCTURE</p>
                     <div class="mt-6"><span
                             class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
                                 width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
