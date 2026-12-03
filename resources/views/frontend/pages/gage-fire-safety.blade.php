@@ -306,7 +306,7 @@
                     assess your fire safety needs and recommend the<br class="hidden xl:block"> right systems,
                     servicing and training.</p>
             </div>
-            <div class="flex min-w-[290px] flex-col gap-3"><a href="./conact.html#enquiry"
+            <div class="flex min-w-0 w-full flex-col gap-3 lg:w-auto lg:min-w-[290px]"><a href="./conact.html#enquiry"
                     class="button button-light !text-[#c61026]">Request a fire safety quote<svg width="17"
                         height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         aria-hidden="true">

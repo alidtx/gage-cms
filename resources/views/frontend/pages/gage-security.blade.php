@@ -131,14 +131,14 @@
     </section>
     <section id="contact" class="container pb-[120px]">
         <div
-            class="flex flex-col justify-between gap-9 rounded-[24px] bg-black px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
+            class="flex flex-col justify-between gap-9 rounded-[24px] bg-black px-6 py-10 text-white sm:px-9 sm:py-16 lg:flex-row lg:items-center lg:px-16">
             <div>
                 <h2 class="!mt-0">Talk to our security team.</h2>
                 <p class="mt-4 max-w-[740px] text-base leading-7 text-[#b9bec4]">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
                     training and technology — and give you a clear proposal.</p>
             </div>
-            <div class="flex min-w-[290px] flex-col gap-3">
+            <div class="flex min-w-0 w-full flex-col gap-3 lg:w-auto lg:min-w-[290px]">
                 <a href="./conact.html" class="button button-light">Request a security assessment<svg
                         xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
