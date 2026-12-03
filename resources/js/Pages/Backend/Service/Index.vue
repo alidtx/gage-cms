@@ -9,7 +9,7 @@ defineProps({ services: Object, entities: Array, pages: Array });
 const editing = ref(null);
 const imageUrl = ref(null);
 const iconEntry = ref({ icon: '', _icon: null });
-const form = useForm({ title: '', slug: '', page_content_id: '', description: '', link: '', entity_id: '', icon: '' });
+const form = useForm({ is_active: true, title: '', slug: '', page_content_id: '', description: '', link: '', entity_id: '', icon: '' });
 watch(() => form.title, title => { if (!editing.value) form.slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); });
 function iconClasses(value) {
     const input = (value || '').trim();
@@ -23,7 +23,7 @@ function reset() { editing.value = null; imageUrl.value = null; iconEntry.value 
 function edit(service) {
     reset(); editing.value = service.id; imageUrl.value = service.icon_url;
     iconEntry.value = { icon: service.icon || service.icon_url || '', _icon: null };
-    for (const key of ['title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
+    for (const key of ['is_active', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']) form[key] = service[key] ?? '';
     document.getElementById('service-title')?.focus();
 }
 function save() {
@@ -85,6 +85,11 @@ function remove(service) {
                     <div class="md:col-span-2">
                         <SectionIcon :entry="iconEntry" :current-url="imageUrl" :error="form.errors.icon" />
                     </div>
+                    <div class="md:col-span-2">
+                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" v-model="form.is_active" class="rounded border-gray-300 text-blue-600" />Active</label>
+                        <p class="mt-1 text-xs text-gray-500">Changing this status also activates or deactivates the linked page. Inactive services are hidden from the website.</p>
+                        <InputError :message="form.errors.is_active" />
+                    </div>
                 </fieldset>
                 <div class="mt-6 flex justify-end gap-3"><button v-if="editing" type="button" @click="reset"
                         :disabled="busy" class="px-5 py-2 rounded-xl bg-gray-100">Cancel</button><button
@@ -100,7 +105,7 @@ function remove(service) {
                     <table class="w-full min-w-[700px] text-left">
                         <thead class="bg-gray-50 border-y border-gray-200 text-xs uppercase text-gray-600">
                             <tr>
-                                <th v-for="label in ['Icon', 'Title', 'Entity', 'Short description', 'Actions']"
+                                <th v-for="label in ['Icon', 'Title', 'Entity', 'Short description', 'Status', 'Actions']"
                                     :key="label" class="px-5 py-3" scope="col">{{ label }}</th>
                             </tr>
                         </thead>
@@ -109,16 +114,17 @@ function remove(service) {
                                 <td class="px-5 py-4"><i v-if="iconClasses(service.icon)" :class="iconClasses(service.icon)" class="text-3xl" aria-hidden="true"></i><img v-else-if="service.icon_url" :src="service.icon_url"
                                         :alt="service.title" class="w-14 h-14 rounded-lg object-contain" /><span v-else
                                         class="text-gray-400">—</span></td>
-                                <td class="px-5 py-4 text-gray-900">{{ service.title }}<a v-if="service.detail_url" :href="service.detail_url" target="_blank" rel="noopener" class="block text-xs text-blue-600 mt-1">View service</a><p class="text-xs text-gray-500">{{ service.page_active ? 'Custom content active' : 'Using entity default' }}</p></td>
+                                <td class="px-5 py-4 text-gray-900">{{ service.title }}<a v-if="service.is_active && service.detail_url" :href="service.detail_url" target="_blank" rel="noopener" class="block text-xs text-blue-600 mt-1">View service</a><p class="text-xs text-gray-500">{{ service.page_active ? 'Custom content active' : 'Using entity default' }}</p></td>
                                 <td class="px-5 py-4 text-sm text-gray-600">{{ service.entity?.name || '—' }}</td>
                                 <td class="px-5 py-4 text-sm text-gray-600">{{ service.description || '—' }}</td>
+                                <td class="px-5 py-4 text-sm" :class="service.is_active ? 'text-green-700' : 'text-gray-500'">{{ service.is_active ? 'Active' : 'Inactive' }}</td>
                                 <td class="px-5 py-4 whitespace-nowrap"><Link v-if="service.page_content_id" :href="route('backend.pages.edit', service.page_content_id)" class="block text-blue-600 mb-2">Edit Page Content</Link><Link v-else-if="service.detail_url" :href="route('backend.services.page', service.id)" method="post" as="button" class="block text-blue-600 mb-2">Create Page Content</Link><button type="button" @click="edit(service)"
                                         :disabled="busy" class="text-blue-600 mr-4">Edit</button><button type="button"
                                         @click="remove(service)" :disabled="busy" class="text-red-500">Delete</button>
                                 </td>
                             </tr>
                             <tr v-if="!services.data.length">
-                                <td colspan="5" class="p-10 text-center text-gray-500">No services yet.</td>
+                                <td colspan="6" class="p-10 text-center text-gray-500">No services yet.</td>
                             </tr>
                         </tbody>
                     </table>

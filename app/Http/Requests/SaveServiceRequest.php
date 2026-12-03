@@ -30,6 +30,7 @@ class SaveServiceRequest extends FormRequest
         return [
             'slug' => ['required', 'string', 'max:255', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('services')->where('entity_id', $this->input('entity_id'))->ignore($this->route('service'))],
             'page_content_id' => ['nullable', 'integer', Rule::exists('page_contents', 'id')->whereNull('deleted_at'), Rule::unique('services', 'page_content_id')->ignore($this->route('service'))],
+            'is_active' => ['sometimes', 'boolean'],
             'title' => ['required', 'string', 'max:255'],
             'icon' => $this->hasFile('icon') ? ['nullable', 'file', 'max:64', new StaticSvg] : ['nullable', 'string', 'max:255', 'regex:/^(?:fa-solid|fa-regular|fa-brands|fas|far|fab|fa)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/'],
             'link' => ['nullable', 'string', 'max:2048', 'regex:~^(?:/(?!/)[^\\s\\\\]*|https?://[^\\s\\\\]+)$~i'],

@@ -91,7 +91,7 @@ class SiteMapService
     {
         $paths = config('sitemap.pages', [])[$type] ?? [];
         if ($type === 'Services') {
-            $paths = [...$paths, ...Service::with('entity')->whereHas('entity', fn ($query) => $query->where('is_active', true))->get()->map(fn (Service $service) => $service->detailPath())->filter()->all()];
+            $paths = [...$paths, ...Service::active()->with('entity')->whereHas('entity', fn ($query) => $query->where('is_active', true))->get()->map(fn (Service $service) => $service->detailPath())->filter()->all()];
         }
 
         if ($type === 'Static Pages') {

@@ -18,7 +18,10 @@ class ServiceManager
         $upload = null;
         try {
             DB::transaction(function () use ($service, $data, &$upload): void {
-                $service->fill(collect($data)->only(['title', 'slug', 'page_content_id', 'description', 'link', 'entity_id'])->all())->save();
+                $service->fill(collect($data)->only(['is_active', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id'])->all())->save();
+                if ($service->wasChanged(['is_active', 'page_content_id']) || $service->wasRecentlyCreated) {
+                    $service->pageContent()->update(['is_active' => $service->is_active]);
+                }
                 if (($data['icon'] ?? null) instanceof UploadedFile) {
                     $upload = MediaService::upload($data['icon'], 'services/'.$service->id, 'Service SVG Icon', fileable: $service);
                     $upload->update(['type' => 'image']);

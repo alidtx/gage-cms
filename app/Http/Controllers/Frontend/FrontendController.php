@@ -129,6 +129,6 @@ class FrontendController extends Controller
     /** @return Collection<int, Service> */
     private function companyServices(string $slug): Collection
     {
-        return Service::with(['media', 'entity'])->whereHas('entity', fn ($query) => $query->active()->whereIn('slug', [$slug, str_replace('_', '-', $slug)]))->orderBy('id')->get();
+        return Service::active()->with(['media', 'entity'])->whereHas('entity', fn ($query) => $query->active()->whereIn('slug', [$slug, str_replace('_', '-', $slug)]))->orderBy('id')->get();
     }
 }

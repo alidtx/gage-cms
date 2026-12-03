@@ -20,7 +20,7 @@ class ServiceController extends Controller
     {
         return Inertia::render('Backend/Service/Index', [
             'services' => Service::with(['entity', 'media', 'pageContent'])->latest('id')->paginate(12)->through(fn (Service $service) => [
-                ...$service->only(['id', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']),
+                ...$service->only(['id', 'is_active', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']),
                 'page_content_id' => $service->pageContent?->id,
                 'detail_url' => $service->detailPath(),
                 'page_active' => (bool) $service->pageContent?->is_active,

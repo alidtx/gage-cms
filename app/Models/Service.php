@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,6 +15,7 @@ class Service extends Model
     protected $table = 'services';
 
     protected $fillable = [
+        'is_active',
         'title',
         'slug',
         'page_content_id',
@@ -25,7 +27,10 @@ class Service extends Model
         'media_id',
     ];
 
+    protected $attributes = ['is_active' => true];
+
     protected $casts = [
+        'is_active' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -42,6 +47,11 @@ class Service extends Model
                 }
             }
         });
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
     }
 
     public function pageContent(): BelongsTo

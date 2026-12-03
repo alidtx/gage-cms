@@ -13,7 +13,7 @@ class ServiceDetailController extends Controller
 {
     public function show(Request $request, string $company, string $slug, FrontendHero $heroes, FrontendSeo $seo): View
     {
-        $service = Service::with(['entity', 'pageContent.media'])->where('slug', $slug)
+        $service = Service::active()->with(['entity', 'pageContent.media'])->where('slug', $slug)
             ->whereHas('entity', fn ($query) => $query->where('is_active', true)->whereIn('slug', [$company, str_replace('-', '_', $company)]))->firstOrFail();
         $theme = substr($company, 5);
         $page = $service->pageContent;
