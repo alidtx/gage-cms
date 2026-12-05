@@ -307,7 +307,7 @@
     ])
     <section class="container pb-[120px]">
         <p class="eyebrow"><span></span>OUR COMPANIES</p>
-        <h2>Meet the GAGE companies.</h2>
+        <h2>Different expertise, one shared vision</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5"><a href="{{ route('frontend.gage-security') }}"
                 class="overflow-hidden rounded-[14px] text-white" style="background:#000"><img
                     src="{{ asset('assets/security1.png') }}" alt="GAGE Security"
