@@ -35,7 +35,7 @@
 </section>
 <section class="container py-[100px]">
 <h2 class="!mt-0 !text-[28px] !tracking-[-.5px] text-center">What happens next</h2>
-<ol class="success-process mt-10 grid gap-10 md:grid-cols-3">
+<ol class="success-process mt-10 grid gap-10 text-center md:grid-cols-3">
 <li class="relative">
 <span class="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-black text-base font-bold text-white">01</span>
 <h3 class="mt-7 text-xl font-bold">We review your enquiry</h3>
