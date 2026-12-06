@@ -21,6 +21,8 @@
     overflow-y: auto;
     scrollbar-width: thin;
 }
+.projects-map-layout .project-map { scrollbar-width: none; }
+.projects-map-layout .project-map::-webkit-scrollbar { display: none; }
 .projects-map-layout .project-list { columns: auto; }
 @media (max-width: 1023px) {
     .projects-map-layout .project-map,
