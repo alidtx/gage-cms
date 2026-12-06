@@ -31,17 +31,14 @@
     <section class="section container grid items-start gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
             <p class="eyebrow"><span></span>OUR STORY</p>
-            <h2>Built on a<br> client-protective<br> philosophy.</h2>
+            <h2>A Legacy of Growth. A Commitment to Excellence.</h2>
+            
             <div class="mt-6 space-y-6 text-base leading-[1.8] text-muted">
-                <p>GAGE began on 21 July 2010 with a clear purpose: to offer a client protective service where the
-                    client’s protection is always the top priority. From the start, we set out to bring
-                    professional, disciplined standards to private security in the Maldives.</p>
-                <p>As clients asked for more, we grew with them. GAGE Fire Safety was established in 2015 to meet
-                    the demand for specialised fire protection. GAGE Training Institute followed, building the
-                    skills our industry needs. GAGE Store made trusted products easier to buy, and in 2026 GAGE
-                    Technology joined the group to deliver integrated IT, networking and security systems.</p>
-                <p>Today, five specialist companies work as one — protecting people, property and assets across the
-                    Maldives.</p>
+                <p>GAGE was established on 21 July 2010 with a vision to raise the standards of private security services in the Maldives. Built on professionalism, reliability and a strong understanding of client requirements, the company has continued to expand its expertise and service capabilities over the years.</p>
+                <p>Our growth has been shaped by the evolving needs of the industry. GAGE Fire Safety was established in 2015, followed by the GAGE Training Institute to support professional development and industry standards. GAGE Store further expanded our offering with accessible safety and security products.</p>
+                <p>GAGE continued to expand its capabilities with the introduction of GAGE Technology in 2026, extending its services into IT, networking and integrated security systems.</p>
+                <p>Today, our services span five specialised areas, bringing together a broad range of expertise to meet the safety, security and technology needs of our clients.</p>
+                <p>We remain committed to delivering reliable solutions, maintaining high professional standards and supporting the safety and security needs of clients throughout the Maldives.</p>
             </div>
         </div><img width="842" height="1521" decoding="async" src="{{ asset('assets/about-1.jpg') }}"
             alt="GAGE team completing practical safety training on a resort jetty"
@@ -56,36 +53,31 @@
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2010</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE founded</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former
-                        Commissioner of Police Abdulla Riyaz.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former Commissioner of Police Abdulla Riyaz.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2015</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Fire Safety</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established to provide complete fire safety
-                        equipment, services, training and servicing.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established to provide comprehensive fire safety equipment, services, training and maintenance.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2021</p>
                     <h3 class="mt-3 text-lg font-bold">First GOLD100 award</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised with the Maldives’ most prestigious
-                        business award — the first of three consecutive wins.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised among the Maldives' leading businesses, marking the first of three consecutive GOLD100 awards.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2025</p>
                     <h3 class="mt-3 text-lg font-bold">15 years, new identities</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Our four original companies launch their
-                        rebranded identities.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Four established GAGE businesses introduced refreshed brand identities, marking a new chapter in the group's growth.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2026</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Technology</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">A fifth company joins the group on our 16th
-                        anniversary.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanding GAGE's capabilities into IT, networking and integrated security systems.</p>
                 </li>
             </ol>
         </div>
@@ -101,8 +93,7 @@
                         <circle cx="12" cy="12" r="3" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Vision</h3>
-                <p class="mt-3 text-base leading-7 text-muted">To be the most professional leader of the client
-                    protective service industry, protecting people, property and assets.</p>
+                <p class="mt-3 text-base leading-7 text-muted">To be the leading provider of professional security and protective services, recognised for quality, reliability and trust.</p>
             </article>
             <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span class="icon-box"><svg aria-hidden="true"
                         focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -112,8 +103,7 @@
                         <circle cx="12" cy="12" r="1" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Mission</h3>
-                <p class="mt-3 text-base leading-7 text-muted">To provide quality security services, to attract and
-                    retain professional talent, and to be the leader in the client protective services industry.</p>
+                <p class="mt-3 text-base leading-7 text-muted">To deliver high-quality security solutions through skilled professionals, strong client partnerships and a commitment to continuous improvement.</p>
             </article>
             <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span class="icon-box"><svg aria-hidden="true"
                         focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -121,8 +111,7 @@
                         <path d="M20 5a5 5 0 0 0-8 2 5 5 0 0 0-8-2c-6 6 8 15 8 15S26 11 20 5Z" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Value</h3>
-                <p class="mt-3 text-base leading-7 text-muted">The ethics of our business are quality of advice,
-                    quality of service and quality of our people.</p>
+                <p class="mt-3 text-base leading-7 text-muted">Integrity, professionalism and quality are at the heart of everything we do. We are committed to delivering dependable services and building lasting relationships with our clients.</p>
             </article>
         </div>
     </section>
@@ -132,7 +121,7 @@
                 <span>
                 </span>WHY CHOOSE US
             </p>
-            <h2>Six reasons clients stay with GAGE.</h2>
+            <h2>Six reasons clients choose GAGE</h2>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -149,9 +138,8 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Consistently trained professionals</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people train continuously — many through
-                        our own GAGE Training Institute.</p>
+                    <h3 class="mt-6 text-lg font-bold">Skilled and Trained Professionals</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people are our strength. Through continuous development and the GAGE Training Institute, we maintain the knowledge and skills required to deliver professional services.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -171,9 +159,8 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Adaptive client partnership</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Every service is shaped around your property,
-                        your guests and your operations.</p>
+                    <h3 class="mt-6 text-lg font-bold">Client-Focused Partnerships</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">We take the time to understand each client's requirements and tailor our services to their property, operational needs and expectations.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -187,9 +174,8 @@
                             </circle>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Unmatched service excellence</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Recognised with the GOLD100 award, the
-                        Maldives’ most prestigious business award, three years running.</p>
+                    <h3 class="mt-6 text-lg font-bold">Proven Service Excellence</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our commitment to quality and performance is reflected in industry recognition, including the prestigious GOLD100 Award.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -202,9 +188,8 @@
                             </polyline>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Reliable round-the-clock</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Protection and support that doesn’t stop when
-                        the working day does.</p>
+                    <h3 class="mt-6 text-lg font-bold">Reliable 24/7 Support</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our teams provide continuous protection and operational support, ensuring our clients have dependable assistance whenever needed.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -219,9 +204,8 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Expertly managed solutions</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Experienced managers oversee every contract,
-                        from first assessment to daily delivery.</p>
+                    <h3 class="mt-6 text-lg font-bold">Professional Service Management</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">From initial assessment to daily operations, our experienced teams oversee service delivery to ensure consistency, accountability and efficiency.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -235,9 +219,8 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Unwavering quality commitment</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Quality management certified to ISO 9001:2015.
-                    </p>
+                    <h3 class="mt-6 text-lg font-bold">Commitment to Quality Standards</h3>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">We maintain a structured approach to quality management, supported by our ISO 9001:2015 certification.</p>
                 </article>
             </div>
         </div>
