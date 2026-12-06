@@ -40,10 +40,6 @@
 :focus-visible { outline: 3px solid #bc3340; outline-offset: 4px; }
 [id] { scroll-margin-top: 120px; }
 .nav-dropdown:focus-within .dropdown-panel { visibility: visible; opacity: 1; pointer-events: auto; transform: none; }
-@media (prefers-reduced-motion: no-preference) {
-    .ZoomOutAnimation.show { animation: gage-reveal .6s ease-out; }
-    @keyframes gage-reveal { from { transform: translateY(8px); } to { transform: translateY(0); } }
-}
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -137,14 +133,12 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
 .home-hero > .container > video { width: 100%; height: auto; aspect-ratio: 1.05; object-fit: cover; border-radius: 20px; }
 
 /* Frontend Animation css */
-.ZoomOutAnimation {
-    opacity: 0;
-    transform: scale(1.15);
-    transform-origin: center center;
-}
+#main-content { overflow-x: clip; }
 
-.ZoomOutAnimation.show {
-    animation: zoomOut 0.8s ease-out forwards;
+.ZoomOutAnimation { transform-origin: center center; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ZoomOutAnimation.show { animation: zoomOut 0.8s ease-out; }
 }
 
 @keyframes zoomOut {
