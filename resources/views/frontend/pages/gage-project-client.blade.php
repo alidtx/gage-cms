@@ -281,9 +281,9 @@
             </div>
             <div class="project-list rounded-[16px] border border-[#dfe2e7] p-7" tabindex="0" role="region"
                 aria-label="Resort projects">
-                <h2 class="!mt-0 !text-[22px] !tracking-normal">32 resort projects</h2>
-                <p class="mt-3 text-sm leading-6 text-muted">Fire safety systems supplied and installed by GAGE Fire
-                    Safety.<br>Locations are approximate.</p>
+                <h2 class="!mt-0 !text-[22px] !tracking-normal">Our Presence Across Maldives Resorts</h2>
+                <p class="mt-3 text-sm leading-6 text-muted">Explore the resorts across the Maldives where GAGE has delivered services and solutions in Security, Fire & Safety, Training, and Technology.</p>
+                <p class="text-xs mt-2 text-muted"><em style="font-style: italic;">Locations are approximate</em></p>
                 <div class="mt-7 border-t border-[#dfe2e7]">
                     <section class="border-b border-[#dfe2e7] py-4 last:border-0">
                         <h3 class="mb-2 text-[11px] font-bold uppercase tracking-[1px] text-[#9198a1]">Haa Alifu
