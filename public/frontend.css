@@ -45,7 +45,10 @@
 }
 
 /* Shared company palette for the navigation and page hero. */
-body { --company-color: #000000; --company-tint: #f4f5f7; }
+body { --company-color: #000000; --company-tint: #f4f5f7; 
+   font-family: 'Inter', sans-serif;
+   font-style: normal;
+}
 body[data-company-theme="security"] { --company-color: #000000; --header-tint: #e4e6e9; }
 body[data-company-theme="fire-safety"] { --company-color: #c61026; --company-tint: #fceef0; --header-tint: #f6dce1; }
 body[data-company-theme="training"] { --company-color: #2430ce; --company-tint: #eff0fc; --header-tint: #dfe2f8; }
