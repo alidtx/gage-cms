@@ -99,7 +99,7 @@
             <span>
             </span>OUR COMPANIES
         </p>
-        <h2>One group. Specialist<br class="hidden sm:block"> companies.</h2>
+        <h2>One group. Specialist<br class="hidden sm:block"> Five companies.</h2>
         <p class="section-intro">Each GAGE company is an expert in its field. Together, they protect every layer of
             your<br class="hidden lg:block"> property — people, assets, systems and skills.</p>
         @include('frontend.components.entity-cards', ['entities' => $entities])
