@@ -22,7 +22,7 @@ class EnquiryNotificationTest extends TestCase
     {
         $admin = User::factory()->create(['email' => 'admin@example.com']);
         $other = User::factory()->create();
-        config(['enquiries.admin_user_id' => $admin->id, 'mail.default' => 'array']);
+        config(['enquiries.admin_user_id' => $admin->id, 'enquiries.admin_email' => null, 'mail.default' => 'array']);
 
         $this->post(route('contact.store'), [
             'full_name' => 'Alex', 'email_address' => 'alex@example.com',
@@ -98,6 +98,17 @@ class EnquiryNotificationTest extends TestCase
         $this->patch(route('backend.notifications.read-all'))->assertRedirect();
         $this->assertSame(0, $other->unreadNotifications()->count());
         $this->assertNull($notification->fresh()->read_at);
+    }
+
+    public function test_both_enquiry_types_use_the_configured_recipient(): void
+    {
+        config(['enquiries.admin_email' => 'alirimon5@gmail.com']);
+        $admin = User::factory()->make(['email' => 'admin@example.com']);
+        foreach ([ContactSubmission::factory()->make(), new TrainingEnquiry] as $enquiry) {
+            $mail = (new NewEnquiry($enquiry))->toMail($admin);
+            $this->assertTrue($mail->hasTo('alirimon5@gmail.com'));
+            $this->assertFalse($mail->hasTo('admin@example.com'));
+        }
     }
 
     public function test_custom_mailable_escapes_submitted_content(): void

@@ -48,6 +48,6 @@ class NewEnquiry extends Notification implements ShouldQueue
     public function toMail(object $notifiable): AdminEnquiryMail
     {
         return (new AdminEnquiryMail($this->enquiry, $notifiable->name))
-            ->to($notifiable->email);
+            ->to(config('enquiries.admin_email') ?: $notifiable->email);
     }
 }
