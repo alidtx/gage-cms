@@ -2,10 +2,14 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import SectionIcon from '../PageContent/SectionIcon.vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
-defineProps({ services: Object, entities: Array, pages: Array });
+const props = defineProps({ services: Object, entities: Array, pages: Array, filters: Object });
+const search = ref(props.filters?.search ?? '');
+function filter() {
+    router.get(route('backend.services.index'), { search: search.value }, { preserveState: true, preserveScroll: true });
+}
 const editing = ref(null);
 const imageUrl = ref(null);
 const iconEntry = ref({ icon: '', _icon: null });
@@ -101,6 +105,10 @@ function remove(service) {
                     <h2 class="font-semibold text-gray-800">All Services</h2><span class="text-sm text-gray-500">{{
                         services.total }} services</span>
                 </div>
+                <form @submit.prevent="filter" class="p-4 border-t border-gray-100 flex flex-wrap gap-3">
+                    <input v-model="search" aria-label="Search services" placeholder="Search services..." maxlength="255" class="flex-1 min-w-[180px] border-gray-200 rounded-xl text-sm" />
+                    <button class="px-4 py-2 bg-gray-800 text-white rounded-xl text-sm"><i class="fas fa-filter mr-2" aria-hidden="true"></i>Filter</button>
+                </form>
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[700px] text-left">
                         <thead class="bg-gray-50 border-y border-gray-200 text-xs uppercase text-gray-600">
@@ -124,7 +132,7 @@ function remove(service) {
                                 </td>
                             </tr>
                             <tr v-if="!services.data.length">
-                                <td colspan="6" class="p-10 text-center text-gray-500">No services yet.</td>
+                                <td colspan="6" class="p-10 text-center text-gray-500">No services found.</td>
                             </tr>
                         </tbody>
                     </table>

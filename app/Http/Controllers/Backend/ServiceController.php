@@ -9,6 +9,7 @@ use App\Models\PageContent;
 use App\Models\Service;
 use App\Services\ServiceManager;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,10 +17,21 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ServiceController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $filters = $request->validate(['search' => ['nullable', 'string', 'max:255']]);
+        $search = trim($filters['search'] ?? '');
+        $query = Service::with(['entity', 'media', 'pageContent']);
+        if ($search !== '') {
+            $query->where(function ($query) use ($search): void {
+                $query->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('slug', 'like', '%'.$search.'%');
+            });
+        }
+
         return Inertia::render('Backend/Service/Index', [
-            'services' => Service::with(['entity', 'media', 'pageContent'])->latest('id')->paginate(12)->through(fn (Service $service) => [
+            'filters' => ['search' => $search],
+            'services' => $query->latest('id')->paginate(12)->withQueryString()->through(fn (Service $service) => [
                 ...$service->only(['id', 'is_active', 'title', 'slug', 'page_content_id', 'description', 'link', 'entity_id', 'icon']),
                 'page_content_id' => $service->pageContent?->id,
                 'detail_url' => $service->detailPath(),

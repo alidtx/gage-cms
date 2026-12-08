@@ -15,6 +15,23 @@ class ServiceTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_search_filters_services_and_preserves_pagination(): void
+    {
+        $this->actingAs(User::factory()->create());
+        Service::factory()->count(13)->create(['title' => 'Security service']);
+        Service::factory()->create(['title' => 'Different title', 'slug' => 'security-special']);
+        Service::factory()->create(['title' => 'Technology']);
+
+        $this->get('/backend/services?search=Security')->assertInertia(fn (Assert $page) => $page
+            ->component('Backend/Service/Index')->where('filters.search', 'Security')
+            ->where('services.total', 14)->has('services.data', 12)
+            ->where('services.next_page_url', fn ($url) => str_contains($url, 'search=Security')));
+        $this->get('/backend/services?search=Security&page=2')->assertInertia(fn (Assert $page) => $page->has('services.data', 2));
+        $this->get('/backend/services?search=missing')->assertInertia(fn (Assert $page) => $page->where('services.total', 0));
+        $this->get('/backend/services?search=')->assertInertia(fn (Assert $page) => $page->where('services.total', 15));
+        $this->get('/backend/services?search[]=invalid')->assertSessionHasErrors('search');
+    }
+
     public function test_font_awesome_icons_save_render_and_clear_for_all_entities(): void
     {
         $this->actingAs(User::factory()->create());
