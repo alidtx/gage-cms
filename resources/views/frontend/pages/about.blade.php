@@ -335,14 +335,8 @@
             </div>
         </div>
     </section>
-    <section class="py-20">
-        @include('frontend.components.partners', [
-            'partners' => $partners,
-            'eyebrow' => 'BRANDS WE WORK WITH',
-            'heading' => 'Trusted global brands, installed and supported locally.',
-        ])
-    </section>
-    <section class="container pb-[120px]">
+    
+    <section class="section container">
         <p class="eyebrow"><span></span>OUR COMPANIES</p>
         <h2>Different expertise, one shared vision</h2>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5"><a href="{{ route('frontend.gage-security') }}"
@@ -391,6 +385,13 @@
             </a>
         </div>
     </section>
+
+        @include('frontend.components.partners', [
+            'partners' => $partners,
+            'eyebrow' => 'BRANDS WE WORK WITH',
+            'heading' => 'Trusted global brands, installed and supported locally.',
+        ])
+    
     <section id="contact" class="container pb-[120px]">
         <div
             class="flex flex-col justify-between gap-9 rounded-[24px] bg-black px-6 py-10 text-white sm:px-9 sm:py-16 lg:flex-row lg:items-center lg:px-16">
