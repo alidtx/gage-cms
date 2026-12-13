@@ -150,7 +150,7 @@
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg></a>
         </div>
-        <div class="mt-[120px] grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
+        {{-- <div class="mt-[120px] grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
                 src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
                 class="aspect-[.9] w-full rounded-[16px] object-cover" loading="lazy">
             <div>
@@ -168,6 +168,42 @@
                         Award in 2023 and the National Award in 2024.</p>
                 </div>
             </div>
+        </div> --}}
+         <div class="training-trainer-grid">
+               <div class="training-trainer-card">
+                <img
+                src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
+                class="training-trainer-portrait" loading="lazy">
+                 <h3>Mr. Ahmed Asif Naseem</h3>
+                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Assistant Professor; Dean, Kulliyah of
+                    Education, Islamic University of Maldives</p>
+                    <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
+                    <p>Dr. Shina holds a PhD in Education from the University of Brunei Darussalam, a Master’s in
+                        Educational Management from the University of Malaya, and a BA in Teaching English as a
+                        Foreign Language from the Maldives National University.</p>
+                    <p>With more than 20 years in education, she has held senior management roles at the Islamic
+                        University of Maldives, Jamaluddin School, Dharumavantha School and Villa College, and leads
+                        professional development workshops for teachers across the Maldives. She received the Rani
+                        Award in 2023 and the National Award in 2024.</p>
+                </div>
+               </div>
+               <div class="training-trainer-card">
+                <img
+                src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
+                class="training-trainer-portrait" loading="lazy">
+                 <h3>Mr. Mohamed Haris</h3>
+                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Assistant Professor; Dean, Kulliyah of
+                    Education, Islamic University of Maldives</p>
+                    <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
+                    <p>Dr. Shina holds a PhD in Education from the University of Brunei Darussalam, a Master’s in
+                        Educational Management from the University of Malaya, and a BA in Teaching English as a
+                        Foreign Language from the Maldives National University.</p>
+                    <p>With more than 20 years in education, she has held senior management roles at the Islamic
+                        University of Maldives, Jamaluddin School, Dharumavantha School and Villa College, and leads
+                        professional development workshops for teachers across the Maldives. She received the Rani
+                        Award in 2023 and the National Award in 2024.</p>
+                </div>
+               </div>
         </div>
     </section>
     <section class="container pb-[120px]">
