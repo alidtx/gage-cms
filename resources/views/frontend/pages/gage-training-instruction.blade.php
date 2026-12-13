@@ -175,16 +175,10 @@
                 src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
                 class="training-trainer-portrait" loading="lazy">
                  <h3>Mr. Ahmed Asif Naseem</h3>
-                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Assistant Professor; Dean, Kulliyah of
-                    Education, Islamic University of Maldives</p>
+                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Chief Fire Instructor at the GAGE Training Institute</p>
                     <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
-                    <p>Dr. Shina holds a PhD in Education from the University of Brunei Darussalam, a Master’s in
-                        Educational Management from the University of Malaya, and a BA in Teaching English as a
-                        Foreign Language from the Maldives National University.</p>
-                    <p>With more than 20 years in education, she has held senior management roles at the Islamic
-                        University of Maldives, Jamaluddin School, Dharumavantha School and Villa College, and leads
-                        professional development workshops for teachers across the Maldives. She received the Rani
-                        Award in 2023 and the National Award in 2024.</p>
+                    <p>Ahmed Asif Naseem is a highly experienced fire safety professional with over 22 years of expertise in emergency response, risk assessment, and technical instruction. As Chief Fire Instructor at GAGE Training Institute, he brings extensive leadership experience from Fire Guard Maldives and IFSA</p>
+                    <p>Internationally certified in Industrial Fire Fighting and Fire Service Instruction (NFPA 1041), he specializes in fire suppression systems, operational readiness, and delivering professional fire safety training programs.</p>
                 </div>
                </div>
                <div class="training-trainer-card">
@@ -192,16 +186,10 @@
                 src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
                 class="training-trainer-portrait" loading="lazy">
                  <h3>Mr. Mohamed Haris</h3>
-                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Assistant Professor; Dean, Kulliyah of
-                    Education, Islamic University of Maldives</p>
+                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">A Seasoned Expert and Senior Fire Instructor</p>
                     <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
-                    <p>Dr. Shina holds a PhD in Education from the University of Brunei Darussalam, a Master’s in
-                        Educational Management from the University of Malaya, and a BA in Teaching English as a
-                        Foreign Language from the Maldives National University.</p>
-                    <p>With more than 20 years in education, she has held senior management roles at the Islamic
-                        University of Maldives, Jamaluddin School, Dharumavantha School and Villa College, and leads
-                        professional development workshops for teachers across the Maldives. She received the Rani
-                        Award in 2023 and the National Award in 2024.</p>
+                    <p>Mr. Mohamed Haris is an accomplished Senior Fire Instructor at GAGE Fire Safety with over seven years of experience in fire safety education, emergency response, and risk management. Authorized by the MNDF and Ministry of Defense, he specializes in professional fire safety training, practical fire drills, safety audits, and risk assessments.</p>
+                    <p>Holding a Diploma in Fire Sub Officer Management, he is dedicated to enhancing operational readiness and promoting public safety</p>
                 </div>
                </div>
         </div>
