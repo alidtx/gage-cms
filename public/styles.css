@@ -4428,8 +4428,27 @@ select.contact-control {
     display: none
 }
 
-.course-toggle:before {
-    content: "+"
+.course-toggle {
+    position: relative;
+    padding: 0;
+    line-height: 1
+}
+
+.course-toggle:before,
+.course-toggle:after {
+    content: "";
+    position: absolute;
+    left: 52%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    background: currentColor;
+    width: 10px;
+    height: 2px
+}
+
+.course-toggle:after {
+    width: 2px;
+    height: 10px
 }
 
 .division-courses details[open] .course-toggle {
@@ -4438,8 +4457,8 @@ select.contact-control {
     border-color: #2430ce
 }
 
-.division-courses details[open] .course-toggle:before {
-    content: "−"
+.division-courses details[open] .course-toggle:after {
+    display: none
 }
 
 .division-courses details[open] summary h3 {
