@@ -1,44 +1,53 @@
 @extends('frontend.layouts.app')
 @section('content')
     @include('frontend.components.hero', [
-        'hero' => \App\Services\FrontendHero::merge([
-            'variant' => 'split',
-            'section_class' => 'about-hero bg-black text-white ZoomOutAnimation',
-            'container_class' => 'container pb-20 pt-10',
-            'grid_class' => 'grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24',
-            'heading_class' => 'mt-7 text-[38px] font-bold leading-[1.1] tracking-[-1px] sm:text-[56px]',
-            'heading' => [
-                ['text' => 'The Maldives’ leading', 'break_class' => 'hidden lg:block'],
-                ['text' => 'client protection', 'break_class' => 'hidden lg:block'],
-                ['text' => 'service provider.'],
+        'hero' => \App\Services\FrontendHero::merge(
+            [
+                'variant' => 'split',
+                'section_class' => 'about-hero bg-black text-white ZoomOutAnimation',
+                'container_class' => 'container pb-20 pt-10',
+                'grid_class' => 'grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24',
+                'heading_class' => 'mt-7 text-[38px] font-bold leading-[1.1] tracking-[-1px] sm:text-[56px]',
+                'heading' => [
+                    ['text' => 'The Maldives’ leading', 'break_class' => 'hidden lg:block'],
+                    ['text' => 'client protection', 'break_class' => 'hidden lg:block'],
+                    ['text' => 'service provider.'],
+                ],
+                'description' =>
+                    'Founded in 2010 by former Commissioner of Police Abdulla Riyaz, GAGE delivers complete safety and security solutions — trusted by top resorts, banks and diplomatic missions nationwide.',
+                'description_class' => 'mt-6 max-w-[680px] text-lg leading-[1.7] text-[#b9bec4]',
+                'eyebrow' => 'ABOUT GAGE',
+                'eyebrow_class' => 'eyebrow',
+                'image' => [
+                    'src' => 'assets/about-0.jpg',
+                    'width' => 722,
+                    'height' => 1130,
+                    'alt' => 'A protective GAGE shield over a Maldives island resort',
+                    'class' => 'aspect-[1.45] w-full rounded-[16px] object-cover object-[50%_42%]',
+                ],
+                'breadcrumb' => ['title' => 'About', 'class' => 'mb-10 flex gap-3 text-xs text-[#b9bec4]'],
             ],
-            'description' =>
-                'Founded in 2010 by former Commissioner of Police Abdulla Riyaz, GAGE delivers complete safety and security solutions — trusted by top resorts, banks and diplomatic missions nationwide.',
-            'description_class' => 'mt-6 max-w-[680px] text-lg leading-[1.7] text-[#b9bec4]',
-            'eyebrow' => 'ABOUT GAGE',
-            'eyebrow_class' => 'eyebrow',
-            'image' => [
-                'src' => 'assets/about-0.jpg',
-                'width' => 722,
-                'height' => 1130,
-                'alt' => 'A protective GAGE shield over a Maldives island resort',
-                'class' => 'aspect-[1.45] w-full rounded-[16px] object-cover object-[50%_42%]',
-            ],
-            'breadcrumb' => ['title' => 'About', 'class' => 'mb-10 flex gap-3 text-xs text-[#b9bec4]'],
-        ], $heroContent),
+            $heroContent),
     ])
 
     <section class="section container grid items-start gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
             <p class="eyebrow"><span></span>OUR STORY</p>
             <h2>A Legacy of Growth. A Commitment to Excellence.</h2>
-            
+
             <div class="mt-6 space-y-6 text-base leading-[1.8] text-muted">
-                <p>GAGE was established on 21 July 2010 with a vision to raise the standards of private security services in the Maldives. Built on professionalism, reliability and a strong understanding of client requirements, the company has continued to expand its expertise and service capabilities over the years.</p>
-                <p>Our growth has been shaped by the evolving needs of the industry. GAGE Fire Safety was established in 2015, followed by the GAGE Training Institute to support professional development and industry standards. GAGE Store further expanded our offering with accessible safety and security products.</p>
-                <p>GAGE continued to expand its capabilities with the introduction of GAGE Technology in 2026, extending its services into IT, networking and integrated security systems.</p>
-                <p>Today, our services span five specialised areas, bringing together a broad range of expertise to meet the safety, security and technology needs of our clients.</p>
-                <p>We remain committed to delivering reliable solutions, maintaining high professional standards and supporting the safety and security needs of clients throughout the Maldives.</p>
+                <p>GAGE was established on 21 July 2010 with a vision to raise the standards of private security services in
+                    the Maldives. Built on professionalism, reliability and a strong understanding of client requirements,
+                    the company has continued to expand its expertise and service capabilities over the years.</p>
+                <p>Our growth has been shaped by the evolving needs of the industry. GAGE Fire Safety was established in
+                    2015, followed by the GAGE Training Institute to support professional development and industry
+                    standards. GAGE Store further expanded our offering with accessible safety and security products.</p>
+                <p>GAGE continued to expand its capabilities with the introduction of GAGE Technology in 2026, extending its
+                    services into IT, networking and integrated security systems.</p>
+                <p>Today, our services span five specialised areas, bringing together a broad range of expertise to meet the
+                    safety, security and technology needs of our clients.</p>
+                <p>We remain committed to delivering reliable solutions, maintaining high professional standards and
+                    supporting the safety and security needs of clients throughout the Maldives.</p>
             </div>
         </div><img width="842" height="1521" decoding="async" src="{{ asset('assets/about-1.jpg') }}"
             alt="GAGE team completing practical safety training on a resort jetty"
@@ -53,31 +62,36 @@
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2010</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE founded</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former Commissioner of Police Abdulla Riyaz.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former Commissioner of
+                        Police Abdulla Riyaz.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2015</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Fire Safety</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established to provide comprehensive fire safety equipment, services, training and maintenance.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established to provide comprehensive fire safety
+                        equipment, services, training and maintenance.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2021</p>
                     <h3 class="mt-3 text-lg font-bold">First GOLD100 award</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised among the Maldives' leading businesses, marking the first of three consecutive GOLD100 awards.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised among the Maldives' leading businesses,
+                        marking the first of three consecutive GOLD100 awards.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2025</p>
                     <h3 class="mt-3 text-lg font-bold">15 years, new identities</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Four established GAGE businesses introduced refreshed brand identities, marking a new chapter in the group's growth.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Four established GAGE businesses introduced refreshed
+                        brand identities, marking a new chapter in the group's growth.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2026</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Technology</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanding GAGE's capabilities into IT, networking and integrated security systems.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanding GAGE's capabilities into IT, networking and
+                        integrated security systems.</p>
                 </li>
             </ol>
         </div>
@@ -93,7 +107,8 @@
                         <circle cx="12" cy="12" r="3" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Vision</h3>
-                <p class="mt-3 text-base leading-7 text-muted">To be the leading provider of professional security and protective services, recognised for quality, reliability and trust.</p>
+                <p class="mt-3 text-base leading-7 text-muted">To be the leading provider of professional security and
+                    protective services, recognised for quality, reliability and trust.</p>
             </article>
             <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span class="icon-box"><svg aria-hidden="true"
                         focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -103,7 +118,8 @@
                         <circle cx="12" cy="12" r="1" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Mission</h3>
-                <p class="mt-3 text-base leading-7 text-muted">To deliver high-quality security solutions through skilled professionals, strong client partnerships and a commitment to continuous improvement.</p>
+                <p class="mt-3 text-base leading-7 text-muted">To deliver high-quality security solutions through skilled
+                    professionals, strong client partnerships and a commitment to continuous improvement.</p>
             </article>
             <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span class="icon-box"><svg aria-hidden="true"
                         focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -111,7 +127,9 @@
                         <path d="M20 5a5 5 0 0 0-8 2 5 5 0 0 0-8-2c-6 6 8 15 8 15S26 11 20 5Z" />
                     </svg></span>
                 <h3 class="mt-7 text-xl font-bold">Value</h3>
-                <p class="mt-3 text-base leading-7 text-muted">Integrity, professionalism and quality are at the heart of everything we do. We are committed to delivering dependable services and building lasting relationships with our clients.</p>
+                <p class="mt-3 text-base leading-7 text-muted">Integrity, professionalism and quality are at the heart of
+                    everything we do. We are committed to delivering dependable services and building lasting relationships
+                    with our clients.</p>
             </article>
         </div>
     </section>
@@ -139,7 +157,9 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Skilled and Trained Professionals</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people are our strength. Through continuous development and the GAGE Training Institute, we maintain the knowledge and skills required to deliver professional services.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people are our strength. Through continuous
+                        development and the GAGE Training Institute, we maintain the knowledge and skills required to
+                        deliver professional services.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -160,7 +180,8 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Client-Focused Partnerships</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">We take the time to understand each client's requirements and tailor our services to their property, operational needs and expectations.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">We take the time to understand each client's
+                        requirements and tailor our services to their property, operational needs and expectations.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -175,7 +196,8 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Proven Service Excellence</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our commitment to quality and performance is reflected in industry recognition, including the prestigious GOLD100 Award.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our commitment to quality and performance is
+                        reflected in industry recognition, including the prestigious GOLD100 Award.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -189,7 +211,8 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Reliable 24/7 Support</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our teams provide continuous protection and operational support, ensuring our clients have dependable assistance whenever needed.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our teams provide continuous protection and
+                        operational support, ensuring our clients have dependable assistance whenever needed.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -205,7 +228,8 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Professional Service Management</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">From initial assessment to daily operations, our experienced teams oversee service delivery to ensure consistency, accountability and efficiency.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">From initial assessment to daily operations, our
+                        experienced teams oversee service delivery to ensure consistency, accountability and efficiency.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -220,7 +244,8 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Commitment to Quality Standards</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">We maintain a structured approach to quality management, supported by our ISO 9001:2015 certification.</p>
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">We maintain a structured approach to quality
+                        management, supported by our ISO 9001:2015 certification.</p>
                 </article>
             </div>
         </div>
@@ -269,7 +294,7 @@
             </article>
         </div>
     </section>
-    @include('frontend.components.team', [
+    {{-- @include('frontend.components.team', [
         'members' => $teamMembers ?? [
             ['name' => 'Abdulla Riyaz', 'role' => 'Chairman & Founder', 'color' => '#000000'],
             ['name' => 'Ameer Shaah', 'role' => 'Managing Director', 'color' => '#000000'],
@@ -282,12 +307,41 @@
         'heading' => 'Leadership you can reach.',
         'eyebrow' => 'LEADERSHIP',
         'description' => 'Every contract we sign is owned at the top. Our leaders stay close to the work — from system design and approvals through to annual maintenance — and are directly contactable by the clients we serve.',
-    ])
-    @include('frontend.components.partners', [
-        'partners' => $partners,
-        'eyebrow' => 'BRANDS WE WORK WITH',
-        'heading' => 'Trusted global brands, installed and supported locally.',
-    ])
+    ]) --}}
+    <section class="section container pb-0">
+        <div class="grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
+                src="{{ asset('assets/Chairman.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
+                class="aspect-[.9] w-full rounded-[16px] object-cover" loading="lazy">
+            <div>
+                {{-- <p class="eyebrow text-[#2430ce]"><span></span>TRAINER HIGHLIGHTS</p> --}}
+                <h2>Mr. Abdulla Riyaz</h2>
+                <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">The former
+                    Commissioner of Police </p>
+                <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
+                    We are a dedicated
+                    team with considerable combined experience in
+                    our core business.
+                    <p>GAGE is founded on 21st July 2010 by the former
+                        Commissioner of Police Mr. Abdulla Riyaz. We offer
+                        a Client Protective Service. Since established, GAGE
+                        has quickly become recognized as a specialist
+                        protection, training, and consultancy firm with a
+                        strong client-focused philosophy where client
+                        protection is our top priority.</p>
+                    <p>We are a dedicated
+                        team with considerable combined experience in
+                        our core business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20">
+        @include('frontend.components.partners', [
+            'partners' => $partners,
+            'eyebrow' => 'BRANDS WE WORK WITH',
+            'heading' => 'Trusted global brands, installed and supported locally.',
+        ])
+    </section>
     <section class="container pb-[120px]">
         <p class="eyebrow"><span></span>OUR COMPANIES</p>
         <h2>Different expertise, one shared vision</h2>
