@@ -315,22 +315,11 @@
             <div>
                 {{-- <p class="eyebrow text-[#2430ce]"><span></span>TRAINER HIGHLIGHTS</p> --}}
                 <h2>Mr. Abdulla Riyaz</h2>
-                <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">The former
-                    Commissioner of Police </p>
-                <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
-                    We are a dedicated
-                    team with considerable combined experience in
-                    our core business.
-                    <p>GAGE is founded on 21st July 2010 by the former
-                        Commissioner of Police Mr. Abdulla Riyaz. We offer
-                        a Client Protective Service. Since established, GAGE
-                        has quickly become recognized as a specialist
-                        protection, training, and consultancy firm with a
-                        strong client-focused philosophy where client
-                        protection is our top priority.</p>
-                    <p>We are a dedicated
-                        team with considerable combined experience in
-                        our core business.</p>
+                <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Founder and Chairman</p>
+                <div class="mt-6 space-y-5 text-sm leading-[1.8] text-muted">
+                    <p>Mr. Abdulla Riyaz is a former Commissioner of Police with nearly 25 years of service in the Maldives Police Service, followed by 10 years as a Member of Parliament.</p>
+                    <p>Drawing on his extensive experience in law enforcement and public safety, he founded GAGE in 2010 with a vision to deliver professional and reliable solutions in Security, Health & Safety and Fire Safety.</p>
+                    <p>As Founder and Chairman, he continues to lead the organisation’s strategic growth and development. He also serves as President of the Maldives Association for Fire Safety and Security Industry (MAFSSI).</p>
                 </div>
             </div>
         </div>
