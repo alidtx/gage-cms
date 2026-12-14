@@ -186,7 +186,7 @@
                             <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">{{ $member['role'] }}</p>
                         @endif
                         @if (!empty($member['bio']))
-                            <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
+                            <div class="mt-6 space-y-5 text-sm leading-[1.8] text-muted">
                                 @foreach (preg_split('/\R\s*\R/u', trim($member['bio'])) as $paragraph)
                                     <p>{{ $paragraph }}</p>
                                 @endforeach
