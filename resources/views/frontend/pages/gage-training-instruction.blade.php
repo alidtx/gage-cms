@@ -169,30 +169,33 @@
                 </div>
             </div>
         </div> --}}
-         <div class="training-trainer-grid">
-               <div class="training-trainer-card">
-                <img
-                src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
-                class="training-trainer-portrait" loading="lazy">
-                 <h3>Mr. Ahmed Asif Naseem</h3>
-                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Chief Fire Instructor at the GAGE Training Institute</p>
-                    <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
-                    <p>Ahmed Asif Naseem is a highly experienced fire safety professional with over 22 years of expertise in emergency response, risk assessment, and technical instruction. As Chief Fire Instructor at GAGE Training Institute, he brings extensive leadership experience from Fire Guard Maldives and IFSA</p>
-                    <p>Internationally certified in Industrial Fire Fighting and Fire Service Instruction (NFPA 1041), he specializes in fire suppression systems, operational readiness, and delivering professional fire safety training programs.</p>
-                </div>
-               </div>
-               <div class="training-trainer-card">
-                <img
-                src="{{ asset('assets/training-page-8.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
-                class="training-trainer-portrait" loading="lazy">
-                 <h3>Mr. Mohamed Haris</h3>
-                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">A Seasoned Expert and Senior Fire Instructor</p>
-                    <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
-                    <p>Mr. Mohamed Haris is an accomplished Senior Fire Instructor at GAGE Fire Safety with over seven years of experience in fire safety education, emergency response, and risk management. Authorized by the MNDF and Ministry of Defense, he specializes in professional fire safety training, practical fire drills, safety audits, and risk assessments.</p>
-                    <p>Holding a Diploma in Fire Sub Officer Management, he is dedicated to enhancing operational readiness and promoting public safety</p>
-                </div>
-               </div>
-        </div>
+        @if (count($teamMembers ?? []))
+            <div class="training-trainer-grid">
+                @foreach ($teamMembers as $member)
+                    @php
+                        $photo = $member['image'] ?? '';
+                        $photo = is_string($photo) && preg_match('~^(?:/(?!/)|https?://)~i', $photo) ? $photo : '';
+                    @endphp
+                    <article class="training-trainer-card">
+                        @if ($photo)
+                            <img src="{{ $photo }}" alt="{{ $member['name'] ?? '' }}"
+                                class="training-trainer-portrait" loading="lazy">
+                        @endif
+                        <h3>{{ $member['name'] ?? '' }}</h3>
+                        @if (!empty($member['role']))
+                            <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">{{ $member['role'] }}</p>
+                        @endif
+                        @if (!empty($member['bio']))
+                            <div class="mt-6 space-y-5 text-base leading-[1.8] text-muted">
+                                @foreach (preg_split('/\R\s*\R/u', trim($member['bio'])) as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            </div>
+                        @endif
+                    </article>
+                @endforeach
+            </div>
+        @endif
     </section>
     <section class="container pb-[120px]">
         <div

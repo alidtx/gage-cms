@@ -77,7 +77,10 @@ class FrontendController extends Controller
             ->whereHas('category', fn ($query) => $query->where('slug', 'program_and_training'))
             ->orderByDesc('published_at')->orderByDesc('id')->limit(3)->get();
 
-        return view('frontend.pages.gage-training-instruction', ['trainingNews' => $trainingNews, 'divisions' => Division::where('is_published', true)->withCount(['programmes' => fn ($query) => $query->published()])->orderBy('sort_order')->orderBy('number')->get(), 'companyTheme' => 'training', 'heroContent' => $heroes->forPage('gage_training_instruction'), 'pageSeo' => $seo->forPage('gage_training_instruction')]);
+        $page = PageContent::where('page', 'gage_training_instruction')->where('is_active', true)->first()
+            ?? PageContent::where('page', 'gage-training-instruction')->where('is_active', true)->first();
+
+        return view('frontend.pages.gage-training-instruction', ['teamMembers' => $page?->content['team'] ?? [], 'trainingNews' => $trainingNews, 'divisions' => Division::where('is_published', true)->withCount(['programmes' => fn ($query) => $query->published()])->orderBy('sort_order')->orderBy('number')->get(), 'companyTheme' => 'training', 'heroContent' => $heroes->forPage('gage_training_instruction'), 'pageSeo' => $seo->forPage('gage_training_instruction')]);
     }
 
     public function gageTechnology(Request $request, FrontendHero $heroes, FrontendSeo $seo): View
