@@ -20,6 +20,7 @@ use App\Http\Controllers\Backend\SiteMapController;
 use App\Http\Controllers\Backend\SocialLinkController;
 use App\Http\Controllers\Backend\TrainingEnquiryController;
 use App\Http\Controllers\Backend\UrlRedirectController;
+use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\Frontend\EntityImageController;
 use App\Http\Controllers\Frontend\FrontendController;
@@ -71,6 +72,9 @@ Route::middleware('auth')
     ->prefix('backend')
     ->name('backend.')
     ->group(function () {
+
+        Route::resource('users', UserController::class)
+            ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage-users');
 
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');

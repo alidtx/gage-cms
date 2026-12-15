@@ -10,11 +10,11 @@ const programMenu = [
 ];
 const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global-settings.*', 'backend.url-redirects.*'];
 const accessMenu = [
-    { label: 'Create User', icon: 'fa-user-plus' },
+    { label: 'Create User', icon: 'fa-user-plus', route: 'backend.users.index' },
     { label: 'Create Role', icon: 'fa-user-shield' },
     { label: 'Permission', icon: 'fa-key' },
 ];
-const openDropdown = ref(programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
+const openDropdown = ref(route().current('backend.users.*') ? 'access' : programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
 
 const toggleDropdown = (key) => {
     openDropdown.value = openDropdown.value === key ? null : key;
@@ -111,12 +111,21 @@ const markAllAsRead = () => {
                             :class="{ 'rotate-90': isOpen('access') }" aria-hidden="true"></i>
                     </button>
                     <div v-show="isOpen('access')" id="role-permission-menu" class="dropdown-panel open">
-                        <button v-for="item in accessMenu" :key="item.label" type="button" disabled
-                            title="Management page not available yet"
-                            class="sub-item w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm">
-                            <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
-                            <span>{{ item.label }}</span>
-                        </button>
+                        <template v-for="item in accessMenu" :key="item.label">
+                            <Link v-if="item.route && page.props.auth?.canManageUsers" :href="route(item.route)"
+                                :aria-current="route().current('backend.users.*') ? 'page' : undefined"
+                                class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm"
+                                :class="{ 'bg-blue-500/10 text-blue-400': route().current('backend.users.*') }">
+                                <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
+                                <span>{{ item.label }}</span>
+                            </Link>
+                            <button v-else type="button" disabled
+                                :title="item.route ? 'Administrator access required' : 'Management page not available yet'"
+                                class="sub-item w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm">
+                                <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
+                                <span>{{ item.label }}</span>
+                            </button>
+                        </template>
                     </div>
                 </div>
                  <Link :href="route('backend.news-category.index')"

@@ -43,6 +43,7 @@ class HandleInertiaRequests extends Middleware
             ] : null,
             'auth' => [
                 'user' => $request->user(),
+                'canManageUsers' => $request->user()?->can('manage-users') ?? false,
             ],
         ];
     }
