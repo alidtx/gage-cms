@@ -88,7 +88,7 @@
                     </svg>
                 </span>
                 <div>
-                    <h3 class="text-[22px] font-bold whitespace-nowrap">5 companies</h3>
+                    <h3 class="text-[22px] font-bold whitespace-nowrap">Total Solutions</h3>
                     <p class="mt-1 text-sm leading-5 text-muted">One partner for every layer of protection</p>
                 </div>
             </div>
@@ -97,9 +97,9 @@
     <section id="companies" class="section container">
         <p class="eyebrow">
             <span>
-            </span>OUR COMPANIES
+            </span>OUR BRANDS
         </p>
-        <h2>One group. five specialist <br class="hidden sm:block">companies.</h2>
+        <h2>Different Expertise, One Shared Vision</h2>
         <p class="section-intro">Each GAGE company is an expert in its field. Together, they protect every layer of
             your<br class="hidden lg:block"> property — people, assets, systems and skills.</p>
         @include('frontend.components.entity-cards', ['entities' => $entities])
@@ -134,7 +134,7 @@
                 <span>
                 </span>WHY CHOOSE US
             </p>
-            <h2>The leading safety &amp; security service<br class="hidden lg:block"> provider in the Maldives.</h2>
+            <h2>The leading safety &amp; security service<br class="hidden lg:block"> provider in the Maldives</h2>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">

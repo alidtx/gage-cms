@@ -56,12 +56,12 @@
     <section class="bg-black text-white">
         <div class="section container">
             <p class="eyebrow"><span></span>MILESTONES</p>
-            <h2>Sixteen years of protecting the Maldives.</h2>
+            <h2>Since 2010</h2>
             <ol class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2010</p>
-                    <h3 class="mt-3 text-lg font-bold">GAGE founded</h3>
+                    <h3 class="mt-3 text-lg font-bold">GAGE Security</h3>
                     <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former Commissioner of
                         Police Abdulla Riyaz.</p>
                 </li>
@@ -75,14 +75,14 @@
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2021</p>
-                    <h3 class="mt-3 text-lg font-bold">First GOLD100 award</h3>
+                    <h3 class="mt-3 text-lg font-bold">GOLD100</h3>
                     <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised among the Maldives' leading businesses,
                         marking the first of three consecutive GOLD100 awards.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2025</p>
-                    <h3 class="mt-3 text-lg font-bold">15 years, new identities</h3>
+                    <h3 class="mt-3 text-lg font-bold">GAGE Training Institute</h3>
                     <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Four established GAGE businesses introduced refreshed
                         brand identities, marking a new chapter in the group's growth.</p>
                 </li>
@@ -252,13 +252,13 @@
     </section>
     <section class="section container pb-0">
         <p class="eyebrow"><span></span>RECOGNITION</p>
-        <h2>Awards and certifications.</h2>
+        <h2>Awards and Certifications.</h2>
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <article class="flex items-start gap-6 rounded-[16px] border border-[#dfe2e7] p-7"><img
                     src="{{ asset('assets/award-gold.png') }}" class="w-20 shrink-0 rounded-xl sm:w-28"
                     alt="GOLD100 — three consecutive years" loading="lazy">
                 <div>
-                    <h3 class="text-lg font-bold">GOLD100 — three consecutive years</h3>
+                    <h3 class="text-lg font-bold">GOLD100</h3>
                     <p class="mt-3 text-base leading-7 text-muted">Recognised three times in a row with the
                         Maldives’ most prestigious business award.</p>
                 </div>
@@ -277,7 +277,7 @@
                     src="{{ asset('assets/award-defence.png') }}" class="w-20 shrink-0 rounded-xl sm:w-28"
                     alt="Authorised fire safety provider" loading="lazy">
                 <div>
-                    <h3 class="text-lg font-bold">Authorised fire safety provider</h3>
+                    <h3 class="text-lg font-bold">MDNS Licensed</h3>
                     <p class="mt-3 text-base leading-7 text-muted">Authorised by the Ministry of Defence and
                         National Security to deliver fire safety systems, with MNDF design and approval services.
                     </p>
@@ -378,7 +378,7 @@
         @include('frontend.components.partners', [
             'partners' => $partners,
             'eyebrow' => 'BRANDS WE WORK WITH',
-            'heading' => 'Trusted global brands, installed and supported locally.',
+            'heading' => 'Trusted global brands',
         ])
     
     <section id="contact" class="container pb-[120px]">
