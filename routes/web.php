@@ -14,6 +14,7 @@ use App\Http\Controllers\Backend\PageContentController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProgramController;
 use App\Http\Controllers\Backend\ProgrammeGroupController;
+use App\Http\Controllers\Backend\RoleController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServicePageController;
 use App\Http\Controllers\Backend\SiteMapController;
@@ -72,6 +73,9 @@ Route::middleware('auth')
     ->prefix('backend')
     ->name('backend.')
     ->group(function () {
+
+        Route::resource('roles', RoleController::class)
+            ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage-users');
 
         Route::resource('users', UserController::class)
             ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage-users');

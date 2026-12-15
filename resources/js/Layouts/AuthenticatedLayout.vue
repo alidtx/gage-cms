@@ -10,11 +10,11 @@ const programMenu = [
 ];
 const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global-settings.*', 'backend.url-redirects.*'];
 const accessMenu = [
-    { label: 'Create User', icon: 'fa-user-plus', route: 'backend.users.index' },
-    { label: 'Create Role', icon: 'fa-user-shield' },
+    { label: 'Create User', icon: 'fa-user-plus', route: 'backend.users.index', pattern: 'backend.users.*' },
+    { label: 'Create Role', icon: 'fa-user-shield', route: '', pattern: 'backend.roles.*' },
     { label: 'Permission', icon: 'fa-key' },
 ];
-const openDropdown = ref(route().current('backend.users.*') ? 'access' : programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
+const openDropdown = ref(accessMenu.some(item => item.pattern && route().current(item.pattern)) ? 'access' : programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
 
 const toggleDropdown = (key) => {
     openDropdown.value = openDropdown.value === key ? null : key;
@@ -113,9 +113,9 @@ const markAllAsRead = () => {
                     <div v-show="isOpen('access')" id="role-permission-menu" class="dropdown-panel open">
                         <template v-for="item in accessMenu" :key="item.label">
                             <Link v-if="item.route && page.props.auth?.canManageUsers" :href="route(item.route)"
-                                :aria-current="route().current('backend.users.*') ? 'page' : undefined"
+                                :aria-current="route().current(item.pattern) ? 'page' : undefined"
                                 class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm"
-                                :class="{ 'bg-blue-500/10 text-blue-400': route().current('backend.users.*') }">
+                                :class="{ 'bg-blue-500/10 text-blue-400': route().current(item.pattern) }">
                                 <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
                                 <span>{{ item.label }}</span>
                             </Link>
