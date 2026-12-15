@@ -9,6 +9,11 @@ const programMenu = [
     { route: 'backend.training-enquiries.index', pattern: 'backend.training-enquiries.*', label: 'Training Enquiries' },
 ];
 const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global-settings.*', 'backend.url-redirects.*'];
+const accessMenu = [
+    { label: 'Create User', icon: 'fa-user-plus' },
+    { label: 'Create Role', icon: 'fa-user-shield' },
+    { label: 'Permission', icon: 'fa-key' },
+];
 const openDropdown = ref(programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
 
 const toggleDropdown = (key) => {
@@ -95,6 +100,25 @@ const markAllAsRead = () => {
                     <i class="fas fa-chart-pie w-5"></i>
                     <span>Dashboard</span>
                 </Link>
+                <div>
+                    <button type="button"
+                        class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
+                        :aria-expanded="isOpen('access')" aria-controls="role-permission-menu"
+                        :class="{ 'is-open': isOpen('access') }" @click="toggleDropdown('access')">
+                        <i class="fas fa-user-shield w-5" aria-hidden="true"></i>
+                        <span>Role &amp; permission</span>
+                        <i class="fas fa-chevron-right chevron ml-auto text-xs text-gray-500 transition-transform"
+                            :class="{ 'rotate-90': isOpen('access') }" aria-hidden="true"></i>
+                    </button>
+                    <div v-show="isOpen('access')" id="role-permission-menu" class="dropdown-panel open">
+                        <button v-for="item in accessMenu" :key="item.label" type="button" disabled
+                            title="Management page not available yet"
+                            class="sub-item w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm">
+                            <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
+                            <span>{{ item.label }}</span>
+                        </button>
+                    </div>
+                </div>
                  <Link :href="route('backend.news-category.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-newspaper w-5"></i>
@@ -215,6 +239,7 @@ const markAllAsRead = () => {
                         </a> -->
                     </div>
                 </div>
+                
                 <hr class="border-gray-700 my-4" />
                 <Link :href="route('backend.profile.edit')"
                     class="sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
