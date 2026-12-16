@@ -302,7 +302,7 @@
                     src="{{ asset('assets/award-mqa.png') }}" class="w-20 shrink-0 rounded-xl sm:w-28"
                     alt="MQA-approved training" loading="lazy">
                 <div>
-                    <h3 class="text-lg font-bold">MQA-approved training</h3>
+                    <h3 class="text-lg font-bold">MQA Approved</h3>
                     <p class="mt-3 text-base leading-7 text-muted">Our Certificate I in Security Officer Training is
                         approved by the Maldives Qualifications Authority.</p>
                 </div>
