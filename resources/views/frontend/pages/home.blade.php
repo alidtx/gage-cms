@@ -271,7 +271,7 @@
             @include('frontend.components.partners', [
                 'partners' => $partners,
                 'sectionClass' => '',
-                'caption' => 'Trusted by leading resorts, banks and diplomatic missions',
+                'caption' => 'Trusted by Leading Organisations Across the Maldives',
                 'carouselClass' => '',
                 'label' => 'Trusted clients',
             ])

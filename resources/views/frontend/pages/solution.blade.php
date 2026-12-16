@@ -117,7 +117,7 @@
             <section class="section container">@include('frontend.components.service-section', ['section' => $section])</section>
     @endswitch
 @endforeach
-@include('frontend.components.partners', ['partners' => $content['partners'] ?? [], 'caption' => 'Trusted by leading resorts, banks and diplomatic missions'])
+@include('frontend.components.partners', ['partners' => $content['partners'] ?? [], 'caption' => 'Trusted by Leading Organisations Across the Maldives'])
 @include('frontend.components.team', ['members' => $content['team'] ?? []])
 @if(!empty($content['faqs']))<section class="section container">@include('frontend.components.faq', ['faqs' => $content['faqs']])</section>@endif
 @if(!empty($content['map']['embed_url']))<section class="section container">@include('frontend.components.map', ['map' => $content['map']])</section>@endif

@@ -32,10 +32,10 @@ class FrontendHomeTest extends TestCase
             'content' => ['partners' => [['name' => 'About Partner', 'logo' => '/storage/pages/2/partners/about.png']]],
         ]);
         $this->get('/')->assertOk()->assertSee('/storage/pages/1/partners/home.png')
-            ->assertSee('Trusted by leading resorts, banks and diplomatic missions')
+            ->assertSee('Trusted by Leading Organisations Across the Maldives')
             ->assertDontSee('/storage/pages/2/partners/about.png')->assertDontSee('>Home Partner<', false);
         $page->update(['content' => ['partners' => []]]);
-        $this->get('/')->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
+        $this->get('/')->assertOk()->assertDontSee('Trusted by Leading Organisations Across the Maldives');
     }
 
     public function test_solution_partner_carousel_uses_its_own_page_logos(): void
@@ -50,10 +50,10 @@ class FrontendHomeTest extends TestCase
         ]);
         $solution = Solution::factory()->create(['page_content_id' => $page->id]);
         $this->get($solution->detailPath())->assertOk()->assertSee('/storage/pages/1/partners/home.png')
-            ->assertSee('Trusted by leading resorts, banks and diplomatic missions')
+            ->assertSee('Trusted by Leading Organisations Across the Maldives')
             ->assertDontSee('/storage/pages/2/partners/about.png')->assertDontSee('>Home Partner<', false);
         $page->update(['content' => ['partners' => []]]);
-        $this->get($solution->detailPath())->assertOk()->assertDontSee('Trusted by leading resorts, banks and diplomatic missions');
+        $this->get($solution->detailPath())->assertOk()->assertDontSee('Trusted by Leading Organisations Across the Maldives');
     }
 
     public function test_home_renders_blade_content_and_seo_metadata(): void
