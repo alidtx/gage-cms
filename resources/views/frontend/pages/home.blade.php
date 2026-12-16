@@ -134,7 +134,7 @@
                 <span>
                 </span>WHY CHOOSE US
             </p>
-            <h2>The leading safety &amp; security service<br class="hidden lg:block"> provider in the Maldives</h2>
+            <h2>The leading fire safety &amp; security service<br class="hidden lg:block"> provider in the Maldives</h2>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
