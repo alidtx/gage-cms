@@ -92,10 +92,10 @@
    <section id="contact" class="container pb-[120px] ZoomOutAnimation show">
         <div class="flex flex-col justify-between gap-9 rounded-[24px] bg-black px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
             <div>
-                <h2 class="!mt-0">Get Protected Now.</h2>
+                <h2 class="!mt-0">Get Protected Now</h2>
                 <p class="mt-4 max-w-[740px] text-base leading-7 text-[#b9bec4]">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
-                    training and technology — and give you a clear proposal.</p>
+                    training and technology and give you a clear proposal.</p>
             </div>
             <div class="flex min-w-[290px] flex-col gap-3">
                 <a href="mailto:info@gage.com.mv?subject=Request%20a%20quote" class="button button-light">Request a

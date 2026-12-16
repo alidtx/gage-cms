@@ -151,7 +151,7 @@
                         </svg>
                     </span>
                     <h3 class="mt-6 text-lg font-bold">Consistently trained professionals</h3>
-                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people train continuously — many through
+                    <p class="mt-2 text-sm leading-[1.65] text-muted">Our people train continuously  many through
                         our own GAGE Training Institute.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
@@ -315,7 +315,7 @@
                 <h2 class="!mt-0">Get Protected Now</h2>
                 <p class="mt-4 max-w-[740px] text-base leading-7 text-[#b9bec4]">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
-                    training and technology — and give you a clear proposal.</p>
+                    training and technology and give you a clear proposal.</p>
             </div>
             <div class="flex min-w-[290px] flex-col gap-3">
                 <a href="mailto:info@gage.com.mv?subject=Request%20a%20quote" class="button button-light">Request a

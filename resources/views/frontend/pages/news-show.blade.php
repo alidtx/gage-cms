@@ -59,7 +59,7 @@
     @endif
     <section class="container py-[120px]">
         <div class="rounded-[24px] bg-black px-9 py-16 text-white">
-            <h2 class="!mt-0">Get Protected Now.</h2>
+            <h2 class="!mt-0">Get Protected Now</h2>
             <p class="mt-4 text-base leading-7 text-[#b9bec4]">Tell us what you need to protect. Our team will recommend the right mix of security, fire safety, training and technology.</p>
             <div class="mt-7 flex flex-wrap gap-3">
                 <a class="button button-light" href="{{ route('contact.create') }}">Request a quote →</a>

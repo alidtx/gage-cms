@@ -66,7 +66,7 @@
             <p class="eyebrow fire-eyebrow"><span></span>SERVICES</p>
             <h2>Complete fire safety, end to end.</h2>
             <p class="section-intro max-w-[980px]">From consultancy and system design through approvals, supply and
-                installation — with monthly maintenance and after-sales service that keeps your systems compliant.
+                installation with monthly maintenance and after-sales service that keeps your systems compliant.
             </p>
             @include('frontend.components.service-cards', ['services' => $services, 'theme' => 'fire-safety'])
         </div>
@@ -75,7 +75,7 @@
         <p class="eyebrow fire-eyebrow"><span></span>AMC PROGRAMME</p>
         <h2>Annual fire safety training &<br> maintenance.</h2>
         <p class="section-intro max-w-[1000px]">Annual training and regular equipment maintenance aren’t just legal
-            requirements — they protect your employees, assets and reputation. One annual contract keeps you safe
+            requirements they protect your employees, assets and reputation. One annual contract keeps you safe
             and compliant.</p>
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <article class="rounded-[16px] border border-[#dfe2e7] p-8">
@@ -143,8 +143,8 @@
         <div class="section container">
             <p class="eyebrow fire-eyebrow"><span></span>FIRE SAFETY TRAINING</p>
             <h2>Training today for a safer tomorrow.</h2>
-            <p class="section-intro max-w-[980px] !text-white/80">Courses for everyone — from firefighter training
-                and fire awareness to full evacuation drills — delivered by experienced, licensed instructors with
+            <p class="section-intro max-w-[980px] !text-white/80">Courses for everyone from firefighter training
+                and fire awareness to full evacuation drills delivered by experienced, licensed instructors with
                 real-life, hands-on scenarios.</p>
             <div class="mt-12 grid gap-6 md:grid-cols-2">
                 <article class="overflow-hidden rounded-[16px] bg-white text-black"><img
@@ -170,7 +170,7 @@
                         <p class="text-xs font-bold tracking-wide text-[#c61026]">● COMING SOON</p>
                         <h3 class="mt-3 text-xl font-bold">Thulusdoo Training Facility</h3>
                         <p class="mt-3 text-sm leading-6 text-muted">The Maldives’ first internationally approved
-                            fire training center — comprehensive programmes in a state-of-the-art environment.</p><a
+                            fire training center comprehensive programmes in a state-of-the-art environment.</p><a
                             href="./conact.html#enquiry"
                             class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c61026]">Enquire
                             about training<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -237,7 +237,7 @@
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <article class="rounded-[14px] border border-[#dfe2e7] p-6">
                 <h3 class="text-base font-bold">Fire Extinguishers</h3>
-                <p class="mt-3 text-sm leading-6 text-muted">Quality units, tested and inspected — your first line
+                <p class="mt-3 text-sm leading-6 text-muted">Quality units, tested and inspected your first line
                     of defence.</p>
             </article>
             <article class="rounded-[14px] border border-[#dfe2e7] p-6">

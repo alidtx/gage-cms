@@ -76,7 +76,7 @@
                         Assessments and classes are practical and job-based, following a step-by-step approach.</p>
                     <p>We form strategic partnerships with companies so candidates who finish our hospitality
                         courses have a guaranteed link to jobs in the Maldives. Once they enter the job market, our
-                        work doesnâ€™t stop â€” we build them towards a degree or masterâ€™s in their expertise while on
+                        work doesn't stop we build them towards a degree or masters in their expertise while on
                         the job.</p>
                 </div>
             </div>
@@ -92,7 +92,7 @@
         <p class="eyebrow text-[#2430ce]"><span></span>INDUSTRY FOCUS</p>
         <h2>Sectors we serve.</h2>
         <p class="section-intro max-w-[850px]">We specialise in identifying, training and placing talent in the
-            hospitality industry â€” from front-line trades to leadership and management.</p>
+            hospitality industry from front-line trades to leadership and management.</p>
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <article class="overflow-hidden rounded-[16px] border border-[#dfe2e7]"><img
                     src="{{ asset('assets/training-page-2.jpg') }}" alt="Customer Service practical training"
@@ -202,9 +202,9 @@
             class="flex flex-col justify-between gap-9 rounded-[24px] bg-[#2430ce] px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
             <div>
                 <h2 class="!mt-0">Train your team with GAGE.</h2>
-                <p class="mt-4 max-w-[740px] text-base leading-7 text-white/80">On-site at your resort, in MalÃ© on
+                <p class="mt-4 max-w-[740px] text-base leading-7 text-white/80">On-site at your resort, in Male on
                     weekends and evenings, or online. Tell us who you<br class="hidden xl:block"> want to train and
-                    weâ€™ll recommend the right programme.</p>
+                     recommend the right programme.</p>
             </div>
             <div class="flex min-w-0 flex-col gap-3 lg:min-w-[320px]"><a href="{{ route('frontend.programmes.index') }}"
                     class="button button-light !text-[#2430ce]">Enquire about training<svg width="17" height="17"

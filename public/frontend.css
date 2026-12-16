@@ -273,7 +273,6 @@ body:has(.about-hero) #main-content > section.container:not(.section) { padding-
 .training-trainer-portrait {
     display: block;
     width: 85%;
-    /* max-width: 250px; */
     margin-inline: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;

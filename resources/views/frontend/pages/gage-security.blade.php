@@ -136,7 +136,7 @@
                 <h2 class="!mt-0">Talk to our security team.</h2>
                 <p class="mt-4 max-w-[740px] text-base leading-7 text-[#b9bec4]">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
-                    training and technology — and give you a clear proposal.</p>
+                    training and technology and give you a clear proposal.</p>
             </div>
             <div class="flex min-w-0 w-full flex-col gap-3 lg:w-auto lg:min-w-[290px]">
                 <a href="./conact.html" class="button button-light">Request a security assessment<svg

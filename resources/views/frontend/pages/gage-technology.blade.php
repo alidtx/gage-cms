@@ -245,7 +245,7 @@
                         </svg></span>
                     <h3 class="text-xl font-bold">Resorts</h3>
                     <p class="mt-3 text-base leading-7 text-muted">Guest Wi-Fi, back-of-house networks, CCTV, access
-                        control and radio — across islands and jetties.</p>
+                        control and radio across islands and jetties.</p>
                 </article>
                 <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span
                         class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#e0edef] text-[#197379]"><svg
