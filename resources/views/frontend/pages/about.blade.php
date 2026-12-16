@@ -31,7 +31,7 @@
     ])
       <section class="section container pb-0">
         <div class="grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
-                src="{{ asset('assets/Chairman.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
+                src="{{ asset('assets/Chairman.jpeg') }}" alt="Dr. Aishath Shina in academic graduation dress"
                 class="aspect-[.9] w-full rounded-[16px] object-cover" loading="lazy">
             <div>
                 {{-- <p class="eyebrow text-[#2430ce]"><span></span>TRAINER HIGHLIGHTS</p> --}}
@@ -48,7 +48,7 @@
     <section class="section container grid items-start gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
             <p class="eyebrow"><span></span>OUR STORY</p>
-            <h2>A Legacy of Growth. A Commitment to Excellence.</h2>
+            <h2>A Legacy of Growth. A Commitment to Excellence</h2>
 
             <div class="mt-6 space-y-6 text-base leading-[1.8] text-muted">
                 <p>GAGE was established on 21 July 2010 with a vision to raise the standards of private security services in
