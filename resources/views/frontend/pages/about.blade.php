@@ -359,7 +359,7 @@
                     </svg></span></a><a href="https://shop.gage.com.mv" class="overflow-hidden rounded-[14px] text-white"
                 style="background:#442424">
                 <div class="flex aspect-[1.64] flex-col items-center justify-center"><img
-                        src="{{ asset('assets/Gage Store White.png') }}" alt="GAGE Store"
+                        src="{{ asset('assets/GAGE Store White.png') }}" alt="GAGE Store"
                         class="h-26 w-32 object-cover mix-blend-screen">
                         {{-- <span class="text-xs tracking-[5px]">STORE</span> --}}
                 </div>
