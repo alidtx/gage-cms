@@ -14,7 +14,7 @@
     .brand-carousel-track > div { flex-basis: calc((100% - 12px) / 2); }
     .brand-carousel-arrow { flex-basis: 32px; height: 32px; }
 }
-.about-story-image { height: clamp(280px, 40vw, 520px); object-fit: cover; }
+.about-story-image { height: clamp(280px, 40vw, 520px); object-fit: cover; align-self: center; }
 .projects-map-layout .project-map,
 .projects-map-layout .project-list {
     height: 720px;
