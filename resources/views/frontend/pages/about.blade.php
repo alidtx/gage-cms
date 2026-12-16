@@ -71,42 +71,38 @@
     <section class="bg-black text-white">
         <div class="section container">
             <p class="eyebrow"><span></span>MILESTONES</p>
-            <h2>Since 2010</h2>
+            <h2 style="font-size: 38px">A JOURNEY OF EVOLUTION</h2>
+            <p class="font-mono text-sm tracking-wide text-gray-600 py-3">Built on Trust. Driven by Expertise. Committed to Innovation</p>
             <ol class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2010</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Security</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Incorporated on 21 July 2010 by former Commissioner of
-                        Police Abdulla Riyaz.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established GAGE Security, expanding our commitment to professional security services.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2015</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Fire Safety</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established to provide comprehensive fire safety
-                        equipment, services, training and maintenance.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanded into fire safety, delivering specialised fire protection solutions.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
-                    <p class="text-[38px] font-bold">2021</p>
-                    <h3 class="mt-3 text-lg font-bold">GOLD100</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Recognised among the Maldives' leading businesses,
-                        marking the first of three consecutive GOLD100 awards.</p>
+                    <p class="text-[38px] font-bold">2017</p>
+                    <h3 class="mt-3 text-lg font-bold">GAGE Store</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Launched GAGE Store, bringing security and safety products closer to customers.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
-                    <p class="text-[38px] font-bold">2025</p>
+                    <p class="text-[38px] font-bold">2022</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Training Institute</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Four established GAGE businesses introduced refreshed
-                        brand identities, marking a new chapter in the group's growth.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Established the Training Institute to develop skills and strengthen industry standards through professional training.</p>
                 </li>
                 <li class="milestone relative border-t border-white/40 pr-6 pt-8"><span
                         class="absolute -top-[7px] left-0 h-3 w-3 rounded-full bg-white"></span>
                     <p class="text-[38px] font-bold">2026</p>
                     <h3 class="mt-3 text-lg font-bold">GAGE Technology</h3>
-                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanding GAGE's capabilities into IT, networking and
-                        integrated security systems.</p>
+                    <p class="mt-3 text-sm leading-6 text-[#9aa0a7]">Expanding our expertise into technology-driven integrated security systems and solutions.</p>
                 </li>
             </ol>
         </div>
