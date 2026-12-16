@@ -383,7 +383,7 @@
                 <h2 class="!mt-0">Your property could be next</h2>
                 <p class="mt-5 max-w-[740px] text-base leading-7 text-white/70">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
-                    training and technology — and give you a clear proposal.</p>
+                    training and technology and give you a clear proposal.</p>
             </div>
             <div class="flex flex-col gap-3 lg:min-w-[320px]"><a href="./conact.html#enquiry"
                     class="button button-light">Get Protected Now<svg width="17" height="17" viewBox="0 0 24 24"
