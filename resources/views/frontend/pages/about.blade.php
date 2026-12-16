@@ -293,8 +293,7 @@
                     alt="Authorised fire safety provider" loading="lazy">
                 <div>
                     <h3 class="text-lg font-bold">MDNS Licensed</h3>
-                    <p class="mt-3 text-base leading-7 text-muted">Authorised by the Ministry of Defence and
-                        National Security to deliver fire safety systems, with MNDF design and approval services.
+                    <p class="mt-3 text-base leading-7 text-muted">Authorised by Ministry of Defence and National Service to provide fire safety system design and approval in line with NFPA and BS Standards.
                     </p>
                 </div>
             </article>

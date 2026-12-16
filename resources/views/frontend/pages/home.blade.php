@@ -100,8 +100,7 @@
             </span>OUR BRANDS
         </p>
         <h2>Different Expertise, One Shared Vision</h2>
-        <p class="section-intro">Each GAGE company is an expert in its field. Together, they protect every layer of
-            your<br class="hidden lg:block"> property — people, assets, systems and skills.</p>
+        <p class="section-intro">Four specialised divisions. One integrated approach to protection. GAGE brings together security, fire safety,<br class="hidden lg:block">technology and training to safeguard your people, assets, systems and operations.</p>
         @include('frontend.components.entity-cards', ['entities' => $entities])
         <div
             class="mt-6 flex flex-col items-start gap-6 rounded-[16px] bg-[#442424] p-7 text-white sm:flex-row sm:items-center">
