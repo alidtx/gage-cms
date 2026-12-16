@@ -76,7 +76,7 @@
                             <option value="technology" @selected(old('service', '') === 'technology')>Technology solutions</option>
                             <option value="other" @selected(old('service', '') === 'other')>Other / not sure</option>
                         </select></div>
-                    <div><label for="island" class="mb-2 block text-sm font-bold">Island / atoll</label><input
+                    <div><label for="island" class="mb-2 block text-sm font-bold">Address</label><input
                             id="island" name="island" maxlength="255" value="{{ old('island') }}"
                             @if ($errors->has('island')) aria-invalid="true" @endif type="text"
                             placeholder="e.g. Malé, Baa Atoll" class="contact-control"></div>
@@ -128,8 +128,9 @@
                             </svg></span>
                         <h2 class="!mt-0 !text-lg !tracking-normal">Call us</h2>
                     </div>
-                    <p class="mt-5 text-base leading-7 text-muted"><a href="tel:+9603304055"
-                            class="font-bold text-black">+960 330 4055</a><br>Round-the-clock support</p>
+                    <p><a href="tel:+9603304055"
+                            >General +960 330 4055 <br>
+                            24/7 +960 4009 119</a></p>
                 </section>
                 <section class="rounded-[16px] bg-[#f4f5f7] p-7">
                     <div class="flex items-center gap-4"><span class="icon-box"><svg width="24" height="24"
@@ -146,8 +147,9 @@
                 </section>
                 <section class="mt-8 rounded-[16px] bg-[#442424] p-7 text-white lg:mt-auto">
                     <div class="flex items-center gap-5">
-                        <div class="shrink-0 text-center"><img src="{{ asset('assets/security.png') }}" alt="GAGE Store"
-                                class="w-28 mix-blend-screen"><span class="text-[10px] tracking-[5px]">STORE</span>
+                        <div class="shrink-0 text-center"><img src="{{ asset('assets/GAGE Store White.png') }}" alt="GAGE Store"
+                                class="w-28 mix-blend-screen">
+                                {{-- <span class="text-[10px] tracking-[5px]">STORE</span> --}}
                         </div>
                         <div>
                             <h2 class="!mt-0 !text-lg !tracking-normal">Buying products?</h2>
