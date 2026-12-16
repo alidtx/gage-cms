@@ -250,8 +250,7 @@
             </span>SOLUTIONS
         </p>
         <h2>Protection designed around your<br class="hidden sm:block"> property.</h2>
-        <p class="section-intro">Tell us what kind of place you run. We’ll bring the right mix of our companies to
-            protect it.</p>
+        <p class="section-intro">Every property has unique security needs. We deliver tailored solutions by bringing together the right expertise to meet your requirements.</p>
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             @foreach($solutionCards as $solution)
                 <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
