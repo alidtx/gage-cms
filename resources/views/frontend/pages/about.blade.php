@@ -359,9 +359,11 @@
                     </svg></span></a><a href="https://shop.gage.com.mv" class="overflow-hidden rounded-[14px] text-white"
                 style="background:#442424">
                 <div class="flex aspect-[1.64] flex-col items-center justify-center"><img
-                        src="{{ asset('assets/security1.png') }}" alt="GAGE Store"
-                        class="h-28 w-36 object-cover mix-blend-screen"><span class="text-xs tracking-[5px]">STORE</span>
-                </div><span class="flex items-center gap-2 px-6 pb-6 text-sm font-bold">Visit site<svg aria-hidden="true"
+                        src="{{ asset('assets/Gage Store White.png') }}" alt="GAGE Store"
+                        class="h-26 w-32 object-cover mix-blend-screen">
+                        {{-- <span class="text-xs tracking-[5px]">STORE</span> --}}
+                </div>
+                <span class="flex items-center gap-2 px-6 pb-6 text-sm font-bold">Visit site<svg aria-hidden="true"
                         focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
