@@ -86,11 +86,15 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
     }
 }
 
-/* Show only the location selected from the project list. */
+/* Show the locations belonging to the selected atoll. */
 .project-map .project-pin { visibility: hidden; }
 .project-map .project-pin.is-selected { visibility: visible; }
-.project-map .project-tooltip { display: none; width: min(300px, 80%); min-height: 0; z-index: 3; }
-.project-map.has-selection .project-tooltip { display: block; }
+.project-map .project-pin { pointer-events: none; }
+.project-map .project-pin.is-selected { box-shadow: 0 0 0 7px #c6102644; }
+.project-atoll { display: block; width: 100%; padding: 18px 12px; border-bottom: 1px solid #dfe2e7; background: transparent; text-align: left; color: #52616b; font-size: 13px; font-weight: 700; cursor: pointer; }
+.project-atoll:last-child { border-bottom: 0; }
+.project-atoll:hover, .project-atoll[aria-pressed="true"] { background: #fbf0f2; color: #d51030; }
+.project-atoll:focus-visible { outline: 2px solid #d51030; outline-offset: -2px; }
 .project-map-art { transform-origin: var(--map-focus-x, 50%) var(--map-focus-y, 50%); }
 @media (prefers-reduced-motion: no-preference) {
     .project-map-art.is-zooming { animation: project-map-zoom 650ms ease-out; }
