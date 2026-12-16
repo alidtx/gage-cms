@@ -9,8 +9,7 @@
                             d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3">
                         </path>
                     </svg>
-                    <span class="hidden text-gray-400 sm:inline font-normal">24/7</span> +960 4009
-                    199</a>
+                    <span class="hidden text-gray-400 sm:inline font-normal">24/7</span>+960 4009 119</a>
                 <a href="mailto:info@gage.com.mv" class="hidden items-center gap-2 sm:flex">
                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
