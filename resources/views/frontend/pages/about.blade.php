@@ -29,7 +29,22 @@
             ],
             $heroContent),
     ])
-
+      <section class="section container pb-0">
+        <div class="grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
+                src="{{ asset('assets/Chairman.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
+                class="aspect-[.9] w-full rounded-[16px] object-cover" loading="lazy">
+            <div>
+                {{-- <p class="eyebrow text-[#2430ce]"><span></span>TRAINER HIGHLIGHTS</p> --}}
+                <h2>Mr. Abdulla Riyaz</h2>
+                <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Founder and Chairman</p>
+                <div class="mt-6 space-y-5 text-sm leading-[1.8] text-muted">
+                    Mr. Abdulla Riyaz is a former Commissioner of Police with nearly 25 years of service in the Maldives Police Service, followed by 10 years as a Member of Parliament.
+                    <p>Drawing on his extensive experience in law enforcement and public safety, he founded GAGE in 2010 with a vision to deliver professional and reliable solutions in Security, Health & Safety and Fire Safety.</p>
+                    <p>As Founder and Chairman, he continues to lead the organisation’s strategic growth and development. He also serves as President of the Maldives Association for Fire Safety and Security Industry (MAFSSI).</p>
+                </div>
+            </div>
+        </div>
+    </section>
     <section class="section container grid items-start gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
             <p class="eyebrow"><span></span>OUR STORY</p>
@@ -308,22 +323,7 @@
         'eyebrow' => 'LEADERSHIP',
         'description' => 'Every contract we sign is owned at the top. Our leaders stay close to the work — from system design and approvals through to annual maintenance — and are directly contactable by the clients we serve.',
     ]) --}}
-    <section class="section container pb-0">
-        <div class="grid items-start gap-12 lg:grid-cols-[.6fr_1.1fr] lg:gap-24"><img
-                src="{{ asset('assets/Chairman.jpg') }}" alt="Dr. Aishath Shina in academic graduation dress"
-                class="aspect-[.9] w-full rounded-[16px] object-cover" loading="lazy">
-            <div>
-                {{-- <p class="eyebrow text-[#2430ce]"><span></span>TRAINER HIGHLIGHTS</p> --}}
-                <h2>Mr. Abdulla Riyaz</h2>
-                <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Founder and Chairman</p>
-                <div class="mt-6 space-y-5 text-sm leading-[1.8] text-muted">
-                    Mr. Abdulla Riyaz is a former Commissioner of Police with nearly 25 years of service in the Maldives Police Service, followed by 10 years as a Member of Parliament.
-                    <p>Drawing on his extensive experience in law enforcement and public safety, he founded GAGE in 2010 with a vision to deliver professional and reliable solutions in Security, Health & Safety and Fire Safety.</p>
-                    <p>As Founder and Chairman, he continues to lead the organisation’s strategic growth and development. He also serves as President of the Maldives Association for Fire Safety and Security Industry (MAFSSI).</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    
     
     <section class="section container">
         <p class="eyebrow"><span></span>OUR COMPANIES</p>
