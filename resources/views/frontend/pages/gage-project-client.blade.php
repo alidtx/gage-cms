@@ -30,8 +30,8 @@
             </div>
             <div class="project-list rounded-[16px] border border-[#dfe2e7] p-7" tabindex="0" role="region"
                 aria-label="Select an atoll">
-                <h2 class="!mt-0 !text-[22px] !tracking-normal">Our Presence Across Maldives Resorts</h2>
-                <p class="mt-3 text-sm leading-6 text-muted">Explore the resorts across the Maldives where GAGE has delivered services and solutions in Security, Fire & Safety, Training, and Technology.</p>
+                <h2 class="!mt-0 !text-[22px] !tracking-normal">Our Presence Across Maldives</h2>
+                {{-- <p class="mt-3 text-sm leading-6 text-muted">Explore the resorts across the Maldives where GAGE has delivered services and solutions in Security, Fire & Safety, Training, and Technology.</p> --}}
                 <p class="text-xs mt-2 text-muted"><em style="font-style: italic;">Locations are approximate</em></p>
                 <div class="mt-7 border-t border-[#dfe2e7]">
                     <button type="button" class="project-atoll" data-project-markers="project-0" aria-pressed="false">Haa Alifu Atoll</button>
