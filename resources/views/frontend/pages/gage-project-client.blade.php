@@ -27,7 +27,9 @@
                         alt="Illustrated Maldives atoll map with approximate fire safety project locations"
                         class="block w-full">
                     <span data-project-marker="project-0" class="project-pin project-pin-0" style="left:45.055%;top:7.697%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-0" class="project-pin" style="left:43.956%;top:6.771%" aria-hidden="true"></span>
                     <span data-project-marker="project-1" class="project-pin project-pin-1" style="left:41.209%;top:16.609%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-1" class="project-pin" style="left:41.978%;top:15.799%" aria-hidden="true"></span>
                     <span data-project-marker="project-2" class="project-pin project-pin-2" style="left:50.000%;top:16.782%" aria-hidden="true"></span>
                     <span data-project-marker="project-3" class="project-pin project-pin-3" style="left:52.198%;top:19.387%" aria-hidden="true"></span>
                     <span data-project-marker="project-4" class="project-pin project-pin-4" style="left:54.725%;top:22.569%" aria-hidden="true"></span>
@@ -51,13 +53,18 @@
                     <span data-project-marker="project-22" class="project-pin project-pin-22" style="left:59.231%;top:48.206%" aria-hidden="true"></span>
                     <span data-project-marker="project-23" class="project-pin project-pin-23" style="left:60.659%;top:48.090%" aria-hidden="true"></span>
                     <span data-project-marker="project-24" class="project-pin project-pin-24" style="left:45.165%;top:39.236%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-24" class="project-pin" style="left:46.154%;top:40.914%" aria-hidden="true"></span>
                     <span data-project-marker="project-25" class="project-pin project-pin-25" style="left:43.736%;top:42.824%" aria-hidden="true"></span>
                     <span data-project-marker="project-26" class="project-pin project-pin-26" style="left:45.934%;top:44.271%" aria-hidden="true"></span>
                     <span data-project-marker="project-27" class="project-pin project-pin-27" style="left:44.176%;top:46.181%" aria-hidden="true"></span>
                     <span data-project-marker="project-28" class="project-pin project-pin-28" style="left:56.264%;top:43.056%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-28" class="project-pin" style="left:56.044%;top:44.097%" aria-hidden="true"></span>
                     <span data-project-marker="project-29" class="project-pin project-pin-29" style="left:43.407%;top:50.289%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-29" class="project-pin" style="left:44.615%;top:51.157%" aria-hidden="true"></span>
                     <span data-project-marker="project-30" class="project-pin project-pin-30" style="left:47.912%;top:59.780%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-30" class="project-pin" style="left:50.549%;top:60.475%" aria-hidden="true"></span>
                     <span data-project-marker="project-31" class="project-pin project-pin-31" style="left:52.198%;top:79.861%" aria-hidden="true"></span>
+                    <span data-project-marker="coverage-31" class="project-pin" style="left:54.176%;top:81.308%" aria-hidden="true"></span>
                 </div>
             </div>
             <div class="project-list rounded-[16px] border border-[#dfe2e7] p-7" tabindex="0" role="region"
@@ -66,18 +73,18 @@
                 {{-- <p class="mt-3 text-sm leading-6 text-muted">Explore the resorts across the Maldives where GAGE has delivered services and solutions in Security, Fire & Safety, Training, and Technology.</p> --}}
                 <p class="text-xs mt-2 text-muted"><em style="font-style: italic;">Locations are approximate</em></p>
                 <div class="mt-7 border-t border-[#dfe2e7]">
-                    <button type="button" class="project-atoll" data-project-markers="project-0" aria-pressed="false">Haa Alifu Atoll</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-1" aria-pressed="false">Shaviyani Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-0 coverage-0" aria-pressed="false">Haa Alifu Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-1 coverage-1" aria-pressed="false">Shaviyani Atoll</button>
                     <button type="button" class="project-atoll" data-project-markers="project-2 project-3 project-4" aria-pressed="false">Noonu Atoll</button>
                     <button type="button" class="project-atoll" data-project-markers="project-5 project-6 project-7 project-8" aria-pressed="false">Baa Atoll</button>
                     <button type="button" class="project-atoll" data-project-markers="project-9 project-10 project-11 project-12 project-13 project-14 project-15 project-16 project-17 project-18" aria-pressed="false">Kaafu Atoll (North Malé)</button>
                     <button type="button" class="project-atoll" data-project-markers="project-19 project-20 project-21 project-22 project-23" aria-pressed="false">Kaafu Atoll (South Malé)</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-24" aria-pressed="false">Alifu Alifu Atoll (North Ari)</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-24 coverage-24" aria-pressed="false">Alifu Alifu Atoll (North Ari)</button>
                     <button type="button" class="project-atoll" data-project-markers="project-25 project-26 project-27" aria-pressed="false">Alifu Dhaalu Atoll (South Ari)</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-28" aria-pressed="false">Vaavu Atoll</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-29" aria-pressed="false">Dhaalu Atoll</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-30" aria-pressed="false">Laamu Atoll</button>
-                    <button type="button" class="project-atoll" data-project-markers="project-31" aria-pressed="false">Gaafu Alifu Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-28 coverage-28" aria-pressed="false">Vaavu Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-29 coverage-29" aria-pressed="false">Dhaalu Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-30 coverage-30" aria-pressed="false">Laamu Atoll</button>
+                    <button type="button" class="project-atoll" data-project-markers="project-31 coverage-31" aria-pressed="false">Gaafu Alifu Atoll</button>
                 </div>
             </div>
         </div>
