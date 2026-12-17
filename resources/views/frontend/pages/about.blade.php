@@ -48,7 +48,7 @@
     <section class="section container grid items-start gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
             <p class="eyebrow"><span></span>OUR STORY</p>
-            <h2>A Legacy of Growth. A Commitment to Excellence</h2>
+            <h2>A legacy of growth. a commitment to excellence</h2>
 
             <div class="mt-6 space-y-6 text-base leading-[1.8] text-muted">
                 <p>GAGE was established on 21 July 2010 with a vision to raise the standards of private security services in
@@ -109,7 +109,7 @@
     </section>
     <section class="section container">
         <p class="eyebrow"><span></span>WHAT DRIVES US</p>
-        <h2>Vision, mission and value.</h2>
+        <h2>Vision, mission and value</h2>
         <div class="mt-12 grid gap-6 md:grid-cols-3">
             <article class="rounded-[16px] border border-[#dfe2e7] p-8"><span class="icon-box"><svg aria-hidden="true"
                         focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none"
