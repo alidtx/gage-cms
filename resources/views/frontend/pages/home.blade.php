@@ -133,7 +133,7 @@
                 <span>
                 </span>WHY CHOOSE US
             </p>
-            <h2>The leading fire safety &amp; security service<br class="hidden lg:block"> provider in the Maldives</h2>
+            <h2>The Leading Fire Safety &amp; Security Service<br class="hidden lg:block"> Provider in The Maldives</h2>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -150,7 +150,7 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Consistently trained professionals</h3>
+                    <h3 class="mt-6 text-lg font-bold">Consistently Trained Professionals</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Our people train continuously  many through
                         our own GAGE Training Institute.</p>
                 </article>
@@ -172,7 +172,7 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Adaptive client partnership</h3>
+                    <h3 class="mt-6 text-lg font-bold">Adaptive Client Partnership</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Every service is shaped around your property,
                         your guests and your operations.</p>
                 </article>
@@ -188,7 +188,7 @@
                             </circle>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Unmatched service excellence</h3>
+                    <h3 class="mt-6 text-lg font-bold">Unmatched Service Excellence</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Recognised with the GOLD100 award, the
                         Maldives’ most prestigious business award, three years running.</p>
                 </article>
@@ -220,7 +220,7 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Expertly managed solutions</h3>
+                    <h3 class="mt-6 text-lg font-bold">Expertly Managed Solutions</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Experienced managers oversee every contract,
                         from first assessment to daily delivery.</p>
                 </article>
@@ -236,7 +236,7 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Unwavering quality commitment</h3>
+                    <h3 class="mt-6 text-lg font-bold">Unwavering Quality Commitment</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Quality management certified to ISO 9001:2015.
                     </p>
                 </article>

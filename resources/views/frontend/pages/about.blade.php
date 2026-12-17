@@ -150,7 +150,7 @@
                 <span>
                 </span>WHY CHOOSE US
             </p>
-            <h2>Six reasons clients choose GAGE</h2>
+            <h2>Why Businesses Trust GAGE</h2>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <article class="rounded-[16px] border border-[#ebedf0] bg-white p-8 ZoomOutAnimation">
                     <span class="icon-box">
@@ -375,7 +375,7 @@
         @include('frontend.components.partners', [
             'partners' => $partners,
             'eyebrow' => 'BRANDS WE WORK WITH',
-            'heading' => 'Trusted global brands',
+            'heading' => 'Trusted Brand Partners',
         ])
     
     <section id="contact" class="container pb-[120px] ZoomOutAnimation show">
