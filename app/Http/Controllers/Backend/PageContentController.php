@@ -63,6 +63,7 @@ class PageContentController extends Controller
             ...$pageContent->toArray(),
             'name' => $pageContent->name ?? $pageContent->page,
             'slug' => $pageContent->page,
+            'hero_image_url' => $pageContent->media_id ? route('frontend.page-hero-image', $pageContent) : null,
             'image_url' => $pageContent->media_id ? route('backend.pages.image', $pageContent, false).'?v='.$pageContent->media_id : null,
         ];
     }

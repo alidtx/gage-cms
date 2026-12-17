@@ -1,6 +1,7 @@
 @php
     $variant = $hero['variant'] ?? 'text';
-    $isSplit = in_array($variant, ['home', 'split'], true) && (!empty($hero['image']) || !empty($hero['video']));
+    $slides = $hero['slides'] ?? [];
+    $isSplit = in_array($variant, ['home', 'split'], true) && (!empty($hero['image']) || !empty($hero['video']) || !empty($slides));
     $containerClass = $hero['container_class'] ?? ($variant === 'home' ? 'container py-16' : 'container pb-20 pt-10');
     $gridClass = $hero['grid_class'] ?? 'grid items-center gap-12 lg:grid-cols-2 lg:gap-24';
     // The home variant historically places its grid on the container itself.
@@ -37,12 +38,24 @@
                 </div>
             @endif
         </div>
-        @if(!empty($hero['video']) && $variant === 'home')
+        @if(!empty($slides))
+            <div class="hero-slideshow" data-hero-slideshow="{{ $variant === 'home' ? 'video' : 'image' }}" aria-label="Hero media">
+                @foreach($slides as $slide)
+                    @if($variant === 'home')
+                        <video class="hero-slide {{ $loop->first ? 'is-active' : '' }} aspect-[1.05] w-full rounded-[20px] object-cover" muted playsinline preload="{{ $loop->first ? 'auto' : 'none' }}" @if($loop->first) autoplay @endif @if(count($slides) === 1) loop @endif aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
+                            <source src="{{ $slide['url'] }}">
+                        </video>
+                    @else
+                        <img src="{{ $slide['url'] }}" alt="{{ $slide['alt'] }}" class="hero-slide {{ $loop->first ? 'is-active' : '' }} {{ $hero['image']['class'] ?? 'aspect-[1.05] w-full rounded-[16px] object-cover' }}" aria-hidden="{{ $loop->first ? 'false' : 'true' }}" decoding="async" @if($loop->first) fetchpriority="high" @endif>
+                    @endif
+                @endforeach
+            </div>
+        @elseif(!empty($hero['video']) && $variant === 'home')
             <video class="aspect-[1.05] w-full rounded-[20px] object-cover" autoplay muted loop playsinline preload="auto" aria-label="Hero video" @if(!empty($hero['image'])) poster="{{ asset($hero['image']['src']) }}" @endif>
                 <source src="{{ $hero['video'] }}">
                 <a href="{{ $hero['video'] }}">Watch video</a>
             </video>
-        @elseif(!empty($hero['image']))
+        @elseif(!empty($hero['image']) && $variant !== 'home')
             <img src="{{ asset($hero['image']['src']) }}" alt="{{ $hero['image']['alt'] ?? '' }}"
                 class="{{ $hero['image']['class'] ?? 'aspect-[1.05] w-full rounded-[16px] object-cover' }}"
                 decoding="async" fetchpriority="high"

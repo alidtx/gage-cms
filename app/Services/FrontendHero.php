@@ -57,6 +57,24 @@ class FrontendHero
             $defaults['video'] = $video;
         }
 
+        if (array_key_exists('slides', $content)) {
+            $defaults['slides'] = [];
+            $folder = $slug === 'home' ? 'hero-videos' : 'hero-images';
+            foreach ($content['slides'] as $slide) {
+                $url = $slide['url'] ?? '';
+                $stored = is_string($url) && str_starts_with($url, "/storage/pages/{$page->id}/{$folder}/")
+                    && ! str_contains($url, '..') && Storage::disk('public')->exists(substr($url, 9));
+                $legacy = $slug !== 'home' && $url === ($defaults['image']['src'] ?? null);
+                if ($stored || $legacy) {
+                    $defaults['slides'][] = ['url' => $url, 'alt' => $text($slide['alt'] ?? '') ?: $page->name];
+                }
+            }
+            if ($defaults['slides'] === []) {
+                $defaults['image'] = null;
+                $defaults['video'] = null;
+            }
+        }
+
         return $defaults;
     }
 

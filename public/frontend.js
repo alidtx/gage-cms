@@ -141,3 +141,39 @@ document.querySelectorAll('[data-copy-article]').forEach(button => {
  nav.addEventListener('click',event=>{if(event.target.closest('a'))close();});
  window.matchMedia('(max-width: 1199px)').addEventListener('change',close);
 })();
+document.querySelectorAll('[data-hero-slideshow]').forEach(gallery => {
+    const slides = [...gallery.querySelectorAll('.hero-slide')];
+    const isVideo = gallery.dataset.heroSlideshow === 'video';
+    let current = 0;
+    let timer;
+    const play = () => {
+        if (isVideo && !document.hidden) {
+            slides[current].muted = true;
+            slides[current].play().catch(() => {});
+        }
+    };
+    const next = () => {
+        if (slides.length < 2 || document.hidden) return;
+        const previous = slides[current];
+        if (isVideo) { previous.pause(); previous.currentTime = 0; }
+        previous.classList.remove('is-active');
+        previous.setAttribute('aria-hidden', 'true');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+        slides[current].setAttribute('aria-hidden', 'false');
+        play();
+    };
+    const resume = () => {
+        clearInterval(timer);
+        if (document.hidden) {
+            if (isVideo) slides[current].pause();
+        } else if (isVideo) {
+            play();
+        } else if (slides.length > 1) {
+            timer = setInterval(next, 5000);
+        }
+    };
+    if (isVideo) slides.forEach(slide => slide.addEventListener('ended', next));
+    document.addEventListener('visibilitychange', resume);
+    resume();
+});

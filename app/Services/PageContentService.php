@@ -17,6 +17,8 @@ class PageContentService
         $data['page'] = $data['slug'];
         unset($data['slug']);
         $data['content'] ??= $pageContent->content ?? [];
+        $heroPaths = [];
+        $oldSlides = data_get($pageContent->content, 'hero.slides', []);
         $sectionPaths = [];
         $oldSectionImages = $this->sectionImages($pageContent->content['sections'] ?? []);
         $partnerPaths = [];
@@ -28,8 +30,8 @@ class PageContentService
         $oldVideo = $pageContent->content['hero']['video_url'] ?? null;
         $previous = $pageContent->media;
         try {
-            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, &$sectionPaths, $oldVideo): void {
-                $pageContent->fill(collect($data)->except(['image', 'remove_image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images', 'section_icons'])->all())->save();
+            DB::transaction(function () use ($pageContent, $data, &$upload, &$videoPath, &$teamPaths, &$partnerPaths, &$sectionPaths, &$heroPaths, $oldVideo): void {
+                $pageContent->fill(collect($data)->except(['hero_uploads', 'image', 'remove_image', 'hero_video', 'remove_hero_video', 'team_photos', 'partner_logos', 'section_images', 'section_icons'])->all())->save();
                 $content = $pageContent->content ?? [];
                 foreach ($data['section_images'] ?? [] as $index => $images) {
                     if (! isset($content['sections'][$index])) {
@@ -96,6 +98,25 @@ class PageContentService
                     $content['hero']['image_alt'] = '';
                     $pageContent->media_id = null;
                 }
+                if (array_key_exists('slides', $content['hero'] ?? [])) {
+                    $slides = [];
+                    foreach ($content['hero']['slides'] as $index => $slide) {
+                        if (($data['hero_uploads'][$index] ?? null) instanceof UploadedFile) {
+                            $folder = $pageContent->page === 'home' ? 'hero-videos' : 'hero-images';
+                            $path = $data['hero_uploads'][$index]->store('pages/'.$pageContent->id.'/'.$folder, 'public');
+                            if (! $path) {
+                                throw new \RuntimeException('Unable to store hero media.');
+                            }
+                            $heroPaths[] = $path;
+                            $slide['url'] = '/storage/'.$path;
+                        }
+                        if (! empty($slide['url'])) {
+                            $slides[] = ['url' => $slide['url'], 'alt' => $slide['alt'] ?? ''];
+                        }
+                    }
+                    $content['hero']['slides'] = $slides;
+                    unset($content['hero']['video_url']);
+                }
                 $pageContent->update(['content' => $content]);
                 if (($data['image'] ?? null) instanceof UploadedFile) {
                     $upload = MediaService::upload($data['image'], 'pages/'.$pageContent->id, 'PageContent Image', fileable: $pageContent);
@@ -103,6 +124,7 @@ class PageContentService
                 }
             });
         } catch (Throwable $exception) {
+            Storage::disk('public')->delete($heroPaths);
             Storage::disk('public')->delete($sectionPaths);
             Storage::disk('public')->delete($teamPaths);
             Storage::disk('public')->delete($partnerPaths);
@@ -113,6 +135,16 @@ class PageContentService
                 Storage::delete($upload->src);
             }
             throw $exception;
+        }
+
+        if (array_key_exists('slides', $pageContent->content['hero'] ?? [])) {
+            $kept = array_column($pageContent->content['hero']['slides'], 'url');
+            foreach (array_filter([...array_column($oldSlides, 'url'), $oldVideo]) as $oldUrl) {
+                $prefix = '/storage/pages/'.$pageContent->id.'/hero-'; 
+                if (str_starts_with($oldUrl, $prefix) && ! str_contains($oldUrl, '..') && ! in_array($oldUrl, $kept, true)) {
+                    Storage::disk('public')->delete(substr($oldUrl, strlen('/storage/')));
+                }
+            }
         }
 
         $currentSectionImages = $this->sectionImages($pageContent->content['sections'] ?? []);

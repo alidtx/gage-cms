@@ -7,9 +7,10 @@ import MapPreview from './MapPreview.vue';
 import CustomFields from './CustomFields.vue';
 import SectionImage from './SectionImage.vue';
 import SectionIcon from './SectionIcon.vue';
+import HeroMedia from './HeroMedia.vue';
 import SolutionSections from '../Solution/Sections.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { computed, ref, watch, onUnmounted } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const sectionKeys = new WeakMap();
@@ -34,6 +35,10 @@ function contentDefaults(value) {
     data.hero.primary_cta = { text: '', href: '', ...data.hero.primary_cta };
     data.hero.secondary_cta = { text: '', href: '', ...data.hero.secondary_cta };
     data.hero.image_alt ??= '';
+    if (!Array.isArray(data.hero.slides)) {
+        const url = props.pageContent.slug === 'home' ? data.hero.video_url : (!data.hero.image_hidden ? props.pageContent.hero_image_url : null);
+        data.hero.slides = url ? [{ url, alt: data.hero.image_alt }] : [];
+    }
     for (const field of ['sections', 'team', 'partners', 'faqs']) data[field] ??= [];
     data.contact = { phone: '', email: '', address: '', facebook: '', linkedin: '', instagram: '', ...data.contact };
     data.map = { name: '', address: '', embed_url: '', directions_url: '', ...data.map };
@@ -52,46 +57,13 @@ const form = useForm({
 watch(() => form.name, name => {
     form.slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 });
-watch(() => form.image, file => { if (file) form.remove_image = false; });
-function removeHeroImage() {
-    form.image = null;
-    form.remove_image = true;
-    form.content.hero.image_alt = '';
-    form.clearErrors('image');
-}
-const videoInput = ref(null);
-const localVideo = ref(null);
-watch(() => form.hero_video, file => {
-    if (localVideo.value) URL.revokeObjectURL(localVideo.value);
-    localVideo.value = file ? URL.createObjectURL(file) : null;
-});
-onUnmounted(() => { if (localVideo.value) URL.revokeObjectURL(localVideo.value); });
 const isHomePage = computed(() => form.slug === 'home');
-const videoUrl = computed(() => isHomePage.value ? (localVideo.value || (!form.remove_hero_video ? props.pageContent.content?.hero?.video_url : null)) : null);
-function selectVideo(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    form.clearErrors('hero_video');
-    if (!['video/mp4', 'video/webm'].includes(file.type) || file.size > 20 * 1024 * 1024) {
-        form.setError('hero_video', 'Choose an MP4 or WebM video up to 20 MB.');
-        event.target.value = '';
-        return;
-    }
-    form.hero_video = file;
-    form.remove_hero_video = false;
-}
-function removeVideo() {
-    form.hero_video = null;
-    form.remove_hero_video = true;
-    form.clearErrors('hero_video');
-    if (videoInput.value) videoInput.value.value = '';
-}
 const tab = ref('hero');
 const tabs = ['hero', 'sections', 'team', 'partners', 'maps', 'faq', 'seo', 'raw'];
 const raw = ref('');
 const rawError = ref('');
 const preview = ref(false);
-const liveJson = computed(() => JSON.stringify(form.content, (key, value) => ['_photo', '_icon'].includes(key) ? undefined : value, 2));
+const liveJson = computed(() => JSON.stringify(form.content, (key, value) => ['_photo', '_icon', '_file', '_preview'].includes(key) ? undefined : value, 2));
 function changeTab(next) {
     if (tab.value === 'raw' && next !== 'raw' && !applyJson()) return;
     if (next === 'raw') raw.value = liveJson.value;
@@ -128,10 +100,10 @@ function applyJson() {
 }
 function save() {
     if (form.processing || (tab.value === 'raw' && !applyJson())) return;
-    form.transform(data => ({ ...data, _method: 'put', section_icons: data.content.sections.map(section => (section.items ?? []).map(item => item._icon ?? null)), section_images: data.content.sections.map(section => ({ image: section._photo ?? null, items: (section.items ?? []).map(item => item._photo ?? null) })), partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => ['_photo', '_icon'].includes(key) ? undefined : value), meta: JSON.stringify(data.meta) }))
+    form.transform(data => ({ ...data, _method: 'put', hero_uploads: data.content.hero.slides.map(slide => slide._file ?? null), section_icons: data.content.sections.map(section => (section.items ?? []).map(item => item._icon ?? null)), section_images: data.content.sections.map(section => ({ image: section._photo ?? null, items: (section.items ?? []).map(item => item._photo ?? null) })), partner_logos: data.content.partners.map(partner => partner._photo ?? null), team_photos: data.content.team.map(member => member._photo ?? null), content: JSON.stringify(data.content, (key, value) => ['_photo', '_icon', '_file', '_preview'].includes(key) ? undefined : value), meta: JSON.stringify(data.meta) }))
         .post(route('backend.pages.update', props.pageContent.id), {
             forceFormData: true, preserveScroll: true,
-            onSuccess: () => { form.image = null; form.remove_image = false; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); if (videoInput.value) videoInput.value.value = ''; form.defaults(); toast.success('Page saved.'); },
+            onSuccess: () => { form.image = null; form.remove_image = false; form.hero_video = null; form.remove_hero_video = false; form.content = contentDefaults(props.pageContent.content); form.defaults(); toast.success('Page saved.'); },
             onError: () => toast.error('Please check the highlighted errors.'),
         });
 }
@@ -183,17 +155,8 @@ function showPreview() {
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.primary_cta.text" label="Primary CTA text" /><Field v-model="form.content.hero.primary_cta.href" label="Primary CTA link" /></div>
                                 <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 grid sm:grid-cols-2 gap-4"><Field v-model="form.content.hero.secondary_cta.text" label="Secondary CTA text" /><Field v-model="form.content.hero.secondary_cta.href" label="Secondary CTA link" /></div>
                                 <p class="text-xs text-gray-500">Buttons are optional. Enter a label and a link, such as /contact or https://example.com.</p>
-                                <div v-if="!isHomePage"><p class="text-sm font-medium text-gray-700 mb-2">Hero image</p><ImageUpload v-model="form.image" :current-url="form.remove_image ? null : pageContent.image_url" :error="form.errors.image" helper-text="JPG, PNG, WebP or GIF, up to 5 MB" /><button v-if="form.image || (!form.remove_image && pageContent.image_url)" type="button" @click="removeHeroImage" class="mt-3 text-sm text-red-600">Remove image</button><p v-if="form.remove_image" class="mt-2 text-sm text-gray-500">Image will be removed when you save changes.</p></div>
-                                <Field v-if="!isHomePage" v-model="form.content.hero.image_alt" label="Image description (alt text)" />
-                                <div v-if="isHomePage" class="space-y-3">
-                                    <label for="hero-video" class="block text-sm font-medium text-gray-700">Hero video (optional)</label>
-                                    <video v-if="videoUrl" :src="videoUrl" controls preload="metadata" class="w-full max-h-64 rounded-xl bg-gray-900"></video>
-                                    <input id="hero-video" ref="videoInput" type="file" accept="video/mp4,video/webm" @change="selectVideo" class="block w-full text-sm text-gray-600" />
-                                    <p class="text-xs text-gray-500">MP4 or WebM, up to 20 MB. Video takes priority over the hero image. Save Changes to upload.</p>
-                                    <p v-if="form.errors.hero_video" role="alert" class="text-sm text-red-600">{{ form.errors.hero_video }}</p>
-                                    <button v-if="videoUrl" type="button" @click="removeVideo" class="text-sm text-red-600">Remove video</button>
-                                    <p v-if="form.progress" role="status" class="text-sm text-blue-600">Uploading: {{ form.progress.percentage }}%</p>
-                                </div>
+                                <HeroMedia v-model="form.content.hero.slides" :video="isHomePage" :errors="form.errors" />
+                                <p v-if="form.progress" role="status" class="text-sm text-blue-600">Uploading: {{ form.progress.percentage }}%</p>
                             </template>
                             <template v-else-if="tab === 'sections'">
                                 <SolutionSections v-if="pageContent.solution_title" :sections="form.content.sections" :templates="pageContent.solution_sections" :errors="form.errors" />
@@ -275,8 +238,8 @@ function showPreview() {
         <Modal :show="preview" max-width="2xl" @close="preview = false">
             <div class="p-6 space-y-5">
                 <div class="flex justify-between items-center"><h3 class="font-semibold">Page content preview</h3><button type="button" @click="preview = false" aria-label="Close preview">✕</button></div>
-                <video v-if="videoUrl" :src="videoUrl" :poster="pageContent.image_url || undefined" controls preload="metadata" class="w-full max-h-64 rounded-xl"></video>
-                <img v-else-if="!form.remove_image && pageContent.image_url" :src="pageContent.image_url" alt="" class="w-full max-h-64 object-cover rounded-xl" />
+                <video v-if="isHomePage && form.content.hero.slides[0]" :src="form.content.hero.slides[0]._preview || form.content.hero.slides[0].url" :poster="pageContent.image_url || undefined" controls preload="metadata" class="w-full max-h-64 rounded-xl"></video>
+                <img v-else-if="!isHomePage && form.content.hero.slides[0]" :src="form.content.hero.slides[0]._preview || form.content.hero.slides[0].url" alt="" class="w-full max-h-64 object-cover rounded-xl" />
                 <p class="text-sm text-gray-500">{{ form.content.hero.badge.text }}</p><h2 class="text-3xl font-bold">{{ form.content.hero.title_line_1 }}</h2><p>{{ form.content.hero.subtitle }}</p>
                 <span v-if="form.content.hero.primary_cta.text" class="inline-block rounded-xl bg-blue-600 text-white px-4 py-2">{{ form.content.hero.primary_cta.text }}</span>
                 <span v-if="form.content.hero.secondary_cta.text" class="inline-block rounded-xl border border-gray-300 px-4 py-2">{{ form.content.hero.secondary_cta.text }}</span>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\PageContent;
 use App\Rules\StaticSvg;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
@@ -32,6 +33,14 @@ class SavePageContentRequest extends FormRequest
 
     public function rules(): array
     {
+        $page = $this->route('pageContent');
+        $isHome = $this->input('slug') === 'home';
+        $existingSlides = $page instanceof PageContent ? data_get($page->content, 'hero.slides', []) : [];
+        $allowedUrls = array_column($existingSlides, 'url');
+        if ($page instanceof PageContent) {
+            $allowedUrls[] = $isHome ? data_get($page->content, 'hero.video_url') : route('frontend.page-hero-image', $page);
+        }
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'regex:/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/', Rule::unique('page_contents', 'page')->ignore($this->route('pageContent'))],
@@ -40,7 +49,7 @@ class SavePageContentRequest extends FormRequest
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:2147483647'],
             'remove_image' => ['sometimes', 'boolean'],
             'content.hero.image_hidden' => ['sometimes', 'boolean'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+            'image' => [Rule::prohibitedIf($isHome), 'nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
             'partner_logos' => ['sometimes', 'array', 'max:100'],
             'partner_logos.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
             'section_icons' => ['sometimes', 'array', 'max:100'],
@@ -58,8 +67,16 @@ class SavePageContentRequest extends FormRequest
             'content.sections.*.items.*.image_alt' => ['nullable', 'string', 'max:1000'],
             'team_photos' => ['sometimes', 'array', 'max:100'],
             'team_photos.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
-            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480'],
+            'hero_video' => [Rule::prohibitedIf(! $isHome), 'nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480'],
             'remove_hero_video' => ['sometimes', 'boolean'],
+            'hero_uploads' => ['sometimes', 'array', 'max:10'],
+            'hero_uploads.*' => $isHome
+                ? ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480']
+                : ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+            'content.hero.slides' => ['sometimes', 'array', 'max:10'],
+            'content.hero.slides.*' => ['array:url,alt'],
+            'content.hero.slides.*.url' => ['nullable', 'string', Rule::in(array_filter($allowedUrls))],
+            'content.hero.slides.*.alt' => ['nullable', 'string', 'max:1000'],
             'content' => ['nullable', 'array'],
             'content.map' => ['sometimes', 'array:name,address,embed_url,directions_url'],
             'content.map.name' => ['nullable', 'string', 'max:255'],

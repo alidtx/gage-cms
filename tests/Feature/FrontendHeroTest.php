@@ -20,7 +20,7 @@ class FrontendHeroTest extends TestCase
             $this->assertStringContainsString($heading, $hero);
             $this->assertStringNotContainsString('./public/', $hero);
             $this->assertStringNotContainsString('.html', $hero);
-            if (in_array($path, ['/contact', '/news', '/gage-project-client'], true)) {
+            if (in_array($path, ['/', '/contact', '/news', '/gage-project-client'], true)) {
                 $this->assertStringNotContainsString('<img ', $hero);
             } else {
                 $this->assertStringContainsString('fetchpriority="high"', $hero);
