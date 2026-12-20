@@ -69,10 +69,8 @@
     </section>
     <section id="amc" class="section container">
         <p class="eyebrow fire-eyebrow"><span></span>AMC PROGRAMME</p>
-        <h2>Annual Fire Safety Training &<br> Maintenance.</h2>
-        <p class="section-intro max-w-[1000px]">Annual training and regular equipment maintenance aren’t just legal
-            requirements they protect your employees, assets and reputation. One annual contract keeps you safe
-            and compliant.</p>
+        <h2>Fire Safety Training & Maintenance.</h2>
+        <p class="section-intro max-w-[1000px]">Annual fire safety training and regular equipment maintenance help maintain a safe environment and ensure emergency preparedness. GAGE Fire Safety provides these services to keep equipment in good working condition, support compliance with safety requirements and prepare employees to respond effectively in an emergency.</p>
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <article class="rounded-[16px] border border-[#dfe2e7] p-8">
                 <h3 class="text-xl font-bold">Fire Systems Inspection & Maintenance</h3>
@@ -129,7 +127,7 @@
                     class="h-2 w-2 rounded-full bg-[#c61026]"></span>Full regulatory compliance</span><span
                 class="flex items-center gap-2 rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold"><span
                     class="h-2 w-2 rounded-full bg-[#c61026]"></span>Trusted by industry, offices & hospitals</span>
-        </div><a href="./conact.html#enquiry" class="button fire-button">Ask about an AMC<svg width="17"
+        </div><a href="/contact#enquiry" class="button fire-button">Ask about an AMC<svg width="17"
                 height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -151,7 +149,7 @@
                         <h3 class="mt-3 text-xl font-bold">Thimarafushi Island Training Center</h3>
                         <p class="mt-3 text-sm leading-6 text-muted">Live fire training and breathing apparatus (BA)
                             gallery search & rescue training. Fully approved and operational.</p><a
-                            href="./conact.html#enquiry"
+                            href="/contact#enquiry"
                             class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c61026]">Enquire
                             about training<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -167,7 +165,7 @@
                         <h3 class="mt-3 text-xl font-bold">Thulusdoo Training Facility</h3>
                         <p class="mt-3 text-sm leading-6 text-muted">The Maldives’ first internationally approved
                             fire training center comprehensive programmes in a state-of-the-art environment.</p><a
-                            href="./conact.html#enquiry"
+                            href="/contact#enquiry"
                             class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c61026]">Enquire
                             about training<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -185,11 +183,11 @@
             <p class="section-intro">On-site fire extinguisher servicing and maintenance at your property or resort
                 — for maximum convenience and minimal disruption. Or bring your equipment to our Malé service
                 center.</p>
-            <div class="mt-7 flex flex-wrap gap-3"><a href="./conact.html#enquiry" class="button fire-button">Book
+            <div class="mt-7 flex flex-wrap gap-3"><a href="/contact#enquiry" class="button fire-button">Book
                     servicing<svg width="17" height="17" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
-                    </svg></a><a href="./conact.html" class="button fire-outline">Get directions<svg width="17"
+                    </svg></a><a href="/contact" class="button fire-outline">Get directions<svg width="17"
                         height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
