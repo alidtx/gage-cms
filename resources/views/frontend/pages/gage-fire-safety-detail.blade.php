@@ -158,7 +158,7 @@
             @include('frontend.components.why-gage', ['section' => $whySection])
         @else
             <p class="eyebrow"><span></span>WHY GAGE FIRE SAFETY</p>
-        <h2>Fire safety specialists, not just cleaners.</h2>
+        <h2>Expertise in Every Aspect of Fire Safety.</h2>
         <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <article><span
                     class="mb-5 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-[#f8dfe3]"><svg

@@ -48,13 +48,9 @@
             <p class="eyebrow fire-eyebrow"><span></span>WHO WE ARE</p>
             <h2>Specialist fire safety<br> since 2015.</h2>
             <div class="mt-6 space-y-6 text-base leading-[1.8] text-muted">
-                <p>Established in 2015, GAGE Fire Safety provides comprehensive fire safety solutions that safeguard
-                    lives, properties and businesses across the Maldives. We were founded in response to growing
-                    demand for specialised fire protection, building on GAGE’s experience in security and safety
-                    services.</p>
-                <p>Today we deliver end-to-end protection: fire safety equipment, system design, installation,
-                    testing, commissioning, maintenance, extinguisher servicing, after-sales support and fire safety
-                    training — with a commitment to quality, compliance and technical excellence.</p>
+                <p>Established in 2015, GAGE Fire Safety delivers comprehensive fire protection solutions across the Maldives. As part of the GAGE Group, we combine industry experience and technical expertise to protect lives, properties and businesses through reliable fire safety systems and services.</p>
+                <p>Our capabilities cover the full scope of fire protection, including system design, equipment supply, installation, testing, commissioning and maintenance. We also provide fire extinguisher servicing, after-sales support and fire safety training.</p>
+                <p>With a strong focus on quality, compliance and recognised international standards, we work to ensure that every solution meets the fire safety requirements of the buildings, facilities and developments we serve.</p>
             </div>
         </div>
         <img src="{{ asset('assets/fire-page-1.jpg') }}"
@@ -73,13 +69,13 @@
     </section>
     <section id="amc" class="section container">
         <p class="eyebrow fire-eyebrow"><span></span>AMC PROGRAMME</p>
-        <h2>Annual fire safety training &<br> maintenance.</h2>
+        <h2>Annual Fire Safety Training &<br> Maintenance.</h2>
         <p class="section-intro max-w-[1000px]">Annual training and regular equipment maintenance aren’t just legal
             requirements they protect your employees, assets and reputation. One annual contract keeps you safe
             and compliant.</p>
         <div class="mt-12 grid gap-6 md:grid-cols-2">
             <article class="rounded-[16px] border border-[#dfe2e7] p-8">
-                <h3 class="text-xl font-bold">Fire systems inspection & maintenance</h3>
+                <h3 class="text-xl font-bold">Fire Systems Inspection & Maintenance</h3>
                 <ul class="fire-checks mt-4 space-y-3 text-sm leading-6 text-muted">
                     <li class="flex items-start gap-3"><span class="fire-check" aria-hidden="true">✓</span><span>Fire
                             alarm systems</span></li>
@@ -105,7 +101,7 @@
                 </ul>
             </article>
             <article class="rounded-[16px] border border-[#dfe2e7] p-8">
-                <h3 class="text-xl font-bold">Annual fire safety training</h3>
+                <h3 class="text-xl font-bold">Annual Fire Safety Training</h3>
                 <ul class="fire-checks mt-4 space-y-3 text-sm leading-6 text-muted">
                     <li class="flex items-start gap-3"><span class="fire-check" aria-hidden="true">✓</span><span>Fire
                             awareness / refresher course</span></li>
