@@ -25,7 +25,7 @@ class ContactSubmissionTest extends TestCase
         $this->post('/contact', $data)->assertSessionHasNoErrors()->assertRedirect('/contact/success');
         $this->assertDatabaseHas('contact_submissions', $data);
         $submission = ContactSubmission::firstOrFail();
-        $this->actingAs(User::factory()->create())->get('/backend/contact-submissions')
+        $this->actingAs(User::factory()->cmsManager()->create())->get('/backend/contact-submissions')
             ->assertInertia(fn (Assert $page) => $page->component('Backend/ContactSubmission/Index')
                 ->where('submissions.total', 1)->where('submissions.data.0.full_name', 'Alex Smith'));
         $this->get('/backend/contact-submissions/'.$submission->id)
@@ -51,14 +51,14 @@ class ContactSubmissionTest extends TestCase
         $this->get('/backend/contact-submissions/'.$submission->id)->assertRedirect('/login');
         $this->delete('/backend/contact-submissions/'.$submission->id)->assertRedirect('/login');
         $this->assertDatabaseHas('contact_submissions', ['id' => $submission->id]);
-        $this->actingAs(User::factory()->create())->get('/backend/contact-submissions/99999')->assertNotFound();
+        $this->actingAs(User::factory()->cmsManager()->create())->get('/backend/contact-submissions/99999')->assertNotFound();
     }
 
     public function test_inbox_is_paginated_newest_first(): void
     {
         ContactSubmission::factory()->count(16)->create();
         $newest = ContactSubmission::latest('id')->first();
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/backend/contact-submissions')
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/backend/contact-submissions')
             ->assertInertia(fn (Assert $page) => $page->has('submissions.data', 15)->where('submissions.total', 16)
                 ->where('submissions.data.0.id', $newest->id));
         $this->get('/backend/contact-submissions?page=2')->assertInertia(fn (Assert $page) => $page->has('submissions.data', 1));

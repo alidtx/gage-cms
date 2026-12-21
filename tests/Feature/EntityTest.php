@@ -16,7 +16,7 @@ class EntityTest extends TestCase
 
     public function test_six_fields_save_and_removed_fields_cannot_be_updated(): void
     {
-        $this->actingAs(User::factory()->create())->post('/backend/entities', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/entities', [
             'name' => 'GAGE Security', 'category' => 'security', 'short_description' => 'Security services', 'link' => '/gage-security',
         ])->assertSessionHasNoErrors();
         $entity = Entity::firstOrFail();
@@ -48,7 +48,7 @@ class EntityTest extends TestCase
         Entity::factory()->count(12)->create(['name' => 'GAGE Other', 'sort_order' => 5]);
         Entity::factory()->create(['name' => 'Marine Entity', 'category' => 'marine', 'is_active' => false]);
         Entity::factory()->create()->delete();
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/backend/entities')
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/backend/entities')
             ->assertInertia(fn (Assert $page) => $page->component('Backend/Entity/Index')
                 ->has('entities.data', 12)->where('entities.total', 14)
                 ->where('entities.data.0.id', $first->id)->missing('stats'));
@@ -63,7 +63,7 @@ class EntityTest extends TestCase
     {
         Storage::fake();
         $entity = Entity::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->get('/backend/entities/'.$entity->id.'/image')->assertNotFound();
         $data = ['name' => $entity->name, 'slug' => $entity->slug, 'category' => 'security'];
         $this->post('/backend/entities/'.$entity->id, [...$data, '_method' => 'put', 'image' => UploadedFile::fake()->image('logo.png')])
@@ -88,7 +88,7 @@ class EntityTest extends TestCase
     {
         Storage::fake();
         $entity = Entity::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/entities', ['name' => '', 'slug' => $entity->slug, 'category' => 'invalid',
             'image' => UploadedFile::fake()->create('bad.svg', 10, 'image/svg+xml')])->assertSessionHasErrors(['name', 'slug', 'category', 'image']);
         foreach (['javascript:alert(1)', '//evil.example', '/\\evil.example', 'not a link'] as $link) {
@@ -103,7 +103,7 @@ class EntityTest extends TestCase
     public function test_description_accepts_140_characters_and_rejects_141_on_update(): void
     {
         $data = ['name' => 'Short text', 'category' => 'security', 'short_description' => str_repeat('x', 140)];
-        $this->actingAs(User::factory()->create())->post('/backend/entities', $data)->assertSessionHasNoErrors();
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/entities', $data)->assertSessionHasNoErrors();
         $entity = Entity::firstOrFail();
         $this->assertSame($data['short_description'], $entity->short_description);
         $this->put('/backend/entities/'.$entity->id, [...$data, 'short_description' => str_repeat('x', 141)])->assertSessionHasErrors('short_description');
@@ -112,7 +112,7 @@ class EntityTest extends TestCase
 
     public function test_sort_order_controls_backend_and_frontend_order(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/entities', ['name' => 'Sort First', 'category' => 'security', 'sort_order' => 1])->assertSessionHasNoErrors();
         $first = Entity::where('name', 'Sort First')->firstOrFail();
         $this->post('/backend/entities', ['name' => 'Sort Second', 'category' => 'safety', 'sort_order' => 2])->assertSessionHasNoErrors();
@@ -138,7 +138,7 @@ class EntityTest extends TestCase
         $this->put('/backend/entities/'.$entity->id, [])->assertRedirect('/login');
         $this->delete('/backend/entities/'.$entity->id)->assertRedirect('/login');
         $this->assertNotSoftDeleted($entity);
-        $this->actingAs(User::factory()->create())->get('/backend/entities/99999/edit')->assertNotFound();
+        $this->actingAs(User::factory()->cmsManager()->create())->get('/backend/entities/99999/edit')->assertNotFound();
         $this->delete('/backend/entities/99999')->assertNotFound();
     }
 }

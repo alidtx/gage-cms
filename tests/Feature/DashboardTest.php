@@ -27,7 +27,7 @@ class DashboardTest extends TestCase
         $news = News::factory()->create(['status' => 'draft']);
         ContactSubmission::factory()->count(6)->create();
         $message = ContactSubmission::latest('id')->first();
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/dashboard')->assertOk()
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/dashboard')->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Dashboard')
                 ->where('stats.pages', 7)->where('stats.entities', 2)->where('stats.news', 2)->where('stats.messages', 6)
                 ->has('recentMessages', 5)->where('recentMessages.0.id', $message->id)
@@ -38,7 +38,7 @@ class DashboardTest extends TestCase
     public function test_dashboard_handles_empty_data_and_requires_login(): void
     {
         $this->get('/dashboard')->assertRedirect('/login');
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/dashboard')->assertOk()
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/dashboard')->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Dashboard')
                 ->where('stats.pages', 0)->where('stats.entities', 0)->where('stats.news', 0)->where('stats.messages', 0)
                 ->has('recentMessages', 0)->has('latestNews', 0)->has('recentPages', 0));

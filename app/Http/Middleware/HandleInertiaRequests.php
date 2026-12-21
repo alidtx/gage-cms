@@ -29,9 +29,11 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $routes = $request->user()?->cmsRoutes() ?? [];
+
         return [
             ...parent::share($request),
-            'notificationFeed' => fn () => $request->user() ? [
+            'notificationFeed' => fn () => in_array('backend.notifications.index', $routes, true) ? [
                 'unreadCount' => $request->user()->unreadNotifications()->count(),
                 'items' => $request->user()->notifications()->latest()->limit(8)->get()->map(fn ($notification) => [
                     'id' => $notification->id,
@@ -42,7 +44,8 @@ class HandleInertiaRequests extends Middleware
                 ]),
             ] : null,
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user()?->withoutRelations(),
+                'cmsRoutes' => $routes,
                 'canManageUsers' => $request->user()?->can('manage-users') ?? false,
             ],
         ];

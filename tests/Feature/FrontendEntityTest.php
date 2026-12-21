@@ -29,7 +29,7 @@ class FrontendEntityTest extends TestCase
     {
         Storage::fake();
         $entity = Entity::factory()->create();
-        $this->actingAs(User::factory()->create())->post('/backend/entities/'.$entity->id, [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/entities/'.$entity->id, [
             '_method' => 'put', 'name' => $entity->name, 'slug' => $entity->slug, 'category' => 'security',
             'image' => UploadedFile::fake()->image('company.png'),
         ])->assertSessionHasNoErrors();

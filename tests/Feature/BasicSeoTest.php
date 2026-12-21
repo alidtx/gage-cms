@@ -18,7 +18,7 @@ class BasicSeoTest extends TestCase
     {
         Storage::fake('local');
         config(['filesystems.default' => 'local']);
-        $this->withoutVite()->actingAs(User::factory()->create());
+        $this->withoutVite()->actingAs(User::factory()->cmsManager()->create());
         $seo = BasicSeo::create(['title' => 'Original']);
         $image = UploadedFile::fake()->image('social.png');
         $contents = file_get_contents($image->getRealPath());
@@ -76,7 +76,7 @@ class BasicSeoTest extends TestCase
     {
         Storage::fake('local');
         config(['filesystems.default' => 'local']);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $seo = BasicSeo::create(['title' => 'SEO']);
         $this->post(route('backend.basic-seo.update', $seo), [
             '_method' => 'PUT',
@@ -106,7 +106,7 @@ class BasicSeoTest extends TestCase
     {
         $seo = BasicSeo::create(['title' => 'SEO']);
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs(User::factory()->cmsManager()->create())
             ->get("/backend/basic-seo/{$seo->id}/image")
             ->assertNotFound();
     }

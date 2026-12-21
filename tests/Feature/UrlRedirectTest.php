@@ -15,7 +15,7 @@ class UrlRedirectTest extends TestCase
 
     public function test_cms_crud_normalization_and_cache_invalidation(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->get('/old-security')->assertNotFound();
         $data = ['source_path' => config('app.url').'/old-security/', 'destination' => '/gage-security', 'status_code' => 301, 'is_active' => true];
         $this->post('/backend/url-redirects', $data)->assertSessionHasNoErrors()->assertRedirect('/backend/url-redirects');
@@ -69,7 +69,7 @@ class UrlRedirectTest extends TestCase
     #[TestWith(['/old', '/new%0d%0aLocation:evil', 'destination'])]
     public function test_invalid_redirects_are_rejected(string $source, string $destination, string $field): void
     {
-        $this->actingAs(User::factory()->create())->post('/backend/url-redirects', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/url-redirects', [
             'source_path' => $source, 'destination' => $destination, 'status_code' => 301, 'is_active' => true,
         ])->assertSessionHasErrors($field);
         $this->assertDatabaseCount('url_redirects', 0);
@@ -77,7 +77,7 @@ class UrlRedirectTest extends TestCase
 
     public function test_duplicates_and_loops_are_rejected_and_chains_warn(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         UrlRedirect::factory()->create(['source_path' => '/first', 'destination' => '/second']);
         $data = ['source_path' => '/second', 'destination' => '/third', 'status_code' => 301, 'is_active' => true];
         $this->post('/backend/url-redirects', $data)->assertSessionHasNoErrors();

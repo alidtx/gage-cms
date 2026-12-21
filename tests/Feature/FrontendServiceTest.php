@@ -44,7 +44,7 @@ class FrontendServiceTest extends TestCase
     {
         Storage::fake();
         $entity = Entity::factory()->create(['slug' => 'gage_security', 'is_active' => true]);
-        $this->actingAs(User::factory()->create())->post('/backend/services', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/services', [
             'title' => 'Uploaded service', 'entity_id' => $entity->id,
             'icon' => UploadedFile::fake()->createWithContent('icon.svg', '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10z"/></svg>'),
         ])->assertSessionHasNoErrors();

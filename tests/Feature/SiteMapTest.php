@@ -13,7 +13,7 @@ class SiteMapTest extends TestCase
 
     public function test_settings_page_displays_real_counts_and_defaults(): void
     {
-        $this->withoutVite()->actingAs(User::factory()->create())
+        $this->withoutVite()->actingAs(User::factory()->cmsManager()->create())
             ->get('/backend/sitemap')->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Backend/SiteMap/Index')
@@ -26,7 +26,7 @@ class SiteMapTest extends TestCase
     public function test_saving_settings_changes_public_xml_and_survives_reload(): void
     {
         $this->get('/sitemap.xml')->assertOk();
-        $this->actingAs(User::factory()->create())
+        $this->actingAs(User::factory()->cmsManager()->create())
             ->put('/backend/sitemap', ['settings' => [[
                 'content_type' => 'Static Pages', 'include' => true,
                 'priority' => '0.3', 'change_frequency' => 'daily',
@@ -52,7 +52,7 @@ class SiteMapTest extends TestCase
 
     public function test_invalid_settings_are_rejected_without_partial_updates(): void
     {
-        $this->actingAs(User::factory()->create())->put('/backend/sitemap', ['settings' => [
+        $this->actingAs(User::factory()->cmsManager()->create())->put('/backend/sitemap', ['settings' => [
             ['content_type' => 'Static Pages', 'include' => true, 'priority' => '0.8', 'change_frequency' => 'weekly'],
             ['content_type' => 'Unknown', 'include' => 'invalid', 'priority' => 2, 'change_frequency' => 'sometimes'],
         ]])->assertSessionHasErrors(['settings.1.content_type', 'settings.1.include', 'settings.1.priority', 'settings.1.change_frequency']);
@@ -62,7 +62,7 @@ class SiteMapTest extends TestCase
     public function test_regeneration_saves_pending_changes_and_rebuilds_xml(): void
     {
         $this->get('/sitemap.xml')->assertOk();
-        $this->actingAs(User::factory()->create())->post('/backend/sitemap/regenerate', ['settings' => [[
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/sitemap/regenerate', ['settings' => [[
             'content_type' => 'Static Pages', 'include' => false, 'priority' => '0.8', 'change_frequency' => 'weekly',
         ]]])->assertSessionHasNoErrors()->assertRedirect('/backend/sitemap');
         $this->assertCount(0, simplexml_load_string($this->get('/sitemap.xml')->getContent())->url);

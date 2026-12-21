@@ -17,7 +17,7 @@ class SectionSvgTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24z"/></svg>';
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $sections = [['key' => 'who_we_serve', 'items' => [['title' => 'Resorts'], ['title' => 'Banks', 'icon' => 'fa-solid fa-house']]]];
@@ -45,7 +45,7 @@ class SectionSvgTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put', 'content' => ['sections' => [['items' => [['title' => 'Test']]]]]];
         foreach (['<svg><script>alert(1)</script></svg>', '<svg onload="alert(1)"/>', '<svg><image href="https://example.com/a"/></svg>', '<?xml-stylesheet href="https://example.com/a"?><svg/>', 'not svg'] as $svg) {
             $this->post('/backend/pages/'.$page->id, [...$data, 'section_icons' => [[UploadedFile::fake()->createWithContent('icon.svg', $svg)]]])->assertSessionHasErrors('section_icons.0.0');

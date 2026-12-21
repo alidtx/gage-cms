@@ -45,7 +45,7 @@ class FrontendPageHeroTest extends TestCase
     {
         Storage::fake();
         $page = PageContent::factory()->create(['page' => 'about']);
-        $this->actingAs(User::factory()->create())->post('/backend/pages/'.$page->id, [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/pages/'.$page->id, [
             '_method' => 'put', 'name' => $page->name, 'slug' => 'about',
             'image' => UploadedFile::fake()->image('hero.png'),
             'content' => ['hero' => ['image_alt' => 'Our team']],

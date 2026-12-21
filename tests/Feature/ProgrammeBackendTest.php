@@ -19,7 +19,7 @@ class ProgrammeBackendTest extends TestCase
     public function test_division_images_follow_saved_order_and_can_be_removed(): void
     {
         Storage::fake('public');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $group = ProgrammeGroup::create(['name' => 'Core', 'slug' => 'core']);
         $data = ['programme_group_id' => $group->id, 'name' => 'Safety', 'number' => 1, 'sort_order' => 0, 'is_published' => true];
         $this->post('/backend/divisions', [...$data, 'images' => [
@@ -41,7 +41,7 @@ class ProgrammeBackendTest extends TestCase
 
     public function test_admin_can_manage_catalogue_and_objectives(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/programme-groups', ['name' => 'Core Safety', 'sort_order' => 0])->assertSessionHasNoErrors();
         $group = ProgrammeGroup::firstOrFail();
         $this->assertSame('core_safety', $group->slug);
@@ -74,7 +74,7 @@ class ProgrammeBackendTest extends TestCase
         $division = $group->divisions()->create(['number' => 1, 'name' => 'Safety', 'slug' => 'safety']);
         $program = $division->programmes()->create(['position' => 1, 'title' => 'Aid']);
         $enquiry = $program->enquiries()->create(['programme_label' => 'Aid', 'full_name' => 'Learner', 'organisation' => 'Resort', 'email' => 'test@example.com', 'phone' => '123']);
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/backend/training-enquiries')->assertInertia(fn (Assert $page) => $page->component('Backend/Program/Enquiries')->has('enquiries.data', 1));
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/backend/training-enquiries')->assertInertia(fn (Assert $page) => $page->component('Backend/Program/Enquiries')->has('enquiries.data', 1));
         $this->put('/backend/training-enquiries/'.$enquiry->id, ['status' => 'quoted', 'full_name' => 'Changed'])->assertSessionHasNoErrors();
         $this->assertSame('quoted', $enquiry->fresh()->status);
         $this->assertSame('Learner', $enquiry->fresh()->full_name);

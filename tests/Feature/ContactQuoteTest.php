@@ -43,7 +43,7 @@ class ContactQuoteTest extends TestCase
         foreach (['We need an inspection.', 'Island Resort', 'Fire safety', 'Baa Atoll', 'Preferred contact method: Email', 'Consent to contact and handling of details: Yes'] as $detail) {
             $this->assertStringContainsString($detail, $submission->message);
         }
-        $this->withoutVite()->actingAs(User::factory()->create())
+        $this->withoutVite()->actingAs(User::factory()->cmsManager()->create())
             ->get('/backend/contact-submissions/'.$submission->id)
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->where('submission.message', $submission->message)

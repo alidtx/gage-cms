@@ -21,7 +21,7 @@ class SolutionTest extends TestCase
         Storage::fake('public');
         $this->get(route('backend.solutions.index'))->assertRedirect(route('login'));
         $this->post(route('backend.solutions.store'), [])->assertRedirect(route('login'));
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['title' => 'Banks and Missions', 'slug' => '', 'short_description' => 'Tailored protection.', 'sort_order' => 3, 'is_active' => false];
         $this->post(route('backend.solutions.store'), [...$data, 'image' => UploadedFile::fake()->image('bank.png')])->assertSessionHasNoErrors()->assertRedirect(route('backend.solutions.index'));
         $solution = Solution::firstOrFail();
@@ -46,7 +46,7 @@ class SolutionTest extends TestCase
     public function test_solution_slug_and_image_validation_reject_invalid_changes(): void
     {
         $solution = Solution::factory()->create(['slug' => 'banks']);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['title' => 'Another', 'sort_order' => 0, 'is_active' => false];
         $this->post(route('backend.solutions.store'), [...$data, 'slug' => 'banks'])->assertSessionHasErrors('slug');
         $this->post(route('backend.solutions.store'), [...$data, 'slug' => '../private', 'image' => UploadedFile::fake()->create('icon.svg', 1, 'image/svg+xml')])->assertSessionHasErrors(['slug', 'image']);
@@ -101,7 +101,7 @@ class SolutionTest extends TestCase
     {
         $solution = Solution::factory()->create();
         $page = $solution->pageContent;
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->put(route('backend.pages.update', $page), [
             'name' => 'Renamed internal page', 'slug' => 'renamed_internal', 'is_active' => true,
             'content' => ['hero' => ['title_line_1' => 'Tailored bank protection'], 'sections' => [

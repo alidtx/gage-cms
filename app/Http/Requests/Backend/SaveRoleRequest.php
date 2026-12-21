@@ -10,7 +10,7 @@ class SaveRoleRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('manage-users') ?? false;
+        return in_array($this->route()->getName(), $this->user()->cmsRoutes(), true);
     }
 
     /** @return array<string, mixed> */

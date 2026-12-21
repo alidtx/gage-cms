@@ -19,7 +19,7 @@ class ServiceStatusTest extends TestCase
         $entity = Entity::factory()->create(['slug' => 'gage_security', 'is_active' => true]);
         $page = PageContent::factory()->create(['is_active' => true]);
         $service = Service::factory()->for($entity)->create(['page_content_id' => $page->id, 'description' => 'Protection']);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
 
         foreach ([false, true] as $active) {
             $this->put(route('backend.services.update', $service), [
@@ -44,7 +44,7 @@ class ServiceStatusTest extends TestCase
     {
         $entity = Entity::factory()->create();
         $data = ['title' => 'Disabled service', 'entity_id' => $entity->id, 'is_active' => false];
-        $this->actingAs(User::factory()->create())->post(route('backend.services.store'), $data)->assertSessionHasNoErrors();
+        $this->actingAs(User::factory()->cmsManager()->create())->post(route('backend.services.store'), $data)->assertSessionHasNoErrors();
         $service = Service::firstOrFail();
         $this->assertFalse($service->is_active);
         $page = PageContent::factory()->create(['is_active' => true]);
@@ -59,7 +59,7 @@ class ServiceStatusTest extends TestCase
         $page = PageContent::factory()->create(['is_active' => true]);
         $service = Service::factory()->for(Entity::factory())->create(['page_content_id' => $page->id]);
 
-        $this->actingAs(User::factory()->create())->put(route('backend.services.update', $service), [
+        $this->actingAs(User::factory()->cmsManager()->create())->put(route('backend.services.update', $service), [
             'title' => $service->title, 'entity_id' => $service->entity_id, 'is_active' => 'invalid',
         ])->assertSessionHasErrors('is_active');
 
@@ -72,7 +72,7 @@ class ServiceStatusTest extends TestCase
         $page = PageContent::factory()->create(['is_active' => false]);
         $service = Service::factory()->for(Entity::factory())->create(['page_content_id' => $page->id]);
 
-        $this->actingAs(User::factory()->create())->put(route('backend.services.update', $service), [
+        $this->actingAs(User::factory()->cmsManager()->create())->put(route('backend.services.update', $service), [
             'title' => 'Updated title', 'entity_id' => $service->entity_id, 'is_active' => true,
             'page_content_id' => $page->id,
         ])->assertSessionHasNoErrors();

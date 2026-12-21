@@ -17,7 +17,7 @@ class ServiceTest extends TestCase
 
     public function test_search_filters_services_and_preserves_pagination(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         Service::factory()->count(13)->create(['title' => 'Security service']);
         Service::factory()->create(['title' => 'Different title', 'slug' => 'security-special']);
         Service::factory()->create(['title' => 'Technology']);
@@ -34,7 +34,7 @@ class ServiceTest extends TestCase
 
     public function test_font_awesome_icons_save_render_and_clear_for_all_entities(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach (['gage_security', 'gage_fire_safety', 'gage_technology'] as $slug) {
             $entity = Entity::factory()->create(['slug' => $slug, 'is_active' => true]);
             $data = ['title' => 'Icon service', 'entity_id' => $entity->id, 'icon' => '<i class="fa-solid fa-house"></i>'];
@@ -54,7 +54,7 @@ class ServiceTest extends TestCase
     public function test_services_can_be_created_updated_and_deleted(): void
     {
         $entity = Entity::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['title' => 'Security', 'description' => 'Protection services', 'entity_id' => $entity->id];
 
         $this->post('/backend/services', $data)->assertSessionHasNoErrors()->assertRedirect('/backend/services');
@@ -72,7 +72,7 @@ class ServiceTest extends TestCase
     public function test_image_is_preserved_replaced_served_and_deleted(): void
     {
         Storage::fake();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/services', ['title' => 'Security', 'entity_id' => Entity::factory()->create()->id, 'icon' => UploadedFile::fake()->createWithContent('icon.svg', '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10z"/></svg>')])
             ->assertSessionHasNoErrors();
         $service = Service::firstOrFail();
@@ -99,7 +99,7 @@ class ServiceTest extends TestCase
     public function test_invalid_fields_and_svg_are_rejected(): void
     {
         $entity = Entity::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/services', ['title' => 'Service'])->assertSessionHasErrors('entity_id');
         $data = ['title' => 'Service', 'entity_id' => $entity->id];
         $this->post('/backend/services', [...$data, 'description' => str_repeat('x', 161)])->assertSessionHasErrors('description');
@@ -119,7 +119,7 @@ class ServiceTest extends TestCase
         $entity = Entity::factory()->create();
         $latest = Service::factory()->for($entity)->create(['title' => 'Latest service']);
 
-        $this->withoutVite()->actingAs(User::factory()->create())->get('/backend/services')
+        $this->withoutVite()->actingAs(User::factory()->cmsManager()->create())->get('/backend/services')
             ->assertInertia(fn (Assert $page) => $page->component('Backend/Service/Index')
                 ->has('services.data', 12)->where('services.total', 14)
                 ->where('services.data.0.id', $latest->id)
@@ -130,7 +130,7 @@ class ServiceTest extends TestCase
     public function test_links_can_be_saved_updated_cleared_and_validated(): void
     {
         $data = ['title' => 'Linked service', 'entity_id' => Entity::factory()->create()->id, 'link' => '/gage-security'];
-        $this->actingAs(User::factory()->create())->post('/backend/services', $data)->assertSessionHasNoErrors();
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/services', $data)->assertSessionHasNoErrors();
         $service = Service::firstOrFail();
         $this->assertSame('/gage-security', $service->link);
         $this->put('/backend/services/'.$service->id, [...$data, 'link' => 'https://example.com/service'])->assertSessionHasNoErrors();

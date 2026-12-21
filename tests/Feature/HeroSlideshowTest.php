@@ -19,7 +19,7 @@ class HeroSlideshowTest extends TestCase
     public function test_gallery_upload_order_removal_and_frontend_rendering(): void
     {
         Storage::fake('public');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach (['home', 'about'] as $slug) {
             $page = PageContent::factory()->create(['page' => $slug]);
             $data = ['_method' => 'put', 'name' => $page->name, 'slug' => $slug];
@@ -46,7 +46,7 @@ class HeroSlideshowTest extends TestCase
     public function test_page_specific_types_and_unowned_urls_are_rejected(): void
     {
         Storage::fake('public');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach (['home', 'about'] as $slug) {
             $page = PageContent::factory()->create(['page' => $slug]);
             $data = ['_method' => 'put', 'name' => $page->name, 'slug' => $slug];
@@ -61,7 +61,7 @@ class HeroSlideshowTest extends TestCase
     {
         Storage::fake();
         Storage::fake('public');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach (['home', 'about'] as $slug) {
             $page = PageContent::factory()->create(['page' => $slug]);
             $data = ['_method' => 'put', 'name' => $page->name, 'slug' => $slug];
@@ -78,7 +78,7 @@ class HeroSlideshowTest extends TestCase
     public function test_gallery_file_size_and_slide_count_limits(): void
     {
         Storage::fake('public');
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach (['home', 'about'] as $slug) {
             $page = PageContent::factory()->create(['page' => $slug]);
             $data = ['_method' => 'put', 'name' => $page->name, 'slug' => $slug];

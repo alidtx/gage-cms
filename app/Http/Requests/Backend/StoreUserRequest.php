@@ -10,7 +10,7 @@ class StoreUserRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->can('manage-users') ?? false;
+        return in_array($this->route()->getName(), $this->user()->cmsRoutes(), true);
     }
 
     protected function prepareForValidation(): void

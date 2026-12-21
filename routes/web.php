@@ -11,6 +11,7 @@ use App\Http\Controllers\Backend\NewsCategoryController;
 use App\Http\Controllers\Backend\NewsController;
 use App\Http\Controllers\Backend\NotificationController;
 use App\Http\Controllers\Backend\PageContentController;
+use App\Http\Controllers\Backend\PermissionController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ProgramController;
 use App\Http\Controllers\Backend\ProgrammeGroupController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\Frontend\SeoImageController;
 use App\Http\Controllers\Frontend\ServiceDetailController;
 use App\Http\Controllers\Frontend\ServiceIconController;
 use App\Http\Controllers\Frontend\SolutionController;
+use App\Http\Middleware\CheckCmsAccess;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FrontendController::class, 'home'])->name('frontend.home');
@@ -60,7 +62,7 @@ Route::get('/seo-images/{media}', SeoImageController::class)->name('frontend.seo
 Route::get('/solutions', [SolutionController::class, 'index'])->name('frontend.solutions');
 Route::get('/solutions/{slug}', [SolutionController::class, 'show'])->name('frontend.solutions.show');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified', CheckCmsAccess::class])->name('dashboard');
 
 Route::get('/contact/success', [ContactFormController::class, 'success'])->name('contact.success');
 Route::get('/contact', [ContactFormController::class, 'create'])->name('contact.create');
@@ -69,16 +71,25 @@ Route::post('/contact', [ContactFormController::class, 'store'])->middleware('th
 // Backend routes
 Route::get('/sitemap.xml', [SiteMapController::class, 'xml'])->name('sitemap.xml');
 
-Route::middleware('auth')
+Route::inertia('/no-access', 'NoAccess')->middleware('auth')->name('no-access');
+
+Route::middleware(['auth', CheckCmsAccess::class])
     ->prefix('backend')
     ->name('backend.')
     ->group(function () {
 
+        Route::controller(PermissionController::class)
+            ->middleware('can:manage-users')->prefix('permissions')->name('permissions.')->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::put('/roles/{role}', 'permissions')->name('roles.sync');
+                Route::put('/users/{user}', 'roles')->name('users.sync');
+            });
+
         Route::resource('roles', RoleController::class)
-            ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage-users');
+            ->only(['index', 'store', 'update', 'destroy']);
 
         Route::resource('users', UserController::class)
-            ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage-users');
+            ->only(['index', 'store', 'update', 'destroy']);
 
         Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
         Route::patch('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');

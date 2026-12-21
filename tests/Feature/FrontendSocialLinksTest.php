@@ -15,7 +15,7 @@ class FrontendSocialLinksTest extends TestCase
     public function test_admin_can_save_clear_and_validate_twitter_url(): void
     {
         $settings = SocialLink::create([]);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $url = route('backend.social-link.update', $settings);
 
         $this->put($url, ['twitter' => 'https://x.com/gage'])->assertSessionHasNoErrors();

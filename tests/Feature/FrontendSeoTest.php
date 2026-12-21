@@ -49,7 +49,7 @@ class FrontendSeoTest extends TestCase
             ->assertSee('content="Social title"', false)->assertSee('content="Twitter title"', false)
             ->assertSee('rel="canonical" href="https://gage.example/"', false)->assertSee('"@type":"WebSite"', false);
 
-        $this->actingAs(User::factory()->create())->put(route('backend.basic-seo.update', $basic), ['title' => 'Updated home'])->assertSessionHasNoErrors();
+        $this->actingAs(User::factory()->cmsManager()->create())->put(route('backend.basic-seo.update', $basic), ['title' => 'Updated home'])->assertSessionHasNoErrors();
         $this->get('/')->assertSee('<title>Updated home</title>', false);
     }
 

@@ -15,7 +15,7 @@ class NewsCategoryTest extends TestCase
 
     public function test_categories_can_be_created_updated_listed_and_deleted(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->post('/backend/news-category', ['name' => 'Technology', 'slug' => 'technology', 'is_active' => true])
             ->assertSessionHasNoErrors()->assertRedirect('/backend/news-category');
         $this->assertDatabaseHas('news_categories', ['name' => 'Technology', 'slug' => 'technology']);
@@ -42,7 +42,7 @@ class NewsCategoryTest extends TestCase
     {
         $category = NewsCategory::factory()->create();
         News::factory()->create(['news_category_id' => $category->id]);
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/backend/news-category')
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/backend/news-category')
             ->assertInertia(fn (Assert $page) => $page
                 ->where('categories.0.articles_count', 1)
                 ->missing('categories.0.parent')->missing('categories.0.parent_id'));
@@ -51,7 +51,7 @@ class NewsCategoryTest extends TestCase
     public function test_invalid_fields_and_duplicate_slugs_are_rejected(): void
     {
         $category = NewsCategory::factory()->create();
-        $this->actingAs(User::factory()->create())->post('/backend/news-category', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/news-category', [
             'name' => '', 'slug' => $category->slug, 'is_active' => 'invalid',
         ])->assertSessionHasErrors(['name', 'slug', 'is_active']);
         $this->post('/backend/news-category', [
@@ -64,7 +64,7 @@ class NewsCategoryTest extends TestCase
     {
         $category = NewsCategory::factory()->create();
         $article = News::factory()->create(['news_category_id' => $category->id]);
-        $this->actingAs(User::factory()->create())->delete('/backend/news-category/'.$category->id)
+        $this->actingAs(User::factory()->cmsManager()->create())->delete('/backend/news-category/'.$category->id)
             ->assertSessionHasErrors('category');
         $this->assertDatabaseCount('news_categories', 1);
         $this->assertSame($category->id, $article->fresh()->news_category_id);
@@ -74,7 +74,7 @@ class NewsCategoryTest extends TestCase
     {
         $category = NewsCategory::factory()->create();
         $other = NewsCategory::factory()->create(['name' => 'Sport Entertainment', 'slug' => 'sport_entertainment']);
-        $this->actingAs(User::factory()->create())->put('/backend/news-category/'.$category->id, [
+        $this->actingAs(User::factory()->cmsManager()->create())->put('/backend/news-category/'.$category->id, [
             'name' => $other->name, 'slug' => 'ignored', 'is_active' => false,
         ])->assertSessionHasErrors('slug');
         $this->assertSame($category->name, $category->fresh()->name);
@@ -82,7 +82,7 @@ class NewsCategoryTest extends TestCase
 
     public function test_slugs_are_generated_from_names_on_create_and_update(): void
     {
-        $this->actingAs(User::factory()->create())->post('/backend/news-category', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/news-category', [
             'name' => 'Sport', 'is_active' => true,
         ])->assertSessionHasNoErrors();
         $category = NewsCategory::firstOrFail();

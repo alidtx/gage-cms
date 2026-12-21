@@ -50,7 +50,7 @@ class ServiceDetailPageTest extends TestCase
 
     public function test_cms_slug_validation_and_page_relationship(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $entity = Entity::factory()->create(['slug' => 'gage_security']);
         $data = ['title' => 'Event Security', 'entity_id' => $entity->id];
         $this->post('/backend/services', $data)->assertSessionHasNoErrors();
@@ -70,7 +70,7 @@ class ServiceDetailPageTest extends TestCase
         $service = Service::factory()->create(['entity_id' => $entity->id]);
         $default = PageContent::factory()->create(['page' => 'gage_security_detail', 'is_active' => true, 'content' => ['sections' => [['key' => 'who_we_serve', 'title' => 'Copied audience']]]]);
         $this->post('/backend/services/'.$service->id.'/page')->assertRedirect('/login');
-        $this->actingAs(User::factory()->create())->post('/backend/services/'.$service->id.'/page')->assertRedirect();
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/services/'.$service->id.'/page')->assertRedirect();
         $page = $service->fresh()->pageContent;
         $this->assertFalse($page->is_active);
         $this->assertSame('Copied audience', $page->content['sections'][0]['title']);

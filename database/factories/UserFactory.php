@@ -33,6 +33,13 @@ class UserFactory extends Factory
         ];
     }
 
+    public function cmsManager(): static
+    {
+        return $this->afterCreating(function (User $user): void {
+            config(['access.user_manager_id' => $user->id]);
+        });
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */

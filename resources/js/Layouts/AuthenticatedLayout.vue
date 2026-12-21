@@ -12,7 +12,7 @@ const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global
 const accessMenu = [
     { label: 'Create User', icon: 'fa-user-plus', route: 'backend.users.index', pattern: 'backend.users.*' },
     { label: 'Create Role', icon: 'fa-user-shield', route: 'backend.roles.index', pattern: 'backend.roles.*' },
-    { label: 'Permission', icon: 'fa-key' },
+    { label: 'Permission', icon: 'fa-key', route: 'backend.permissions.index', pattern: 'backend.permissions.*' },
 ];
 const openDropdown = ref(accessMenu.some(item => item.pattern && route().current(item.pattern)) ? 'access' : programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
 
@@ -61,6 +61,8 @@ onUnmounted(() => {
 
 
 const page = usePage();
+const can = name => page.props.auth?.cmsRoutes?.includes(name) ?? false;
+const allowed = item => can(item.route);
 const currentUser = computed(() => page.props.auth?.user);
 const userInitials = computed(() => {
     const names = (currentUser.value?.name || '').trim().split(/\s+/).filter(Boolean);
@@ -69,7 +71,7 @@ const userInitials = computed(() => {
 });
 const notifications = computed(() => page.props.notificationFeed?.items ?? []);
 const unreadCount = computed(() => page.props.notificationFeed?.unreadCount ?? 0);
-usePoll(30000, { only: ['notificationFeed'] });
+usePoll(30000, { only: ['notificationFeed', 'auth'] });
 
 const markAllAsRead = () => {
     router.patch(route('backend.notifications.read-all'), {}, { preserveScroll: true });
@@ -95,12 +97,12 @@ const markAllAsRead = () => {
             <nav class="p-4 space-y-1">
                  
                 
-                 <Link :href="route('dashboard')"
+                 <Link v-if="can('dashboard')" :href="route('dashboard')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-chart-pie w-5"></i>
                     <span>Dashboard</span>
                 </Link>
-                <div>
+                <div v-if="accessMenu.some(allowed)">
                     <button type="button"
                         class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :aria-expanded="isOpen('access')" aria-controls="role-permission-menu"
@@ -112,42 +114,36 @@ const markAllAsRead = () => {
                     </button>
                     <div v-show="isOpen('access')" id="role-permission-menu" class="dropdown-panel open">
                         <template v-for="item in accessMenu" :key="item.label">
-                            <Link v-if="item.route && page.props.auth?.canManageUsers" :href="route(item.route)"
+                            <Link v-if="allowed(item)" :href="route(item.route)"
                                 :aria-current="route().current(item.pattern) ? 'page' : undefined"
                                 class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm"
                                 :class="{ 'bg-blue-500/10 text-blue-400': route().current(item.pattern) }">
                                 <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
                                 <span>{{ item.label }}</span>
                             </Link>
-                            <button v-else type="button" disabled
-                                :title="item.route ? 'Administrator access required' : 'Management page not available yet'"
-                                class="sub-item w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm">
-                                <i class="fas w-4" :class="item.icon" aria-hidden="true"></i>
-                                <span>{{ item.label }}</span>
-                            </button>
                         </template>
                     </div>
                 </div>
-                 <Link :href="route('backend.news-category.index')"
+                 <Link v-if="can('backend.news-category.index')" :href="route('backend.news-category.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-newspaper w-5"></i>
                     <span>News Category</span>
                 </Link>
-                 <Link :href="route('backend.news.index')"
+                 <Link v-if="can('backend.news.index')" :href="route('backend.news.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-newspaper w-5"></i>
                     <span>News</span>
                 </Link>
-                <Link :href="route('backend.entities.index')"
+                <Link v-if="can('backend.entities.index')" :href="route('backend.entities.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-building w-5" aria-hidden="true"></i>
                     <span>Entity</span>
                 </Link>
-                <Link :href="route('backend.services.index')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
+                <Link v-if="can('backend.services.index')" :href="route('backend.services.index')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-concierge-bell w-5" aria-hidden="true"></i><span>Service</span>
                 </Link>
-                <Link :href="route('backend.solutions.index')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-200 hover:bg-gray-700" :class="{ 'bg-gray-700': route().current('backend.solutions.*') }"><i class="fas fa-layer-group w-5" aria-hidden="true"></i><span>Solutions</span></Link>
-                <div>
+                <Link v-if="can('backend.solutions.index')" :href="route('backend.solutions.index')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-200 hover:bg-gray-700" :class="{ 'bg-gray-700': route().current('backend.solutions.*') }"><i class="fas fa-layer-group w-5" aria-hidden="true"></i><span>Solutions</span></Link>
+                <div v-if="programMenu.some(allowed)">
                     <button type="button" class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :aria-expanded="isOpen('programs')" aria-controls="program-settings-menu"
                         :class="{ 'is-open': isOpen('programs') }" @click="toggleDropdown('programs')">
@@ -156,7 +152,7 @@ const markAllAsRead = () => {
                         <i class="fas fa-chevron-right chevron ml-auto text-xs text-gray-500 transition-transform" :class="{ 'rotate-90': isOpen('programs') }" aria-hidden="true"></i>
                     </button>
                     <div v-show="isOpen('programs')" id="program-settings-menu" class="dropdown-panel open">
-                        <Link v-for="item in programMenu" :key="item.route" :href="route(item.route)"
+                        <Link v-for="item in programMenu.filter(allowed)" :key="item.route" :href="route(item.route)"
                             :aria-current="route().current(item.pattern) ? 'page' : undefined"
                             class="sub-item flex items-center px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors"
                             :class="{ 'bg-blue-500/10 text-blue-400': route().current(item.pattern) }">
@@ -164,21 +160,21 @@ const markAllAsRead = () => {
                         </Link>
                     </div>
                 </div>
-                <Link :href="route('backend.contact-submissions.index')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
+                <Link v-if="can('backend.contact-submissions.index')" :href="route('backend.contact-submissions.index')" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-envelope w-5" aria-hidden="true"></i><span>Contact Form</span>
                 </Link>
-                 <!-- <Link :href="route('backend.island-reach-location.index')"
+                 <!-- <Link v-if="can('backend.island-reach-location.index')" :href="route('backend.island-reach-location.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-building w-5" aria-hidden="true"></i>
                     <span>Island Settings</span>
                 </Link> -->
 
-                <Link :href="route('backend.social-link.index')"
+                <Link v-if="can('backend.social-link.index')" :href="route('backend.social-link.index')"
                     class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-building w-5" aria-hidden="true"></i>
                     <span>Social Link</span>
                 </Link> 
-                <div>
+                <div v-if="can('backend.pages.index')">
                     <button type="button"
                         class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :class="{ 'is-open': isOpen('content') }" @click="toggleDropdown('content')">
@@ -188,7 +184,7 @@ const markAllAsRead = () => {
                             :class="{ 'rotate-90': isOpen('content') }"></i>
                     </button>
                     <div class="dropdown-panel" :class="{ 'open': isOpen('content') }">
-                        <Link :href="route('backend.pages.index')"
+                        <Link v-if="can('backend.pages.index')" :href="route('backend.pages.index')"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-file-alt w-4"></i>
                             <span>All Pages</span>
@@ -196,7 +192,7 @@ const markAllAsRead = () => {
                     </div>
                 </div>
 
-                <div>
+                <div v-if="seoPatterns.some(pattern => can(pattern.replace('*', 'index')))">
                     <button type="button"
                         class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :class="{ 'is-open': isOpen('seo') }" @click="toggleDropdown('seo')">
@@ -206,25 +202,25 @@ const markAllAsRead = () => {
                             :class="{ 'rotate-90': isOpen('seo') }"></i>
                     </button>
                     <div class="dropdown-panel" :class="{ 'open': isOpen('seo') }">
-                       <Link :href="route('backend.global-settings.index')"
+                       <Link v-if="can('backend.global-settings.index')" :href="route('backend.global-settings.index')"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-globe w-4"></i>
                             <span>Global Setting</span>
                         </Link>
                        
-                        <Link :href="route('backend.basic-seo.index')"
+                        <Link v-if="can('backend.basic-seo.index')" :href="route('backend.basic-seo.index')"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-search w-4"></i>
                             <span>Basic SEO</span>
                         </Link>
-                        <Link :href="route('backend.sitemap.index')"
+                        <Link v-if="can('backend.sitemap.index')" :href="route('backend.sitemap.index')"
                             :aria-current="route().current('backend.sitemap.*') ? 'page' : undefined"
                             :class="{ 'bg-blue-600 text-white': route().current('backend.sitemap.*') }"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-sitemap w-4"></i>
                             <span>Sitemap</span>
                         </Link>
-                        <Link :href="route('backend.url-redirects.index')"
+                        <Link v-if="can('backend.url-redirects.index')" :href="route('backend.url-redirects.index')"
                             :aria-current="route().current('backend.url-redirects.*') ? 'page' : undefined"
                             :class="{ 'bg-blue-600 text-white': route().current('backend.url-redirects.*') }"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
@@ -250,7 +246,7 @@ const markAllAsRead = () => {
                 </div>
                 
                 <hr class="border-gray-700 my-4" />
-                <Link :href="route('backend.profile.edit')"
+                <Link v-if="can('backend.profile.edit')" :href="route('backend.profile.edit')"
                     class="sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors">
                     <i class="fas fa-sign-out-alt w-5"></i>
                     <span>Settings</span>
@@ -276,7 +272,7 @@ const markAllAsRead = () => {
                     </div>
                     <div class="flex items-center space-x-6">
 
-                        <div class="relative" ref="notificationRef">
+                        <div v-if="can('backend.notifications.index')" class="relative" ref="notificationRef">
                             <button type="button" class="text-gray-400 hover:text-gray-600 transition-colors relative"
                                 :class="{ 'text-blue-600': showNotifications }" @click.stop="toggleNotifications"
                                 aria-haspopup="true" :aria-expanded="showNotifications">
@@ -298,7 +294,7 @@ const markAllAsRead = () => {
                                                 ({{ unreadCount }} new)
                                             </span>
                                         </h3>
-                                        <button v-if="unreadCount > 0" type="button"
+                                        <button v-if="unreadCount > 0 && can('backend.notifications.read-all')" type="button"
                                             class="text-xs text-blue-600 hover:text-blue-800 font-medium"
                                             @click="markAllAsRead">
                                             Mark all read
@@ -332,7 +328,7 @@ const markAllAsRead = () => {
                                     </div>
 
                                     <div class="px-4 py-2 border-t border-gray-100 text-center">
-                                        <Link :href="route('backend.notifications.index')" @click="closeNotifications" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
+                                        <Link v-if="can('backend.notifications.index')" :href="route('backend.notifications.index')" @click="closeNotifications" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
                                             View all notifications
                                         </Link>
                                     </div>

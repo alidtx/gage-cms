@@ -28,7 +28,7 @@ class NewsTest extends TestCase
 
     public function test_news_can_be_created_edited_and_deleted(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->cmsManager()->create();
         $data = $this->articleData(['author_id' => $user->id, 'meta_title' => 'SEO title',
             'meta_description' => 'SEO summary', 'canonical_url' => 'https://example.com/news/company']);
         $this->actingAs($user)->post('/backend/news', $data)->assertSessionHasNoErrors()->assertRedirect('/backend/news');
@@ -46,7 +46,7 @@ class NewsTest extends TestCase
 
     public function test_news_list_supports_search_filters_and_pagination(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->cmsManager()->create();
         $category = NewsCategory::factory()->create();
         News::factory()->count(12)->create(['title' => 'Market update', 'news_category_id' => $category->id,
             'author_id' => $user->id, 'status' => 'published', 'is_featured' => true]);
@@ -65,7 +65,7 @@ class NewsTest extends TestCase
     public function test_invalid_news_is_rejected_without_saving(): void
     {
         $existing = News::factory()->create(['slug' => 'duplicate']);
-        $this->actingAs(User::factory()->create())->post('/backend/news', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/news', [
             'title' => '', 'slug' => $existing->slug, 'news_category_id' => 9999, 'author_id' => 9999,
             'content' => '', 'status' => 'invalid', 'is_featured' => 'invalid',
             'published_at' => 'invalid', 'canonical_url' => 'javascript:alert(1)',
@@ -81,7 +81,7 @@ class NewsTest extends TestCase
     {
         Storage::fake();
         $data = $this->articleData();
-        $this->actingAs(User::factory()->create())->post('/backend/news', array_replace($data, [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/news', array_replace($data, [
             'featured_image' => UploadedFile::fake()->image('featured.jpg'),
             'og_image' => UploadedFile::fake()->image('social.png'),
         ]))->assertSessionHasNoErrors();
@@ -119,7 +119,7 @@ class NewsTest extends TestCase
     public function test_editor_image_upload_returns_a_persistent_image_url(): void
     {
         Storage::fake('public');
-        $response = $this->actingAs(User::factory()->create())
+        $response = $this->actingAs(User::factory()->cmsManager()->create())
             ->postJson('/backend/news/editor-images', ['image' => UploadedFile::fake()->image('photo.png')])
             ->assertCreated();
 
@@ -135,7 +135,7 @@ class NewsTest extends TestCase
     {
         Storage::fake('public');
         $this->postJson('/backend/news/editor-images')->assertUnauthorized();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->postJson('/backend/news/editor-images')->assertUnprocessable()->assertJsonValidationErrors('image');
         foreach ([
             UploadedFile::fake()->create('document.pdf', 10, 'application/pdf'),

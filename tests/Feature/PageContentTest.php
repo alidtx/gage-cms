@@ -19,7 +19,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $sections = [
             ['type' => 'text_image', 'title' => 'Overview', 'image_alt' => 'Our officers'],
@@ -55,7 +55,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put', 'content' => json_encode(['sections' => []])];
         $this->post('/backend/pages/'.$page->id, [...$data, 'section_images' => [
             ['image' => UploadedFile::fake()->create('bad.svg', 1, 'image/svg+xml'),
@@ -71,7 +71,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $team = [['name' => 'Ahmed', 'image' => 'https://example.com/old.jpg']];
         $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['team' => $team]), 'team_photos' => [UploadedFile::fake()->image('photo.jpg')]])->assertSessionHasNoErrors();
@@ -93,7 +93,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $team = [['name' => 'Ahmed', 'logo' => 'https://example.com/old.jpg']];
         $this->post('/backend/pages/'.$page->id, [...$data, 'content' => json_encode(['partners' => $team]), 'partner_logos' => [UploadedFile::fake()->image('photo.jpg')]])->assertSessionHasNoErrors();
@@ -115,7 +115,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create(['page' => 'home']);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $this->post('/backend/pages/'.$page->id, [...$data, 'hero_video' => UploadedFile::fake()->create('hero.mp4', 100, 'video/mp4')])->assertSessionHasNoErrors();
         $url = $page->fresh()->content['hero']['video_url'];
@@ -136,7 +136,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake('public');
         $page = PageContent::factory()->create(['page' => 'home']);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         foreach ([UploadedFile::fake()->create('bad.txt', 10, 'text/plain'), UploadedFile::fake()->create('large.mp4', 20481, 'video/mp4')] as $file) {
             $this->post('/backend/pages/'.$page->id, ['_method' => 'put', 'name' => $page->name, 'slug' => $page->page, 'hero_video' => $file])->assertSessionHasErrors('hero_video');
         }
@@ -146,7 +146,7 @@ class PageContentTest extends TestCase
     public function test_custom_section_and_item_fields_persist_and_can_be_removed(): void
     {
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $sections = [['key' => 'services', 'title' => 'Services', 'button_label' => 'Learn more', 'columns' => 3,
             'items' => [['title' => 'Support', 'price' => 25, 'available' => true, 'note' => 'Any time']]]];
         $data = ['name' => $page->name, 'slug' => $page->page];
@@ -160,7 +160,7 @@ class PageContentTest extends TestCase
     public function test_single_map_location_can_be_updated_and_invalid_maps_are_rejected(): void
     {
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page];
         $map = ['name' => 'Headquarters', 'address' => 'Male, Maldives', 'embed_url' => 'https://www.google.com/maps/embed?pb=test', 'directions_url' => 'https://maps.google.com/?q=Male'];
         foreach (['Headquarters', 'Updated Office'] as $name) {
@@ -177,7 +177,7 @@ class PageContentTest extends TestCase
     public function test_faqs_can_be_saved_reordered_removed_and_validated(): void
     {
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page];
         $faqs = [['question' => 'How does it work?', 'answer' => 'Contact our team.'], ['question' => 'Where?', 'answer' => 'Maldives.']];
         foreach ([$faqs, array_reverse($faqs), [$faqs[0]], []] as $items) {
@@ -191,7 +191,7 @@ class PageContentTest extends TestCase
 
     public function test_create_and_edit_page_without_category_and_preserve_content(): void
     {
-        $this->actingAs(User::factory()->create())->post('/backend/pages', ['name' => 'About Us'])
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/pages', ['name' => 'About Us'])
             ->assertSessionHasNoErrors();
         $page = PageContent::firstOrFail();
         $this->assertSame('about_us', $page->page);
@@ -218,7 +218,7 @@ class PageContentTest extends TestCase
     public function test_underscore_slugs_can_be_updated_and_duplicates_are_rejected(): void
     {
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $this->put('/backend/pages/'.$page->id, ['name' => 'Our Company', 'slug' => 'our_company'])->assertSessionHasNoErrors();
         $this->assertSame('our_company', $page->fresh()->page);
         $this->post('/backend/pages', ['name' => 'Our Company'])->assertSessionHasErrors('slug');
@@ -231,7 +231,7 @@ class PageContentTest extends TestCase
         PageContent::factory()->count(12)->create(['name' => 'Company page', 'sort_order' => 1]);
         PageContent::factory()->create(['is_active' => false, 'is_featured' => true, 'sort_order' => 2]);
         PageContent::factory()->create()->delete();
-        $this->actingAs(User::factory()->create())->withoutVite()->get('/backend/pages')->assertInertia(fn (Assert $view) => $view
+        $this->actingAs(User::factory()->cmsManager()->create())->withoutVite()->get('/backend/pages')->assertInertia(fn (Assert $view) => $view
             ->component('Backend/PageContent/Index')->has('pages.data', 12)->where('pages.total', 14)
             ->where('stats.total', 14)->where('stats.active', 13)->where('stats.inactive', 1)->where('stats.featured', 1)->missing('categories'));
         $this->get('/backend/pages?page=2')->assertInertia(fn (Assert $view) => $view->has('pages.data', 2));
@@ -245,7 +245,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake();
         $page = PageContent::factory()->create(['page' => 'gage-security-detail', 'is_active' => true]);
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $url = '/backend/pages/'.$page->id;
         $this->post($url, [...$data, 'image' => UploadedFile::fake()->image('hero.png')])->assertSessionHasNoErrors();
@@ -268,7 +268,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake();
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['name' => $page->name, 'slug' => $page->page, '_method' => 'put'];
         $this->get('/backend/pages/'.$page->id.'/image')->assertNotFound();
         $this->post('/backend/pages/'.$page->id, [...$data, 'image' => UploadedFile::fake()->image('hero.png')])->assertSessionHasNoErrors();
@@ -292,7 +292,7 @@ class PageContentTest extends TestCase
     {
         Storage::fake();
         $page = PageContent::factory()->create();
-        $this->actingAs(User::factory()->create())->post('/backend/pages', [
+        $this->actingAs(User::factory()->cmsManager()->create())->post('/backend/pages', [
             'name' => '', 'slug' => $page->page, 'content' => '{broken', 'meta' => 'bad',
             'is_active' => 'bad', 'sort_order' => -1,
             'image' => UploadedFile::fake()->create('bad.svg', 10, 'image/svg+xml'),
@@ -315,6 +315,6 @@ class PageContentTest extends TestCase
         $this->patch('/backend/pages/'.$page->id.'/active')->assertRedirect('/login');
         $this->delete('/backend/pages/'.$page->id)->assertRedirect('/login');
         $this->assertNotSoftDeleted($page);
-        $this->actingAs(User::factory()->create())->get('/backend/pages/99999/edit')->assertNotFound();
+        $this->actingAs(User::factory()->cmsManager()->create())->get('/backend/pages/99999/edit')->assertNotFound();
     }
 }

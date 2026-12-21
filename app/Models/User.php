@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enum\PermissionEnum;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -15,7 +15,38 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, \Spatie\Permission\Traits\HasRoles;
+
+    /** @return list<string> */
+    public function cmsRoutes(): array
+    {
+        $manager = $this->can('manage-users');
+        $routes = $manager ? ['backend.permissions.index', 'backend.permissions.roles.sync', 'backend.permissions.users.sync'] : [];
+        $permissions = $manager ? [] : $this->getPermissionsViaRoles()->where('guard_name', 'web')->pluck('name')->all();
+
+        foreach (PermissionEnum::cases() as $permission) {
+            if ($manager || in_array($permission->value, $permissions, true)) {
+                array_push($routes, ...$permission->routes());
+            }
+        }
+
+        return $routes;
+    }
+
+    public function cmsLandingRoute(): string
+    {
+        $routes = $this->cmsRoutes();
+        if (in_array('dashboard', $routes, true)) {
+            return 'dashboard';
+        }
+        foreach ($routes as $route) {
+            if (str_ends_with($route, '.index') || $route === 'backend.profile.edit') {
+                return $route;
+            }
+        }
+
+        return 'no-access';
+    }
 
     /**
      * Get the attributes that should be cast.

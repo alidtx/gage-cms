@@ -20,7 +20,7 @@ class EnquiryNotificationTest extends TestCase
 
     public function test_contact_submission_stores_admin_alert_and_queues_email_to_current_login_address(): void
     {
-        $admin = User::factory()->create(['email' => 'admin@example.com']);
+        $admin = User::factory()->cmsManager()->create(['email' => 'admin@example.com']);
         $other = User::factory()->create();
         config(['enquiries.admin_user_id' => $admin->id, 'enquiries.admin_email' => null, 'mail.default' => 'array']);
 
@@ -56,7 +56,7 @@ class EnquiryNotificationTest extends TestCase
 
     public function test_training_booking_alert_opens_the_requested_enquiry_and_invalid_forms_do_not_notify(): void
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->cmsManager()->create();
         config(['enquiries.admin_user_id' => $admin->id]);
         $group = ProgrammeGroup::create(['name' => 'Core', 'slug' => 'core']);
         $division = $group->divisions()->create(['name' => 'Safety', 'slug' => 'safety', 'number' => 1, 'is_published' => true]);
@@ -83,7 +83,7 @@ class EnquiryNotificationTest extends TestCase
     public function test_notification_access_and_mark_all_read_are_scoped_to_the_current_user(): void
     {
         $owner = User::factory()->create();
-        $other = User::factory()->create();
+        $other = User::factory()->cmsManager()->create();
         $owner->notifyNow(new NewEnquiry(ContactSubmission::factory()->create()), ['database']);
         $other->notifyNow(new NewEnquiry(ContactSubmission::factory()->create()), ['database']);
         $notification = $owner->notifications()->sole();
@@ -114,7 +114,7 @@ class EnquiryNotificationTest extends TestCase
     public function test_custom_mailable_escapes_submitted_content(): void
     {
         $submission = ContactSubmission::factory()->create(['subject' => '<script>alert(1)</script>']);
-        $admin = User::factory()->create();
+        $admin = User::factory()->cmsManager()->create();
         $mail = (new NewEnquiry($submission))->toMail($admin);
 
         $this->assertInstanceOf(AdminEnquiryMail::class, $mail);
