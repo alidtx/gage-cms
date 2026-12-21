@@ -11,7 +11,7 @@ const programMenu = [
 const seoPatterns = ['backend.sitemap.*', 'backend.basic-seo.*', 'backend.global-settings.*', 'backend.url-redirects.*'];
 const accessMenu = [
     { label: 'Create User', icon: 'fa-user-plus', route: 'backend.users.index', pattern: 'backend.users.*' },
-    { label: 'Create Role', icon: 'fa-user-shield', route: '', pattern: 'backend.roles.*' },
+    { label: 'Create Role', icon: 'fa-user-shield', route: 'backend.roles.index', pattern: 'backend.roles.*' },
     { label: 'Permission', icon: 'fa-key' },
 ];
 const openDropdown = ref(accessMenu.some(item => item.pattern && route().current(item.pattern)) ? 'access' : programMenu.some(item => route().current(item.pattern)) ? 'programs' : seoPatterns.some(pattern => route().current(pattern)) ? 'seo' : route().current('backend.pages.*') ? 'content' : null);
