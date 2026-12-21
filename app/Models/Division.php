@@ -16,6 +16,7 @@ class Division extends Model
     ];
 
     protected $casts = [
+        'images' => 'array',
         'number' => 'integer',
         'sort_order' => 'integer',
         'is_published' => 'boolean',

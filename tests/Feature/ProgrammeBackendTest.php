@@ -7,12 +7,37 @@ use App\Models\Program;
 use App\Models\ProgrammeGroup;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ProgrammeBackendTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_division_images_follow_saved_order_and_can_be_removed(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->create());
+        $group = ProgrammeGroup::create(['name' => 'Core', 'slug' => 'core']);
+        $data = ['programme_group_id' => $group->id, 'name' => 'Safety', 'number' => 1, 'sort_order' => 0, 'is_published' => true];
+        $this->post('/backend/divisions', [...$data, 'images' => [
+            ['file' => UploadedFile::fake()->image('a.jpg'), 'alt' => 'First'],
+            ['file' => UploadedFile::fake()->image('b.png'), 'alt' => 'Second'],
+        ]])->assertSessionHasNoErrors();
+        $division = Division::firstOrFail();
+        $images = $division->images;
+        $this->assertCount(2, $images);
+        $url = '/backend/divisions/'.$division->id;
+        $this->post($url, [...$data, '_method' => 'put', 'images' => array_reverse($images)])->assertSessionHasNoErrors();
+        $this->get('/training/divisions/safety')->assertOk()->assertSeeInOrder([$images[1]['url'], $images[0]['url']], false);
+        $this->put($url, [...$data, 'images' => [['url' => '/storage/divisions/foreign.jpg']]])->assertSessionHasErrors('images.0.url');
+        $this->put($url, [...$data, 'images' => [['file' => UploadedFile::fake()->create('bad.mp4', 10, 'video/mp4')]]])->assertSessionHasErrors('images.0.file');
+        $this->put($url, [...$data, 'images' => []])->assertSessionHasNoErrors();
+        $this->get('/training/divisions/safety')->assertSee('division-page-0.jpg');
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
 
     public function test_admin_can_manage_catalogue_and_objectives(): void
     {
@@ -68,7 +93,7 @@ class ProgrammeBackendTest extends TestCase
             $this->delete('/backend/'.$path.'/1')->assertRedirect('/login');
         }
         foreach (['programs', 'divisions', 'programme-groups'] as $path) {
-            $this->post('/backend/'.$path,[])->assertRedirect('/login');
+            $this->post('/backend/'.$path, [])->assertRedirect('/login');
         }
     }
 }
