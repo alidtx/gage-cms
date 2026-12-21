@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -61,9 +63,38 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
+    private function userWithDeletionPermission(): User
+    {
+        $role = Role::create(['name' => 'Member', 'guard_name' => 'web']);
+        $role->givePermissionTo(Permission::findOrCreate('profile.view', 'web'));
+        $role->givePermissionTo(Permission::findOrCreate('profile.delete', 'web'));
+
+        return User::factory()->create()->assignRole($role);
+    }
+
+    public function test_primary_administrator_cannot_delete_their_account_even_with_permission(): void
+    {
+        $user = $this->userWithDeletionPermission();
+        config(['access.user_manager_id' => $user->id]);
+        $this->actingAs($user)->delete(route('backend.profile.destroy'), ['password' => 'password'])
+            ->assertForbidden()->assertSeeText('The primary administrator cannot delete their own account.');
+        $this->assertAuthenticatedAs($user);
+        $this->assertModelExists($user);
+    }
+
+    public function test_profile_view_permission_alone_does_not_allow_deletion(): void
+    {
+        $user = $this->userWithDeletionPermission();
+        $user->roles()->firstOrFail()->revokePermissionTo('profile.delete');
+        $this->actingAs($user->fresh())->delete(route('backend.profile.destroy'), ['password' => 'password'])
+            ->assertForbidden();
+        $this->assertAuthenticatedAs($user);
+        $this->assertModelExists($user);
+    }
+
     public function test_user_can_delete_their_account(): void
     {
-        $user = User::factory()->cmsManager()->create();
+        $user = $this->userWithDeletionPermission();
 
         $response = $this
             ->actingAs($user)
@@ -81,7 +112,7 @@ class ProfileTest extends TestCase
 
     public function test_correct_password_must_be_provided_to_delete_account(): void
     {
-        $user = User::factory()->cmsManager()->create();
+        $user = $this->userWithDeletionPermission();
 
         $response = $this
             ->actingAs($user)

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
@@ -45,6 +46,9 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        abort_if($request->user()->id === (int) config('access.user_manager_id'), 403,
+            'The primary administrator cannot delete their own account.');
+
         $request->validate([
             'password' => ['required', 'current_password'],
         ]);
