@@ -64,7 +64,9 @@ class BackendPermissionTest extends TestCase
         $this->withoutVite()->actingAs($user)->get('/dashboard')->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('auth.cmsRoutes', ['dashboard'])->where('notificationFeed', null)->where('recentMessages', null));
         $this->post(route('backend.news.store'), [])->assertForbidden();
-        $this->get(route('backend.users.index'))->assertForbidden();
+        $this->get(route('backend.users.index'))->assertForbidden()
+            ->assertSeeText('You don’t have sufficient permissions')
+            ->assertSeeText('Please contact your administrator to request access.');
         $user->syncRoles([]);
         $this->actingAs($user->fresh())->get('/dashboard')->assertForbidden();
         $this->get(route('no-access'))->assertOk();
