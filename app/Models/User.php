@@ -33,14 +33,15 @@ class User extends Authenticatable
     {
         $routes = [];
         $permissions = $this->cmsPermissions();
-        if (! in_array(PermissionEnum::PermissionsView->value, $permissions, true)) {
-            $permissions = array_diff($permissions, [PermissionEnum::PermissionsAssign->value, PermissionEnum::PermissionsAssignRoles->value]);
-        }
-
         foreach (PermissionEnum::cases() as $permission) {
             if (in_array($permission->value, $permissions, true)) {
                 array_push($routes, ...$permission->routes());
             }
+        }
+
+        if ($this->id === (int) config('access.user_manager_id')) {
+            $routes[] = 'backend.permissions.roles.sync';
+            $routes[] = 'backend.permissions.users.sync';
         }
 
         return $routes;
