@@ -100,4 +100,24 @@ class BackendPermissionTest extends TestCase
             }
         }
     }
+
+    public function test_legacy_assignment_permissions_only_allow_viewing_with_view_permission(): void
+    {
+        User::factory()->cmsManager()->create();
+        $delegate = User::factory()->create();
+        $target = User::factory()->create();
+        $role = Role::create(['name' => 'Staff']);
+        foreach (['permissions.view', 'permissions.assign', 'permissions.assign_roles'] as $name) {
+            $role->givePermissionTo(Permission::findOrCreate($name, 'web'));
+        }
+        $delegate->assignRole($role);
+        $this->withoutVite()->actingAs($delegate)->get(route('backend.permissions.index'))
+            ->assertInertia(fn (Assert $page) => $page->where('assignRoles', false)
+                ->where('assignPermissions', false)->has('users', 0)
+                ->where('permissions', fn ($items): bool => collect($items)->pluck('value')
+                    ->filter(fn (string $name): bool => str_starts_with($name, 'permissions.'))
+                    ->values()->all() === ['permissions.view']));
+        $this->put(route('backend.permissions.roles.sync', $role), ['permissions' => []])->assertForbidden();
+        $this->put(route('backend.permissions.users.sync', $target), ['roles' => [$role->id]])->assertForbidden();
+    }
 }

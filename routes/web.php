@@ -79,7 +79,7 @@ Route::middleware(['auth', CheckCmsAccess::class])
     ->group(function () {
 
         Route::controller(PermissionController::class)
-            ->middleware('can:manage-users')->prefix('permissions')->name('permissions.')->group(function () {
+            ->prefix('permissions')->name('permissions.')->group(function () {
                 Route::get('/', 'index')->name('index');
                 Route::put('/roles/{role}', 'permissions')->name('roles.sync');
                 Route::put('/users/{user}', 'roles')->name('users.sync');

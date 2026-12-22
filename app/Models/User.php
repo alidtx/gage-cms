@@ -18,16 +18,30 @@ class User extends Authenticatable
     use HasFactory, Notifiable, \Spatie\Permission\Traits\HasRoles;
 
     /** @return list<string> */
+    public function cmsPermissions(): array
+    {
+        if ($this->id === (int) config('access.user_manager_id')) {
+            return PermissionEnum::values();
+        }
+
+        return $this->getPermissionsViaRoles()->where('guard_name', 'web')->pluck('name')
+            ->intersect(PermissionEnum::values())->unique()->values()->all();
+    }
+
+    /** @return list<string> */
     public function cmsRoutes(): array
     {
-        $manager = $this->can('manage-users');
-        $routes = $manager ? ['backend.permissions.index', 'backend.permissions.roles.sync', 'backend.permissions.users.sync'] : [];
-        $permissions = $manager ? [] : $this->getPermissionsViaRoles()->where('guard_name', 'web')->pluck('name')->all();
-
+        $routes = [];
+        $permissions = $this->cmsPermissions();
         foreach (PermissionEnum::cases() as $permission) {
-            if ($manager || in_array($permission->value, $permissions, true)) {
+            if (in_array($permission->value, $permissions, true)) {
                 array_push($routes, ...$permission->routes());
             }
+        }
+
+        if ($this->id === (int) config('access.user_manager_id')) {
+            $routes[] = 'backend.permissions.roles.sync';
+            $routes[] = 'backend.permissions.users.sync';
         }
 
         return $routes;

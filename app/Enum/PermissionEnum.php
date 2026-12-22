@@ -12,6 +12,9 @@ enum PermissionEnum: string
     #[Description('View dashboard')]
     case DashboardView = 'dashboard.view';
 
+    #[Description('View permissions')]
+    case PermissionsView = 'permissions.view';
+
     #[Description('View users')]
     case UsersView = 'users.view';
     #[Description('Create users')]
@@ -198,6 +201,7 @@ enum PermissionEnum: string
     {
         return match ($this) {
             self::DashboardView => ['dashboard'],
+            self::PermissionsView => ['backend.permissions.index'],
             self::UsersView => ['backend.users.index'],
             self::UsersCreate => ['backend.users.store'],
             self::UsersUpdate => ['backend.users.update'],
