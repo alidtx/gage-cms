@@ -100,4 +100,42 @@ class BackendPermissionTest extends TestCase
             }
         }
     }
+
+    public function test_delegated_permissions_are_independent_and_bounded(): void
+    {
+        $manager = User::factory()->cmsManager()->create();
+        $delegate = User::factory()->create();
+        $target = User::factory()->create();
+        $staff = Role::create(['name' => 'Staff']);
+        $writer = Role::create(['name' => 'Writer']);
+        $powerful = Role::create(['name' => 'Powerful']);
+        $powerful->givePermissionTo(Permission::findOrCreate('users.delete', 'web'));
+        $delegate->assignRole($staff);
+        $edit = route('backend.permissions.roles.sync', $writer);
+        $assign = route('backend.permissions.users.sync', $target);
+        $payload = ['permissions' => ['news.view']];
+        $roles = ['roles' => [$writer->id]];
+        $this->withoutVite();
+        foreach (['permissions.view', 'permissions.assign', 'permissions.assign_roles', 'news.view'] as $name) {
+            Permission::findOrCreate($name, 'web');
+        }
+        $staff->syncPermissions(['permissions.view', 'news.view']);
+        $this->actingAs($delegate->fresh())->get(route('backend.permissions.index'))->assertInertia(fn (Assert $page) => $page->where('assignRoles', false)->where('assignPermissions', false)->has('users', 0));
+        $this->put($edit, $payload)->assertForbidden();
+        $this->put($assign, $roles)->assertForbidden();
+        $staff->givePermissionTo('permissions.assign');
+        $this->actingAs($delegate->fresh())->put($edit, $payload)->assertRedirect();
+        $this->assertTrue($writer->fresh()->hasPermissionTo('news.view'));
+        $this->put($edit, ['permissions' => ['users.delete']])->assertForbidden();
+        $this->put(route('backend.permissions.roles.sync', $staff), $payload)->assertForbidden();
+        $this->put($assign, $roles)->assertForbidden();
+        $staff->syncPermissions(['permissions.view', 'permissions.assign_roles', 'news.view']);
+        $this->actingAs($delegate->fresh())->put($assign, $roles)->assertRedirect();
+        $this->assertTrue($target->fresh()->hasRole($writer));
+        $this->put($edit, $payload)->assertForbidden();
+        $this->put($assign, ['roles' => [$powerful->id]])->assertForbidden();
+        foreach ([$delegate, $manager] as $protected) {
+            $this->put(route('backend.permissions.users.sync', $protected), $roles)->assertForbidden();
+        }
+    }
 }
