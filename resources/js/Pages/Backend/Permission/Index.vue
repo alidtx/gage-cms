@@ -49,8 +49,8 @@ function toggleRow(items, checked) {
 }
 
 function assignment(records, field, endpoint, message) {
-    const selected = ref(props[records][0]?.id);
-    const form = useForm({ [field]: [...(props[records][0]?.[field] ?? [])] });
+    const selected = ref('');
+    const form = useForm({ [field]: [] });
     function discard() {
         const record = props[records].find(item => item.id === selected.value);
         form[field] = [...(record?.[field] ?? [])];
@@ -62,7 +62,7 @@ function assignment(records, field, endpoint, message) {
             event.target.value = selected.value;
             return;
         }
-        selected.value = Number(event.target.value);
+        selected.value = event.target.value === '' ? '' : Number(event.target.value);
         discard();
     }
     function save() {
@@ -94,53 +94,56 @@ const editable = computed(() => props.assignPermissions && props.roles.find(item
                 <fieldset v-else :disabled="role.form.processing" class="space-y-4">
                     <label class="block max-w-sm text-sm font-medium">Role
                         <select :value="role.selected.value" @change="role.choose">
+                            <option value="">Select a role</option>
                             <option v-for="item in roles" :key="item.id" :value="item.id">{{ item.name }}</option>
                         </select>
                     </label>
-                    <p v-if="!editable" class="text-sm text-gray-500">You have read-only access to this role.</p>
-                    <p v-else class="text-sm text-gray-500">Include View permissions to let this role open the Permissions panel.</p>
-                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-50 p-4 text-sm">
-                        <input v-model="search" type="search" aria-label="Search permissions" placeholder="Find a module or action…" class="w-full rounded-lg border-gray-200 sm:w-80" />
-                        <label><input type="checkbox" v-model="technical" /> Show technical names</label>
-                    </div>
-                    <div class="max-h-[60vh] divide-y divide-gray-200 overflow-y-auto rounded-xl border border-gray-200">
-                        <p v-if="!groups.length" class="p-4 text-sm text-gray-500">No matching permissions.</p>
-                        <details v-for="group in groups" :key="group.title" :open="!!search.trim()" class="group">
-                            <summary class="flex cursor-pointer items-center gap-3 bg-gray-50 px-5 py-4 text-sm font-semibold hover:bg-gray-100">
-                                {{ group.title }}
-                                <span class="ml-auto text-xs font-normal text-gray-500">{{ group.count }} / {{ group.total }} selected</span>
-                                <i aria-hidden="true" class="fas fa-chevron-down text-xs text-gray-500 group-open:rotate-180"></i>
-                            </summary>
-                            <div class="divide-y divide-gray-100 px-5">
-                                <section v-for="row in group.rows" :key="row.label" class="py-5">
-                                    <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                                        <h3 class="font-medium">{{ row.label }}
-                                            <span class="ml-2 text-xs text-gray-500">{{ row.count }} / {{ row.items.length }}</span>
-                                        </h3>
-                                        <label v-if="editable && row.available.length" class="flex cursor-pointer items-center gap-2 text-gray-600">
-                                            <input type="checkbox" :checked="row.count === row.available.length"
-                                                :indeterminate="row.count > 0 && row.count < row.available.length"
-                                                :aria-label="'Select all visible permissions for ' + row.label"
-                                                @change="toggleRow(row.available, $event.target.checked)" />
-                                            {{ search.trim() ? 'Select all shown' : 'Select All' }}
-                                        </label>
-                                    </div>
-                                    <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                                        <label v-for="item in row.items" :key="item.value" class="flex min-w-0 cursor-pointer items-start gap-3 text-sm">
-                                            <input type="checkbox" class="mt-0.5" :disabled="!editable || !grantable.includes(item.value)" v-model="role.form.permissions" :value="item.value" />
-                                            <span class="min-w-0">{{ item.description }}<code v-if="technical" class="block break-all text-xs text-gray-500">{{ item.value }}</code></span>
-                                        </label>
-                                    </div>
-                                </section>
-                            </div>
-                        </details>
-                    </div>
-                    <p role="alert" class="text-red-600">{{ Object.values(role.form.errors)[0] }}</p>
-                    <footer v-if="editable">
-                        <span class="mr-auto text-gray-500">{{ role.form.isDirty ? 'Unsaved changes' : 'No unsaved changes' }}</span>
-                        <button type="button" :disabled="!role.form.isDirty" @click="role.discard">Discard changes</button>
-                        <button type="submit" :disabled="!role.form.isDirty">Save permissions</button>
-                    </footer>
+                    <template v-if="role.selected.value">
+                        <p v-if="!editable" class="text-sm text-gray-500">You have read-only access to this role.</p>
+                        <p v-else class="text-sm text-gray-500">Include View permissions to let this role open the Permissions panel.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-50 p-4 text-sm">
+                            <input v-model="search" type="search" aria-label="Search permissions" placeholder="Find a module or action…" class="w-full rounded-lg border-gray-200 sm:w-80" />
+                            <label><input type="checkbox" v-model="technical" /> Show technical names</label>
+                        </div>
+                        <div class="max-h-[60vh] divide-y divide-gray-200 overflow-y-auto rounded-xl border border-gray-200">
+                            <p v-if="!groups.length" class="p-4 text-sm text-gray-500">No matching permissions.</p>
+                            <details v-for="group in groups" :key="group.title" :open="!!search.trim()" class="group">
+                                <summary class="flex cursor-pointer items-center gap-3 bg-gray-50 px-5 py-4 text-sm font-semibold hover:bg-gray-100">
+                                    {{ group.title }}
+                                    <span class="ml-auto text-xs font-normal text-gray-500">{{ group.count }} / {{ group.total }} selected</span>
+                                    <i aria-hidden="true" class="fas fa-chevron-down text-xs text-gray-500 group-open:rotate-180"></i>
+                                </summary>
+                                <div class="divide-y divide-gray-100 px-5">
+                                    <section v-for="row in group.rows" :key="row.label" class="py-5">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                                            <h3 class="font-medium">{{ row.label }}
+                                                <span class="ml-2 text-xs text-gray-500">{{ row.count }} / {{ row.items.length }}</span>
+                                            </h3>
+                                            <label v-if="editable && row.available.length" class="flex cursor-pointer items-center gap-2 text-gray-600">
+                                                <input type="checkbox" :checked="row.count === row.available.length"
+                                                    :indeterminate="row.count > 0 && row.count < row.available.length"
+                                                    :aria-label="'Select all visible permissions for ' + row.label"
+                                                    @change="toggleRow(row.available, $event.target.checked)" />
+                                                {{ search.trim() ? 'Select all shown' : 'Select All' }}
+                                            </label>
+                                        </div>
+                                        <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                                            <label v-for="item in row.items" :key="item.value" class="flex min-w-0 cursor-pointer items-start gap-3 text-sm">
+                                                <input type="checkbox" class="mt-0.5" :disabled="!editable || !grantable.includes(item.value)" v-model="role.form.permissions" :value="item.value" />
+                                                <span class="min-w-0">{{ item.description }}<code v-if="technical" class="block break-all text-xs text-gray-500">{{ item.value }}</code></span>
+                                            </label>
+                                        </div>
+                                    </section>
+                                </div>
+                            </details>
+                        </div>
+                        <p role="alert" class="text-red-600">{{ Object.values(role.form.errors)[0] }}</p>
+                        <footer v-if="editable">
+                            <span class="mr-auto text-gray-500">{{ role.form.isDirty ? 'Unsaved changes' : 'No unsaved changes' }}</span>
+                            <button type="button" :disabled="!role.form.isDirty" @click="role.discard">Discard changes</button>
+                            <button type="submit" :disabled="!role.form.isDirty">Save permissions</button>
+                        </footer>
+                    </template>
                 </fieldset>
             </form>
             <form v-if="assignRoles" class="rounded-2xl bg-white p-6 shadow-sm" @submit.prevent="user.save">
@@ -150,18 +153,21 @@ const editable = computed(() => props.assignPermissions && props.roles.find(item
                 <fieldset v-else :disabled="user.form.processing" class="space-y-4">
                     <label class="block text-sm font-medium">User
                         <select :value="user.selected.value" @change="user.choose">
+                            <option value="">Select a user</option>
                             <option v-for="item in users" :key="item.id" :value="item.id">{{ item.name }} — {{ item.email }}</option>
                         </select>
                     </label>
-                    <label v-for="item in roles.filter(item => item.grantable)" :key="item.id" class="flex items-center gap-3 rounded-xl border border-gray-200 p-4 text-sm">
-                        <input type="checkbox" v-model="user.form.roles" :value="item.id" /> {{ item.name }}
-                    </label>
-                    <p role="alert" class="text-red-600">{{ Object.values(user.form.errors)[0] }}</p>
-                    <footer>
-                        <span class="mr-auto text-gray-500">Uncheck all roles to remove inherited permissions.</span>
-                        <button type="button" :disabled="!user.form.isDirty" @click="user.discard">Discard changes</button>
-                        <button type="submit" :disabled="!user.form.isDirty">Save user roles</button>
-                    </footer>
+                    <template v-if="user.selected.value">
+                        <label v-for="item in roles.filter(item => item.grantable)" :key="item.id" class="flex items-center gap-3 rounded-xl border border-gray-200 p-4 text-sm">
+                            <input type="checkbox" v-model="user.form.roles" :value="item.id" /> {{ item.name }}
+                        </label>
+                        <p role="alert" class="text-red-600">{{ Object.values(user.form.errors)[0] }}</p>
+                        <footer>
+                            <span class="mr-auto text-gray-500">Uncheck all roles to remove inherited permissions.</span>
+                            <button type="button" :disabled="!user.form.isDirty" @click="user.discard">Discard changes</button>
+                            <button type="submit" :disabled="!user.form.isDirty">Save user roles</button>
+                        </footer>
+                    </template>
                 </fieldset>
             </form>
         </main>
