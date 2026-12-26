@@ -116,17 +116,14 @@
             </div>
         </div>
         <div class="mt-24">
-            <p class="text-xs font-bold tracking-wider text-[#9aa0a7]">SOLUTIONS WE DELIVER FOR</p>
-            <div class="mt-5 flex flex-wrap gap-3"><a href="./Sector-Solution-Resorts-and-Hotels.html"
-                    class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">Resorts & Hotels</a><a
-                    href="./index.html#solutions"
-                    class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">Banks & Diplomatic
-                    Missions</a><a href="./index.html#solutions"
-                    class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">Industrial, Fuel &
-                    Utilities</a><a href="./index.html#solutions"
-                    class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">Residential & Mixed-use</a><a
-                    href="./index.html#solutions"
-                    class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">Public Facilities</a></div>
+            <p class="text-xs font-bold tracking-wider text-[#9aa0a7]">INDUSTRIES WE SERVE</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+                @forelse($navigationSolutions as $industry)
+                    <a href="{{ $industry->detailPath() }}" class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">{{ $industry->title }}</a>
+                @empty
+                    <a href="{{ route('frontend.industries') }}">View industries</a>
+                @endforelse
+            </div>
         </div>
     </section>
     <section id="contact" class="container pb-[120px]">

@@ -33,8 +33,8 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['frontend.layouts.app', 'frontend.pages.*'], function (\Illuminate\View\View $view): void {
             $view->with('socialLinks', app(FrontendSocialLinks::class)->all());
         });
-        View::composer('frontend.layouts.app', function (\Illuminate\View\View $view): void {
-            $view->with('navigationSolutions', Solution::published()->ordered()->get(['id', 'title', 'slug']));
+        View::composer(['frontend.layouts.app', 'frontend.pages.gage-security'], function (\Illuminate\View\View $view): void {
+            $view->with('navigationSolutions', $view->getData()['navigationSolutions'] ?? Solution::published()->ordered()->get(['id', 'title', 'slug']));
             $view->with('seo', app(FrontendSeo::class)->resolve($view->getData()['pageSeo'] ?? []));
         });
     }

@@ -95,7 +95,7 @@ class SiteMapService
         }
 
         if ($type === 'Static Pages') {
-            $paths = [...$paths, '/solutions', ...Solution::published()->ordered()->get()->map(fn (Solution $solution) => $solution->detailPath())->all()];
+            $paths = [...$paths, route('frontend.industries', [], false), ...Solution::published()->ordered()->get()->map(fn (Solution $solution) => $solution->detailPath())->all()];
         }
 
         return array_values(array_unique($paths));

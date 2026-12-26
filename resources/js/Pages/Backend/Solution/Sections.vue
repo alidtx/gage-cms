@@ -11,7 +11,7 @@ function addItem(section) { section.items ??= []; section.items.push(section.key
 </script>
 <template>
 <div class="space-y-4">
-    <p class="text-sm text-gray-500">Edit this solution only. Hero, Partners, FAQ and Maps have their own tabs. The contact call to action appears last.</p>
+    <p class="text-sm text-gray-500">Edit this industry only. Hero, Partners, FAQ and Maps have their own tabs. The contact call to action appears last.</p>
     <div class="flex gap-3"><select v-model="selected" aria-label="Section to add" class="rounded-xl border-gray-200 text-sm"><option v-for="(label, key) in labels" :key="key" :value="key">{{ label }}</option></select><button type="button" @click="add" :disabled="sections.some(item => item.key === selected)" class="text-sm text-blue-600 disabled:opacity-40">Add section</button></div>
     <div v-for="(section, index) in sections" :key="section.key" class="rounded-xl border border-gray-200 p-4 space-y-3">
         <div class="flex justify-between gap-3"><h3 class="font-semibold">{{ labels[section.key] || section.key }}</h3><div class="flex gap-3"><button type="button" @click="move(index, -1)" :disabled="index === 0" aria-label="Move section up">↑</button><button type="button" @click="move(index, 1)" :disabled="index === sections.length - 1" aria-label="Move section down">↓</button><button type="button" @click="sections.splice(index, 1)" class="text-red-500 text-sm">Remove</button></div></div>

@@ -60,7 +60,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-[11px] tracking-[1.5px] text-[#9aa0a7]">SOLUTIONS</h3>
+                    <h3 class="text-[11px] tracking-[1.5px] text-[#9aa0a7]">INDUSTRIES</h3>
                     <ul class="mt-6 space-y-4 text-sm text-[#b9bec4]">
                         @foreach($navigationSolutions as $navigationSolution)
                             <li><a href="{{ $navigationSolution->detailPath() }}">{{ $navigationSolution->title }}</a></li>

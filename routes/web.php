@@ -59,11 +59,11 @@ Route::get('/service-icons/{service}', ServiceIconController::class)->name('fron
 Route::get('/entity-images/{entity}', EntityImageController::class)->name('frontend.entity-image');
 Route::get('/page-hero-images/{pageContent}', PageHeroImageController::class)->name('frontend.page-hero-image');
 Route::get('/seo-images/{media}', SeoImageController::class)->name('frontend.seo-image');
-Route::get('/solutions', [SolutionController::class, 'index'])->name('frontend.solutions');
-Route::get('/solutions/{slug}', [SolutionController::class, 'show'])->name('frontend.solutions.show');
+Route::get('/industry', [SolutionController::class, 'index'])->name('frontend.industries');
+Route::get('/industry/{slug}', [SolutionController::class, 'show'])->name('frontend.industries.show');
+Route::get('/solutions/{slug?}', [SolutionController::class, 'redirectLegacy'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified', CheckCmsAccess::class])->name('dashboard');
-
 Route::get('/contact/success', [ContactFormController::class, 'success'])->name('contact.success');
 Route::get('/contact', [ContactFormController::class, 'create'])->name('contact.create');
 Route::post('/contact', [ContactFormController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');

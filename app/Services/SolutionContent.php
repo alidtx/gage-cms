@@ -57,7 +57,7 @@ class SolutionContent
                     $folder = dirname(substr($path, strlen('pages/'.$source->id.'/')));
                     $target = 'pages/'.$page->id.'/'.$folder.'/'.Str::uuid().'.'.pathinfo($path, PATHINFO_EXTENSION);
                     if (! Storage::disk('public')->copy($path, $target)) {
-                        throw new RuntimeException('Unable to copy solution image.');
+                        throw new RuntimeException('Unable to copy industry image.');
                     }
                     $copies[] = ['public', $target];
                     $value = '/storage/'.$target;
@@ -66,7 +66,7 @@ class SolutionContent
                 if ($source?->media && Storage::exists($source->media->src)) {
                     $target = 'pages/'.$page->id.'/'.Str::uuid().'.'.$source->media->extension;
                     if (! Storage::copy($source->media->src, $target)) {
-                        throw new RuntimeException('Unable to copy solution hero image.');
+                        throw new RuntimeException('Unable to copy industry hero image.');
                     }
                     $copies[] = [null, $target];
                     $media = $source->media->replicate();

@@ -16,6 +16,12 @@ class SolutionTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_old_solution_links_redirect_permanently_to_industry_pages(): void
+    {
+        $this->get('/solutions')->assertMovedPermanently()->assertRedirect('/industry');
+        $this->get('/solutions/bank-security?source=email')->assertMovedPermanently()->assertRedirect('/industry/bank-security?source=email');
+    }
+
     public function test_admin_can_create_edit_publish_and_delete_a_solution(): void
     {
         Storage::fake('public');
@@ -31,13 +37,13 @@ class SolutionTest extends TestCase
         Storage::disk('public')->assertExists($solution->image_path);
         $this->get($solution->detailPath())->assertNotFound();
         $this->post(route('backend.solutions.page', $solution))->assertRedirect(route('backend.pages.edit', $solution->page_content_id));
-        $this->get(route('backend.pages.edit', $solution->page_content_id))->assertInertia(fn (Assert $page) => $page->where('pageContent.solution_title', $solution->title)->has('pageContent.solution_sections', 5));
+        $this->get(route('backend.pages.edit', $solution->page_content_id))->assertInertia(fn (Assert $page) => $page->where('pageContent.solution_title', $solution->title)->where('pageContent.solution_url', '/industry/banks-and-missions')->has('pageContent.solution_sections', 5));
         $oldImage = $solution->image_path;
         $this->put(route('backend.solutions.update', $solution), [...$data, 'slug' => 'bank-security', 'is_active' => true, 'remove_image' => true])->assertSessionHasNoErrors();
         $solution->refresh();
         Storage::disk('public')->assertMissing($oldImage);
         $this->get($solution->detailPath())->assertOk()->assertSee('Physical security and patrols');
-        $this->get('/solutions/banks-and-missions')->assertNotFound();
+        $this->get('/industry/banks-and-missions')->assertNotFound();
         $this->delete(route('backend.solutions.destroy', $solution))->assertRedirect(route('backend.solutions.index'));
         $this->assertSoftDeleted($solution);
         $this->get($solution->detailPath())->assertNotFound();
@@ -86,15 +92,17 @@ class SolutionTest extends TestCase
         $later = Solution::factory()->create(['title' => 'Later Solution', 'slug' => 'later', 'sort_order' => 9]);
         $first = Solution::factory()->create(['title' => 'First Solution', 'slug' => 'first', 'sort_order' => 1]);
         $draft = Solution::factory()->create(['title' => 'Private Draft', 'slug' => 'private', 'page_content_id' => PageContent::factory()->create(['is_active' => false])]);
-        $this->get('/solutions')->assertOk()->assertSeeInOrder(['First Solution', 'Later Solution'])->assertDontSee('Private Draft');
-        $this->get('/')->assertOk()->assertSee('/solutions/first', false)->assertDontSee('/solutions/private', false);
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/solutions/first', false)->assertDontSee('/solutions/private', false);
+        $this->get('/industry')->assertOk()->assertSee('Industries | GAGE')->assertSeeInOrder(['First Solution', 'Later Solution'])->assertDontSee('Private Draft');
+        $this->get('/industry/first')->assertOk()->assertSee('>Industries</a>', false);
+        $this->get('/gage-security')->assertOk()->assertSee('INDUSTRIES WE SERVE')->assertSee('/industry/first', false)->assertDontSee('Private Draft');
+        $this->get('/')->assertOk()->assertSee('/industry/first', false)->assertDontSee('/industry/private', false)->assertDontSee('/solutions', false);
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/industry</loc>', false)->assertSee('/industry/first', false)->assertDontSee('/industry/private', false)->assertDontSee('/solutions', false);
         $first->pageContent->update(['is_active' => false]);
         $this->get($first->detailPath())->assertNotFound();
-        $this->get('/sitemap.xml')->assertDontSee('/solutions/first', false);
+        $this->get('/sitemap.xml')->assertDontSee('/industry/first', false);
         $later->pageContent->delete();
         $this->get($later->detailPath())->assertNotFound();
-        $this->get('/solutions/unknown')->assertNotFound();
+        $this->get('/industry/unknown')->assertNotFound();
     }
 
     public function test_page_editor_changes_render_only_on_linked_solution_with_safe_links_and_seo(): void

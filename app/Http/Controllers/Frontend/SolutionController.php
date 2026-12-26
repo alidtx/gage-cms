@@ -8,14 +8,24 @@ use App\Models\Solution;
 use App\Services\FrontendHero;
 use App\Services\FrontendSeo;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class SolutionController extends Controller
 {
+    public function redirectLegacy(Request $request, ?string $slug = null): RedirectResponse
+    {
+        $destination = $slug === null ? route('frontend.industries') : route('frontend.industries.show', $slug);
+        $query = $request->getQueryString();
+
+        return redirect()->to($destination.($query === null ? '' : '?'.$query), 301);
+    }
+
     public function index(FrontendHero $heroes, FrontendSeo $seo): View
     {
         return view('frontend.pages.solutions-index', [
             'solutions' => Solution::published()->ordered()->get(),
-            'pageSeo' => $seo->forPage('solutions'),
+            'pageSeo' => $seo->forPage('solutions', ['title' => 'Industries | GAGE']),
         ]);
     }
 
