@@ -11,7 +11,7 @@
                 'heading' => [['text' => $solution->title]],
                 'description' => '',
                 'description_class' => 'mt-6 max-w-[680px] text-lg leading-[1.7] text-[#b9bec4]',
-                'eyebrow' => 'INDUSTRIES',
+                'eyebrow' => 'SOLUTIONS',
                 'eyebrow_class' => 'eyebrow',
                 'image' => [
                     'src' => 'assets/about-0.jpg',
@@ -20,7 +20,7 @@
                     'alt' => 'A protective GAGE shield over a Maldives island resort',
                     'class' => 'aspect-[1.45] w-full rounded-[16px] object-cover object-[50%_42%]',
                 ],
-                'breadcrumb' => ['title' => $solution->title, 'parents' => [['label' => 'Industries', 'url' => route('frontend.industries')]], 'class' => 'mb-10 flex gap-3 text-xs text-[#b9bec4]'],
+                'breadcrumb' => ['title' => $solution->title, 'parents' => [['label' => 'Solutions', 'url' => route('frontend.solutions')]], 'class' => 'mb-10 flex gap-3 text-xs text-[#b9bec4]'],
             ],
             $heroContent),
     ])

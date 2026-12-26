@@ -6,7 +6,7 @@ return [
             'title_line_1' => 'Total safety and security for island resorts.',
             'subtitle' => 'Your guests expect to feel safe without ever noticing what keeps them safe. GAGE brings security, fire safety, training and technology together — one partner protecting your island, from the jetty to the back-of-house.',
             'badge' => [
-                'text' => 'INDUSTRIES',
+                'text' => 'SOLUTIONS · RESORTS & HOTELS',
             ],
             'image_alt' => 'A protective GAGE shield over a Maldives island resort',
         ],

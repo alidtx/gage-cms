@@ -88,7 +88,7 @@
                     </svg>
                 </span>
                 <div>
-                    <h3 class="text-[22px] font-bold whitespace-nowrap">Complete Protection</h3>
+                    <h3 class="text-[22px] font-bold whitespace-nowrap">Total Solutions</h3>
                     <p class="mt-1 text-sm leading-5 text-muted">One partner for every layer of protection</p>
                 </div>
             </div>
@@ -220,7 +220,7 @@
                             </path>
                         </svg>
                     </span>
-                    <h3 class="mt-6 text-lg font-bold">Expertly Managed Services</h3>
+                    <h3 class="mt-6 text-lg font-bold">Expertly Managed Solutions</h3>
                     <p class="mt-2 text-sm leading-[1.65] text-muted">Experienced managers oversee every contract,
                         from first assessment to daily delivery.</p>
                 </article>
@@ -246,7 +246,7 @@
     <section id="solutions" class="section container ZoomOutAnimation">
         <p class="eyebrow">
             <span>
-            </span>INDUSTRIES
+            </span>SOLUTIONS
         </p>
         <h2>Protection designed around your<br class="hidden sm:block"> property.</h2>
         <p class="section-intro">Every property has unique security needs. We deliver tailored solutions by bringing together the right expertise to meet your requirements.</p>

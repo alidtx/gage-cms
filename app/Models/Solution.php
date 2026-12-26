@@ -36,6 +36,6 @@ class Solution extends Model
 
     public function detailPath(): string
     {
-        return route('frontend.industries.show', $this->slug, false);
+        return route('frontend.solutions.show', $this->slug, false);
     }
 }

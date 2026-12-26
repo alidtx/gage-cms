@@ -116,12 +116,12 @@
             </div>
         </div>
         <div class="mt-24">
-            <p class="text-xs font-bold tracking-wider text-[#9aa0a7]">INDUSTRIES WE SERVE</p>
+            <p class="text-xs font-bold tracking-wider text-[#9aa0a7]">SOLUTIONS WE DELIVER FOR</p>
             <div class="mt-5 flex flex-wrap gap-3">
-                @forelse($navigationSolutions as $industry)
-                    <a href="{{ $industry->detailPath() }}" class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">{{ $industry->title }}</a>
+                @forelse($navigationSolutions as $solution)
+                    <a href="{{ $solution->detailPath() }}" class="rounded-full border border-[#dfe2e7] px-4 py-2 text-xs font-bold">{{ $solution->title }}</a>
                 @empty
-                    <a href="{{ route('frontend.industries') }}">View industries</a>
+                    <a href="{{ route('frontend.solutions') }}">View solutions</a>
                 @endforelse
             </div>
         </div>
