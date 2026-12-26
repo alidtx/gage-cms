@@ -81,6 +81,18 @@ class SolutionTest extends TestCase
         $this->get($solutions[1]->detailPath())->assertDontSee('Only this solution')->assertSee('Original hero');
     }
 
+    public function test_only_the_footer_limits_solutions_to_the_first_six(): void
+    {
+        Solution::factory()->create(['title' => 'Seventh solution', 'sort_order' => 7]);
+        Solution::factory()->count(6)->create(['sort_order' => 1]);
+
+        $html = $this->get('/about')->assertOk()->getContent();
+        [$beforeFooter, $footer] = explode('<footer ', $html, 2);
+        $this->assertStringContainsString('Seventh solution', $beforeFooter);
+        $this->assertStringNotContainsString('Seventh solution', $footer);
+        $this->assertSame(6, substr_count($footer, '/solutions/'));
+    }
+
     public function test_public_listing_navigation_home_and_sitemap_follow_publication_and_order(): void
     {
         $later = Solution::factory()->create(['title' => 'Later Solution', 'slug' => 'later', 'sort_order' => 9]);
