@@ -90,7 +90,7 @@
             </div>
             <div
                 class="flex flex-col justify-between gap-4 border-t border-[#25282b] py-7 text-[10px] text-[#9aa0a7] sm:flex-row">
-                <p>© {{ date('Y') }} A member of <a href="https://www.mgh.com.mv" class="text-[#9aa0a7] hover:text-white">GAGE Group</a>. All rights reserved.</p>
+                <p>© {{ date('Y') }} A member of <a target="_blank" href="https://www.mgh.com.mv" class="text-[#9aa0a7] hover:text-white">GAGE Group</a>. All rights reserved.</p>
                 <div class="flex gap-7">
                     <a href="{{ route('frontend.privacy-policy') }}">Privacy Policy</a>
                     <a href="mailto:info@gage.com.mv?subject=Terms%20of%20use">Terms of Use</a>
