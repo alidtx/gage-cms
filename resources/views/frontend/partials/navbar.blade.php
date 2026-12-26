@@ -34,5 +34,5 @@
                 <a href="{{ route('frontend.news') }}" @if(request()->routeIs('frontend.news*')) aria-current="page" @endif>News</a>
                 <!-- <a href="mailto:info@gage.com.mv?subject=Careers%20at%20GAGE">Careers</a> -->
                 <a href="{{ route('contact.create') }}" @if(request()->routeIs('contact.create')) aria-current="page" @endif>Contact</a>
-                <a class="header-cta rounded-md bg-black px-6 py-4 text-white" href="{{ route('contact.create') }}">Get Protected Now</a>
+                <a class="header-cta rounded-md bg-black px-6 py-2 text-white" href="{{ route('contact.create') }}">Talk to Our Experts</a>
             </nav>
