@@ -5,7 +5,7 @@
     <header class="site-header sticky top-0 z-40 bg-white">
         <div class="container flex h-[100px] items-center justify-between gap-8">
             <a href="{{ route('frontend.home') }}" aria-label="GAGE home">
-                <img width="270" height="62" decoding="async" class="w-[270px] max-w-[42vw]" alt="GAGE — Experts in Safety &amp; Security"
+                <img width="240" height="62" decoding="async"  alt="GAGE — Experts in Safety &amp; Security"
                     src="{{ asset('assets/GAGE Main Horizontal.png') }}">
             </a>
             <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">
