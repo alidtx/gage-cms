@@ -33,7 +33,17 @@ class FrontendController extends Controller
             return $key === 'projects_clients';
         }) ?? [];
 
-        return view('frontend.pages.home', ['solutionCards' => Solution::published()->ordered()->get(), 'projectsSection' => $projectsSection, 'partners' => $partners, 'entities' => $entities, 'recentNews' => $recentNews, 'heroContent' => $heroes->forPage('home'), 'pageSeo' => $seo->forPage('home')]);
+        return view('frontend.pages.home', [
+            'topbarEmail' => $homePage?->content['contact']['email'] ?? null,
+            'topbarPhone' => $homePage?->content['contact']['phone'] ?? null,
+            'solutionCards' => Solution::published()->ordered()->get(),
+            'projectsSection' => $projectsSection,
+            'partners' => $partners,
+            'entities' => $entities,
+            'recentNews' => $recentNews,
+            'heroContent' => $heroes->forPage('home'),
+            'pageSeo' => $seo->forPage('home'),
+        ]);
     }
 
     public function privacyPolicy(FrontendSeo $seo): View

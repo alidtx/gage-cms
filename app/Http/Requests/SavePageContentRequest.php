@@ -104,6 +104,7 @@ class SavePageContentRequest extends FormRequest
             'content.partners.*' => ['array'],
             'content.contact' => ['sometimes', 'array'],
             'content.contact.email' => ['nullable', 'email', 'max:255'],
+            'content.contact.phone' => ['nullable', 'string', 'max:50', 'regex:/^\+?(?=.*[0-9])[0-9 ().-]+$/'],
             'meta' => ['nullable', 'array'],
             'meta.*' => ['nullable', 'string', 'max:2000'],
             'meta.primary_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],

@@ -9,6 +9,8 @@ const props = defineProps({
 
 const form = useForm({
     site_name: props.globalSetting.site_name ?? '',
+    contact_email: props.globalSetting.contact_email ?? '',
+    contact_phone: props.globalSetting.contact_phone ?? '',
     site_description: props.globalSetting.site_description ?? '',
     site_keywords: props.globalSetting.site_keywords ?? '',
     author: props.globalSetting.author ?? '',
@@ -37,7 +39,7 @@ const handleTwitterImage = (e) => {
 };
 
 const submit = () => {
-    form.put(route('backend.global-settings.update', props.globalSetting.id), {
+    form.transform(data => ({ ...data, _method: 'put' })).post(route('backend.global-settings.update', props.globalSetting.id), {
         preserveScroll: true,
     });
 };
@@ -45,12 +47,12 @@ const submit = () => {
 
 <template>
     <AuthenticatedLayout>
-        <Head title="Global Seo" />
+        <Head title="Global Settings" />
 
         <div id="global" class="p-8">
             <div class="flex items-center justify-between mb-8">
                 <div>
-                    <h2 class="text-2xl font-bold text-gray-800">Global SEO Settings</h2>
+                    <h2 class="text-2xl font-bold text-gray-800">Global Settings</h2>
                     <p class="text-gray-600">Site-wide configuration that applies to all pages</p>
                 </div>
                 <button
@@ -77,6 +79,19 @@ const submit = () => {
                                 class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                             />
                             <p v-if="form.errors.site_name" class="text-xs text-red-500 mt-1">{{ form.errors.site_name }}</p>
+                        </div>
+                        <div>
+                            <label for="contact_email" class="block text-sm font-medium text-gray-700 mb-2">Default GAGE email</label>
+                            <input id="contact_email" v-model="form.contact_email" type="email" required maxlength="255"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+                            <p v-if="form.errors.contact_email" class="text-xs text-red-500 mt-1">{{ form.errors.contact_email }}</p>
+                        </div>
+                        <div>
+                            <label for="contact_phone" class="block text-sm font-medium text-gray-700 mb-2">Default GAGE phone</label>
+                            <input id="contact_phone" v-model="form.contact_phone" type="tel" required maxlength="50"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+                            <p v-if="form.errors.contact_phone" class="text-xs text-red-500 mt-1">{{ form.errors.contact_phone }}</p>
+                            <p class="mt-2 text-xs text-gray-500">The top bar uses these details wherever a page or company leaves the corresponding field blank.</p>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">Site Description</label>

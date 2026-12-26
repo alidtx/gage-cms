@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\GlobalSetting;
 use App\Models\Solution;
 use App\Models\User;
 use App\Services\FrontendSeo;
 use App\Services\FrontendSocialLinks;
+use App\View\Composers\TopbarComposer;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
@@ -30,12 +32,17 @@ class AppServiceProvider extends ServiceProvider
             && $user->id === (int) config('access.user_manager_id'));
 
         Vite::prefetch(concurrency: 3);
+        View::composer('frontend.partials.header', TopbarComposer::class);
         View::composer(['frontend.layouts.app', 'frontend.pages.*'], function (\Illuminate\View\View $view): void {
             $view->with('socialLinks', app(FrontendSocialLinks::class)->all());
         });
         View::composer(['frontend.layouts.app', 'frontend.pages.gage-security'], function (\Illuminate\View\View $view): void {
             $view->with('navigationSolutions', $view->getData()['navigationSolutions'] ?? Solution::published()->ordered()->get(['id', 'title', 'slug']));
-            $view->with('seo', app(FrontendSeo::class)->resolve($view->getData()['pageSeo'] ?? []));
+        });
+        View::composer('frontend.layouts.app', function (\Illuminate\View\View $view): void {
+            $global = GlobalSetting::with(['defaultOgImage', 'defaultTwitterImage'])->orderBy('id')->first() ?? new GlobalSetting;
+            $view->with('globalSetting', $global);
+            $view->with('seo', app(FrontendSeo::class)->resolve($global, $view->getData()['pageSeo'] ?? []));
         });
     }
 }

@@ -205,7 +205,7 @@ const markAllAsRead = () => {
                        <Link v-if="can('backend.global-settings.index')" :href="route('backend.global-settings.index')"
                             class="sub-item flex items-center space-x-3 px-4 py-2.5 rounded-lg text-gray-400 text-sm transition-colors">
                             <i class="fas fa-globe w-4"></i>
-                            <span>Global Setting</span>
+                            <span>Global Settings</span>
                         </Link>
                        
                         <Link v-if="can('backend.basic-seo.index')" :href="route('backend.basic-seo.index')"

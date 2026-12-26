@@ -15,6 +15,8 @@ class UpdateGlobalSettingRequest extends FormRequest
     {
         return [
             'site_name' => ['nullable', 'string', 'max:255'],
+            'contact_email' => ['sometimes', 'required', 'email', 'max:255'],
+            'contact_phone' => ['sometimes', 'required', 'string', 'max:50', 'regex:/^\+?(?=.*[0-9])[0-9 ().-]+$/'],
             'site_description' => ['nullable', 'string'],
             'site_keywords' => ['nullable', 'string'],
 

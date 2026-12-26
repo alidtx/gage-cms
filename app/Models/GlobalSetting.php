@@ -7,8 +7,15 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class GlobalSetting extends Model
 {
+    protected $attributes = [
+        'contact_email' => 'info@gage.com.mv',
+        'contact_phone' => '+960 4009 119',
+    ];
+
     protected $fillable = [
         'site_name',
+        'contact_email',
+        'contact_phone',
         'site_description',
         'site_keywords',
         'author',

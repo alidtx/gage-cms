@@ -59,7 +59,7 @@ watch(() => form.name, name => {
 });
 const isHomePage = computed(() => form.slug === 'home');
 const tab = ref('hero');
-const tabs = ['hero', 'sections', 'team', 'partners', 'maps', 'faq', 'seo', 'raw'];
+const tabs = ['hero', 'sections', 'team', 'partners', ...(props.pageContent.has_topbar_contact ? ['contact'] : []), 'maps', 'faq', 'seo', 'raw'];
 const raw = ref('');
 const rawError = ref('');
 const preview = ref(false);
@@ -198,6 +198,7 @@ function showPreview() {
                                 <div class="grid sm:grid-cols-2 gap-3"><div v-for="(partner, index) in form.content.partners" :key="index" class="border border-gray-200 rounded-xl p-4 space-y-3"><Field v-model="partner.name" label="Name" /><div><p class="text-sm font-medium text-gray-700 mb-2">Logo</p><ImageUpload v-model="partner._photo" :current-url="partner.logo || null" :error="form.errors[`partner_logos.${index}`]" accepted-type="image/jpeg,image/png,image/webp,image/gif" helper-text="JPG, PNG, WebP or GIF, up to 5 MB. Save Changes to upload." /></div><button type="button" @click="form.content.partners.splice(index, 1)" class="text-sm text-red-500">Remove partner</button></div></div>
                             </template>
                             <template v-else-if="tab === 'contact'">
+                                <p class="text-sm text-gray-500">Leave either top bar field blank to use the {{ pageContent.service_title ? 'parent company’s' : 'GAGE' }} contact details.</p>
                                 <div class="grid sm:grid-cols-2 gap-4"><Field v-model="form.content.contact.phone" label="Phone" /><Field v-model="form.content.contact.email" label="Email" type="email" /></div><Field v-model="form.content.contact.address" label="Address" multiline />
                                 <Field v-for="social in ['facebook', 'linkedin', 'instagram']" :key="social" v-model="form.content.contact[social]" :label="social + ' URL'" />
                             </template>

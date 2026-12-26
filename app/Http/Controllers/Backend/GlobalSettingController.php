@@ -14,7 +14,7 @@ class GlobalSettingController extends Controller
 {
     public function index()
     {
-        $globalSetting = GlobalSetting::firstOrCreate([], [
+        $globalSetting = GlobalSetting::orderBy('id')->firstOrCreate([], [
             'site_name' => 'Your Company Name',
             'site_description' => 'Delivering excellence in services across multiple industries with a commitment to quality and innovation.',
             'site_keywords' => 'services, innovation, quality, industry leader',

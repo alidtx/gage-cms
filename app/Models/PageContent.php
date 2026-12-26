@@ -12,6 +12,13 @@ class PageContent extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public const COMPANY_PAGES = [
+        'security' => 'gage_security',
+        'fire-safety' => 'gage_fire_safety',
+        'technology' => 'gage_technology',
+        'training' => 'gage_training_instruction',
+    ];
+
     protected $fillable = ['page', 'name', 'content', 'meta', 'media_id', 'is_active', 'is_featured', 'sort_order'];
 
     protected function casts(): array

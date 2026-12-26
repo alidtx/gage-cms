@@ -61,6 +61,7 @@ class PageContentController extends Controller
             'service_url' => $service?->detailPath(),
             'service_title' => $service?->title,
             ...$pageContent->toArray(),
+            'has_topbar_contact' => $pageContent->page === 'home' || $service !== null || in_array(str_replace('-', '_', $pageContent->page), PageContent::COMPANY_PAGES, true),
             'name' => $pageContent->name ?? $pageContent->page,
             'slug' => $pageContent->page,
             'hero_image_url' => $pageContent->media_id ? route('frontend.page-hero-image', $pageContent) : null,

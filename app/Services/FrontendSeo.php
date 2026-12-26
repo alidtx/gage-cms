@@ -40,9 +40,8 @@ class FrontendSeo
     /** @param array<string, mixed> $overrides
      * @return array<string, mixed>
      */
-    public function resolve(array $overrides = []): array
+    public function resolve(?GlobalSetting $global, array $overrides = []): array
     {
-        $global = GlobalSetting::with(['defaultOgImage', 'defaultTwitterImage'])->orderBy('id')->first();
         $basic = request()->routeIs('frontend.home')
             ? BasicSeo::with('seoImage')->orderBy('id')->first()
             : null;
