@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\GlobalSetting;
+use App\Models\Industry;
 use App\Models\Solution;
 use App\Models\User;
 use App\Services\FrontendSeo;
@@ -33,6 +34,9 @@ class AppServiceProvider extends ServiceProvider
 
         Vite::prefetch(concurrency: 3);
         View::composer('frontend.partials.header', TopbarComposer::class);
+        View::composer('frontend.partials.navbar', function (\Illuminate\View\View $view): void {
+            $view->with('navigationIndustries', $view->getData()['navigationIndustries'] ?? Industry::published()->orderBy('id')->get(['id', 'title', 'slug']));
+        });
         View::composer(['frontend.layouts.app', 'frontend.pages.*'], function (\Illuminate\View\View $view): void {
             $view->with('socialLinks', app(FrontendSocialLinks::class)->all());
         });

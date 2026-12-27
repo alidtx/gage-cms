@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Industry;
 use App\Models\Service;
 use App\Models\SiteMap;
 use App\Models\Solution;
@@ -96,6 +97,7 @@ class SiteMapService
 
         if ($type === 'Static Pages') {
             $paths = [...$paths, route('frontend.solutions', [], false), ...Solution::published()->ordered()->get()->map(fn (Solution $solution) => $solution->detailPath())->all()];
+            $paths = [...$paths, route('frontend.industries', [], false), ...Industry::published()->orderBy('id')->get(['slug'])->map(fn (Industry $industry) => $industry->detailPath())->all()];
         }
 
         return array_values(array_unique($paths));

@@ -68,6 +68,16 @@ enum PermissionEnum: string
     case SolutionsDelete = 'solutions.delete';
     #[Description('Set up solution page content')]
     case SolutionsPage = 'solutions.page';
+    #[Description('View industries')]
+    case IndustriesView = 'industries.view';
+    #[Description('Create industries')]
+    case IndustriesCreate = 'industries.create';
+    #[Description('Update industries')]
+    case IndustriesUpdate = 'industries.update';
+    #[Description('Delete industries')]
+    case IndustriesDelete = 'industries.delete';
+    #[Description('Set up industry page content')]
+    case IndustriesPage = 'industries.page';
 
     #[Description('View pages')]
     case PagesView = 'pages.view';
@@ -226,6 +236,11 @@ enum PermissionEnum: string
             self::SolutionsUpdate => ['backend.solutions.update'],
             self::SolutionsDelete => ['backend.solutions.destroy'],
             self::SolutionsPage => ['backend.solutions.page'],
+            self::IndustriesView => ['backend.industries.index'],
+            self::IndustriesCreate => ['backend.industries.store'],
+            self::IndustriesUpdate => ['backend.industries.update'],
+            self::IndustriesDelete => ['backend.industries.destroy'],
+            self::IndustriesPage => ['backend.industries.page'],
             self::PagesView => ['backend.pages.index', 'backend.pages.image'],
             self::PagesCreate => ['backend.pages.store'],
             self::PagesUpdate => ['backend.pages.update', 'backend.pages.edit'],

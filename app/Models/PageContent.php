@@ -26,6 +26,11 @@ class PageContent extends Model
         return ['content' => 'array', 'meta' => 'array', 'is_active' => 'boolean', 'is_featured' => 'boolean', 'sort_order' => 'integer'];
     }
 
+    public function industry(): HasOne
+    {
+        return $this->hasOne(Industry::class);
+    }
+
     public function solution(): HasOne
     {
         return $this->hasOne(Solution::class);

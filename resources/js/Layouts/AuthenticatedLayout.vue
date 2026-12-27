@@ -143,6 +143,7 @@ const markAllAsRead = () => {
                     <i class="fas fa-concierge-bell w-5" aria-hidden="true"></i><span>Service</span>
                 </Link>
                 <Link v-if="can('backend.solutions.index')" :href="route('backend.solutions.index')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-200 hover:bg-gray-700" :class="{ 'bg-gray-700': route().current('backend.solutions.*') }"><i class="fas fa-layer-group w-5" aria-hidden="true"></i><span>Solutions</span></Link>
+                <Link v-if="can('backend.industries.index')" :href="route('backend.industries.index')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-200 hover:bg-gray-700" :class="{ 'bg-gray-700': route().current('backend.industries.*') }"><i class="fas fa-industry w-5" aria-hidden="true"></i><span>Industries</span></Link>
                 <div v-if="programMenu.some(allowed)">
                     <button type="button" class="dropdown-trigger sidebar-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 transition-colors"
                         :aria-expanded="isOpen('programs')" aria-controls="program-settings-menu"

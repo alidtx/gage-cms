@@ -21,7 +21,7 @@ class PageContentController extends Controller
         $filters = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
         ]);
-        $query = PageContent::with('solution');
+        $query = PageContent::with(['solution', 'industry']);
         if (! empty($filters['search'])) {
             $query->where(function ($query) use ($filters): void {
                 $query->where('name', 'like', '%'.$filters['search'].'%')
@@ -53,11 +53,14 @@ class PageContentController extends Controller
         $service = Service::with('entity')->where('page_content_id', $pageContent->id)->first();
 
         $solution = $pageContent->solution;
+        $industry = $pageContent->industry;
 
         return [
             'solution_url' => $solution?->detailPath(),
             'solution_title' => $solution?->title,
-            'solution_sections' => $solution ? config('solutions.template.sections') : [],
+            'industry_title' => $industry?->title,
+            'industry_url' => $industry?->detailPath(),
+            'solution_sections' => $solution || $industry ? config('solutions.template.sections') : [],
             'service_url' => $service?->detailPath(),
             'service_title' => $service?->title,
             ...$pageContent->toArray(),

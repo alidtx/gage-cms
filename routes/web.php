@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\DivisionController;
 use App\Http\Controllers\Backend\EntityController;
 use App\Http\Controllers\Backend\GlobalSettingController;
+use App\Http\Controllers\Backend\IndustryController as BackendIndustryController;
 use App\Http\Controllers\Backend\IslandReachSettingController;
 use App\Http\Controllers\Backend\NewsCategoryController;
 use App\Http\Controllers\Backend\NewsController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\Frontend\EntityImageController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Frontend\IndustryController;
 use App\Http\Controllers\Frontend\PageHeroImageController;
 use App\Http\Controllers\Frontend\ProgrammeController;
 use App\Http\Controllers\Frontend\SeoImageController;
@@ -61,6 +63,8 @@ Route::get('/page-hero-images/{pageContent}', PageHeroImageController::class)->n
 Route::get('/seo-images/{media}', SeoImageController::class)->name('frontend.seo-image');
 Route::get('/solutions', [SolutionController::class, 'index'])->name('frontend.solutions');
 Route::get('/solutions/{slug}', [SolutionController::class, 'show'])->name('frontend.solutions.show');
+Route::get('/industries', [IndustryController::class, 'index'])->name('frontend.industries');
+Route::get('/industries/{slug}', [IndustryController::class, 'show'])->name('frontend.industries.show');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified', CheckCmsAccess::class])->name('dashboard');
 
@@ -145,6 +149,8 @@ Route::middleware(['auth', CheckCmsAccess::class])
         Route::get('/services/{service}/image', [ServiceController::class, 'image'])->name('services.image');
         Route::post('/solutions/{solution}/page', [App\Http\Controllers\Backend\SolutionController::class, 'page'])->name('solutions.page');
         Route::resource('solutions', App\Http\Controllers\Backend\SolutionController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::post('/industries/{industry}/page', [BackendIndustryController::class, 'page'])->name('industries.page');
+        Route::resource('industries', BackendIndustryController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('services', ServiceController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('programs', ProgramController::class)->parameters(['programs' => 'program'])->only(['index', 'store', 'update', 'destroy']);
         Route::resource('divisions', DivisionController::class)->parameters(['divisions' => 'division'])->only(['index', 'store', 'update', 'destroy']);
