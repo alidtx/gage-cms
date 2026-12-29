@@ -20,8 +20,26 @@
             @if(!empty($hero['eyebrow']))
                 <p class="{{ $hero['eyebrow_class'] ?? 'eyebrow' }}"><span aria-hidden="true"></span>{{ $hero['eyebrow'] }}</p>
             @endif
-            <h1 class="{{ $hero['heading_class'] ?? 'mt-6 text-[40px] font-bold leading-[1.12] sm:text-[56px]' }}">@foreach($hero['heading'] as $line){{ $line['text'] }}@if(!$loop->last)<br class="{{ $line['break_class'] ?? '' }}"> @endif
-            @endforeach</h1>
+            @if($variant === 'home')
+                @php
+                    $headingText = implode("\n", array_column($hero['heading'], 'text'));
+                    $headingLines = preg_split('/\R/u', $headingText);
+                    $letterIndex = 0;
+                @endphp
+                <h1 class="{{ $hero['heading_class'] ?? '' }}" aria-label="{{ $headingText }}">
+                    @foreach($headingLines as $headingLine)
+                        <span class="block" aria-hidden="true">
+                            @foreach(preg_split('/\s+/u', $headingLine, -1, PREG_SPLIT_NO_EMPTY) as $word)
+                                @php(preg_match_all('/\X/u', $word, $letters))
+                                <span class="hero-word">@foreach($letters[0] as $letter)<span style="--i: {{ $letterIndex++ }}">{{ $letter }}</span>@endforeach</span>
+                            @endforeach
+                        </span>
+                    @endforeach
+                </h1>
+            @else
+                <h1 class="{{ $hero['heading_class'] ?? 'mt-6 text-[40px] font-bold leading-[1.12] sm:text-[56px]' }}">@foreach($hero['heading'] as $line){{ $line['text'] }}@if(!$loop->last)<br class="{{ $line['break_class'] ?? '' }}"> @endif
+                @endforeach</h1>
+            @endif
             @if(!empty($hero['description']))
                 <p class="{{ $hero['description_class'] ?? 'mt-6 text-lg leading-[1.7] text-white/80' }}">{{ $hero['description'] }}</p>
             @endif
