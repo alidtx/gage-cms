@@ -91,7 +91,7 @@
     </section>
     <section class="container pb-[120px]">
         <p class="eyebrow"><span></span>OUR CLIENTS</p>
-        <h2>Our satisfied clients.</h2>
+        <h2>Trusted by Leading Organisations.</h2>
         <p class="section-intro">Leading resorts, hotels, banks and institutions across the Maldives trust GAGE with
             their protection.</p>
         <div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6" aria-label="Client logos">
@@ -419,13 +419,13 @@
         <div
             class="mt-[120px] flex flex-col justify-between gap-9 rounded-[24px] bg-black px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
             <div>
-                <h2 class="!mt-0">Your property could be next</h2>
+                <h2 class="!mt-0">Let's Build a Safer Future Together.</h2>
                 <p class="mt-5 max-w-[740px] text-base leading-7 text-white/70">Tell us what you need to protect.
                     Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
                     training and technology and give you a clear proposal.</p>
             </div>
             <div class="flex flex-col gap-3 lg:min-w-[320px]"><a href="./conact.html#enquiry"
-                    class="button button-light">Get Protected Now<svg width="17" height="17" viewBox="0 0 24 24"
+                    class="button button-light">Talk to our experts<svg width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg></a><a href="tel:+9603304055" class="button button-outline">Call +960 330 4055<svg

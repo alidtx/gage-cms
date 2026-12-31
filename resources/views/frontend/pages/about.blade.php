@@ -38,9 +38,13 @@
                 <h2>Mr. Abdulla Riyaz</h2>
                 <p class="mt-3 text-base font-bold leading-7 text-[#2430ce]">Founder and Chairman</p>
                 <div class="mt-6 space-y-5 text-sm leading-[1.8] text-muted">
-                    Mr. Abdulla Riyaz is a former Commissioner of Police with nearly 25 years of service in the Maldives Police Service, followed by 10 years as a Member of Parliament.
-                    <p>Drawing on his extensive experience in law enforcement and public safety, he founded GAGE in 2010 with a vision to deliver professional and reliable solutions in Security, Health & Safety and Fire Safety.</p>
-                    <p>As Founder and Chairman, he continues to lead the organisation’s strategic growth and development. He also serves as President of the Maldives Association for Fire Safety and Security Industry (MAFSSI).</p>
+
+                        <p>Mr. Abdulla Riyaz is the founder and Chairman of GAGE, bringing extensive experience in law enforcement, national security and public service.
+                        A former Commissioner of Police, he served nearly 25 years in the Maldives Police Service, followed by 10 years as a Member of Parliament.</p>
+
+                        <p> He founded GAGE in 2010 with a vision to elevate professional standards within the Maldives' security and safety industry.
+                        Under his leadership, GAGE has evolved into a diversified organisation delivering integrated security, fire safety, training and technology solutions.</p>
+
                 </div>
             </div>
         </div>
