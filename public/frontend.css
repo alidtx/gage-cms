@@ -95,6 +95,38 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
 .project-atoll:last-child { border-bottom: 0; }
 .project-atoll:hover, .project-atoll[aria-pressed="true"] { background: #fbf0f2; color: #d51030; }
 .project-atoll:focus-visible { outline: 2px solid #d51030; outline-offset: -2px; }
+.project-enquiry {
+    margin-top: clamp(48px, 8vw, 120px);
+    padding: clamp(22px, 2.6vw, 40px);
+    border-radius: 24px;
+    background: #142433;
+    color: #fff;
+}
+.section .project-enquiry h2 {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 46px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+.project-enquiry p {
+    margin: clamp(16px, 2vw, 30px) 0 24px;
+    font-size: 20px;
+    line-height: 1.65;
+    color: #ededed;
+}
+.project-enquiry a {
+    display: block;
+    padding: 9px 56px;
+    border-radius: 999px;
+    background: #ededed;
+    color: #111;
+    text-align: center;
+  
+}
+.project-enquiry a:hover { background: #fff; }
+.project-enquiry a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
 .project-map-art { transform-origin: var(--map-focus-x, 50%) var(--map-focus-y, 50%); }
 @media (prefers-reduced-motion: no-preference) {
     .project-map-art.is-zooming { animation: project-map-zoom 650ms ease-out; }

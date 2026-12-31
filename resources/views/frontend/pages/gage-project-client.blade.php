@@ -416,23 +416,10 @@
                     class="max-h-full max-w-full object-contain" loading="lazy">
             </div>
         </div>
-        <div
-            class="mt-[120px] flex flex-col justify-between gap-9 rounded-[24px] bg-black px-9 py-16 text-white lg:flex-row lg:items-center lg:px-16">
-            <div>
-                <h2 class="!mt-0">Let's Build a Safer Future Together.</h2>
-                <p class="mt-5 max-w-[740px] text-base leading-7 text-white/70">Tell us what you need to protect.
-                    Our team will recommend the right mix of security,<br class="hidden xl:block"> fire safety,
-                    training and technology and give you a clear proposal.</p>
-            </div>
-            <div class="flex flex-col gap-3 lg:min-w-[320px]"><a href="./conact.html#enquiry"
-                    class="button button-light">Talk to our experts<svg width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M5 12h14m-6-6 6 6-6 6" />
-                    </svg></a><a href="tel:+9603304055" class="button button-outline">Call +960 330 4055<svg
-                        width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" aria-hidden="true">
-                        <path d="M5 12h14m-6-6 6 6-6 6" />
-                    </svg></a></div>
+        <div class="project-enquiry">
+            <h2>Let's Build a Safer Future Together.</h2>
+            <p class="text-base leading-7 text-muted">Whether you are developing a new resort, managing critical infrastructure or enhancing the safety and security of your existing operations, GAGE has the expertise to support you.</p>
+            <a href="{{ route('contact.create') }}#enquiry">Discuss Your Project</a>
         </div>
     </section>
 @endsection
