@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('content')
 <section class="section container">
-    <p class="eyebrow"><span></span>INDUSTRIES</p>
+    <p class="eyebrow py-3"><span></span>INDUSTRIES</p>
     <h1 class="text-4xl font-bold">Industries we serve</h1>
     <p class="section-intro">Explore security, fire safety, training and technology for your industry.</p>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
