@@ -4,9 +4,7 @@
     <p class="eyebrow py-3"><span></span>INDUSTRIES</p>
     <h1 class="text-4xl font-bold">Industries we serve</h1>
     <p class="section-intro">Specialised expertise. Integrated solutions.
-
 GAGE delivers integrated security, fire safety, professional training and technology solutions tailored to the unique requirements of each industry.
-
 From luxury resorts and private islands to financial institutions, industrial facilities and critical infrastructure, we help organisations protect their people, assets and operations across the Maldives.</p>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($navigationIndustries as $industry)
