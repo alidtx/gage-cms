@@ -310,8 +310,11 @@
     </section>
     <section class="section container pb-0" aria-labelledby="mafssi-heading">
         <div class="mafssi-membership">
-            <h2 id="mafssi-heading">Founding Member <span>– MAFSSI</span></h2>
-            <p>GAGE is a proud founding member of the Maldives Association of Fire, Safety &amp; Security Industry (MAFSSI), reflecting our commitment to advancing industry standards, promoting professional excellence and strengthening collaboration towards a safer and more secure Maldives.</p>
+            <img src="{{ asset('assets/mafssi.png') }}" alt="MAFSSI" width="1024" height="1024" loading="lazy">
+            <div>
+                <h2 id="mafssi-heading">Founding Member <span style="color: #FA0007; font-weight: 700;">– MAFSSI</span></h2>
+                <p>GAGE is a proud founding member of the Maldives Association of Fire, Safety &amp; Security Industry (MAFSSI), reflecting our commitment to advancing industry standards, promoting professional excellence and strengthening collaboration towards a safer and more secure Maldives.</p>
+            </div>
         </div>
     </section>
 
