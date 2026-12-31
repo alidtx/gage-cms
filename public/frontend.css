@@ -228,6 +228,22 @@ body:has(.home-hero) #contact { padding-bottom: var(--home-section-space); }
 
 /* About page uses the same responsive section spacing as Home. */
 body:has(.about-hero) { --about-section-space: 40px; }
+.mafssi-membership {
+    padding: clamp(24px, 4vw, 56px);
+    border-radius: 16px;
+    background: #151619;
+    color: #fff;
+}
+.mafssi-membership h2 span { color: #e6c486; }
+.section .mafssi-membership h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+.mafssi-membership h2 span { white-space: nowrap; }
+.mafssi-membership p { margin: 16px 0 0; color: #d7d9df; line-height: 1.75; }
+
 body:has(.about-hero) #main-content > .section,
 body:has(.about-hero) #main-content > section > .section { padding-block: var(--about-section-space); }
 body:has(.about-hero) #main-content > .section.pb-0 { padding-bottom: 0; }
