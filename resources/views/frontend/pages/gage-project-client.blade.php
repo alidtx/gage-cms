@@ -418,7 +418,7 @@
         </div>
         <div class="project-enquiry">
             <h2>Let's Build a Safer Future Together.</h2>
-            <p class="text-base leading-7 text-muted">Whether you are developing a new resort, managing critical infrastructure or enhancing the safety and security of your existing operations, GAGE has the expertise to support you.</p>
+            <p class="py-4 max-w-[740px] text-base leading-7 text-[#b9bec4]">Whether you are developing a new resort, managing critical infrastructure or enhancing the safety and security of your existing operations, GAGE has the expertise to support you.</p>
             <a href="{{ route('contact.create') }}#enquiry">Discuss Your Project</a>
         </div>
     </section>

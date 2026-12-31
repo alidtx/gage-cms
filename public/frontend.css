@@ -109,12 +109,7 @@ body:is([data-company-theme="security"], [data-company-theme="fire-safety"], [da
     font-weight: 600;
     letter-spacing: -.02em;
 }
-.project-enquiry p {
-    margin: clamp(16px, 2vw, 30px) 0 24px;
-    font-size: 20px;
-    line-height: 1.65;
-    color: #ededed;
-}
+
 .project-enquiry a {
     display: block;
     padding: 9px 56px;
