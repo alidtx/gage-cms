@@ -1,10 +1,10 @@
 <div class="bg-black text-white">
     <div class="topbar-content container flex min-h-10 items-center justify-between gap-4 text-[12px] font-semibold">
-        <div class="flex items-center gap-6">
+        <div class="topbar-contacts flex items-center gap-6">
             <a class="flex items-center gap-2" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">
                 <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ $phone }}
             </a>
-            <a href="mailto:{{ $email }}" class="hidden items-center gap-2 sm:flex">
+            <a href="mailto:{{ $email }}" class="flex items-center gap-2">
                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     class="lucide lucide-mail">
@@ -18,7 +18,7 @@
             @include('frontend.components.weather-forecast')
         @endif
         <a href="https://shop.gage.com.mv" target="_blank" rel="noreferrer" class="flex items-center gap-1">
-            <span class="hidden md:inline">Shop at gage store</span>
+            <span>Shop at GAGE Store</span>
         </a>
     </div>
 </div>
