@@ -23,12 +23,14 @@ class SolutionTest extends TestCase
         $this->post(route('backend.solutions.store'), [])->assertRedirect(route('login'));
         $this->actingAs(User::factory()->cmsManager()->create());
         $data = ['title' => 'Banks and Missions', 'slug' => '', 'short_description' => 'Tailored protection.', 'sort_order' => 3, 'is_active' => false];
-        $this->post(route('backend.solutions.store'), [...$data, 'image' => UploadedFile::fake()->image('bank.png')])->assertSessionHasNoErrors()->assertRedirect(route('backend.solutions.index'));
+        $icon = UploadedFile::fake()->createWithContent('bank.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>');
+        $this->post(route('backend.solutions.store'), [...$data, 'image' => $icon])->assertSessionHasNoErrors()->assertRedirect(route('backend.solutions.index'));
         $solution = Solution::firstOrFail();
         $this->assertSame('banks-and-missions', $solution->slug);
         $this->assertFalse($solution->pageContent->is_active);
         $this->assertCount(5, $solution->pageContent->content['sections']);
         Storage::disk('public')->assertExists($solution->image_path);
+        $this->assertStringEndsWith('.svg', $solution->image_path);
         $this->get($solution->detailPath())->assertNotFound();
         $this->post(route('backend.solutions.page', $solution))->assertRedirect(route('backend.pages.edit', $solution->page_content_id));
         $this->get(route('backend.pages.edit', $solution->page_content_id))->assertInertia(fn (Assert $page) => $page->where('pageContent.solution_title', $solution->title)->where('pageContent.solution_url', '/solutions/banks-and-missions')->has('pageContent.solution_sections', 5));
@@ -50,8 +52,34 @@ class SolutionTest extends TestCase
         $data = ['title' => 'Another', 'sort_order' => 0, 'is_active' => false];
         $this->post(route('backend.solutions.store'), [...$data, 'slug' => 'banks'])->assertSessionHasErrors('slug');
         $this->post(route('backend.solutions.store'), [...$data, 'slug' => '../private', 'image' => UploadedFile::fake()->create('icon.svg', 1, 'image/svg+xml')])->assertSessionHasErrors(['slug', 'image']);
+        foreach ([
+            UploadedFile::fake()->image('photo.png'),
+            UploadedFile::fake()->createWithContent('invalid.svg', '<svg><script>alert(1)</script></svg>'),
+            UploadedFile::fake()->createWithContent('large.svg', '<svg>'.str_repeat(' ', 65536).'</svg>'),
+        ] as $file) {
+            $this->post(route('backend.solutions.store'), [...$data, 'image' => $file])->assertSessionHasErrors('image');
+        }
         $this->assertDatabaseCount('solutions', 1);
         $this->assertSame('banks', $solution->fresh()->slug);
+    }
+
+    public function test_existing_solution_photo_is_kept_until_replaced_with_an_svg_icon(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->cmsManager()->create());
+        $photo = 'solutions/old.png';
+        Storage::disk('public')->put($photo, 'existing photo');
+        $solution = Solution::factory()->create(['image_path' => $photo]);
+        $url = route('backend.solutions.update', $solution);
+        $data = ['title' => 'Hotels', 'sort_order' => 0, 'is_active' => true];
+        $this->put($url, $data)->assertSessionHasNoErrors();
+        $this->get('/solutions')->assertSee($photo, false);
+        $icon = UploadedFile::fake()->createWithContent('hotel.svg', '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h12"/></svg>');
+        $this->put($url, [...$data, 'image' => $icon])->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($photo);
+        $path = $solution->refresh()->image_path;
+        $this->get('/solutions')->assertOk()->assertSee($path, false);
+        $this->get('/')->assertOk()->assertSee($path, false);
     }
 
     public function test_initial_solutions_copy_existing_content_independently_and_import_is_idempotent(): void

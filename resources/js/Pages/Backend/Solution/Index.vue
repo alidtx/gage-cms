@@ -1,23 +1,28 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import ImageUpload from '@/Components/ImageUpload.vue';
+import SectionIcon from '../PageContent/SectionIcon.vue';
 import Field from '../Entity/EntityField.vue';
 import { Head, Link, useForm, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 const props = defineProps({ solutions: Array });
 const editing = ref(null);
-const imageUrl = ref(null);
-const form = useForm({ title: '', slug: '', short_description: '', sort_order: 0, is_active: false, image: null, remove_image: false });
+const iconEntry = ref({ icon: '', _icon: null });
+const form = useForm({ title: '', slug: '', short_description: '', sort_order: 0, is_active: false });
 watch(() => form.title, title => { if (!editing.value) form.slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); });
 function edit(solution) {
     editing.value = solution.id;
     for (const key of ['title', 'slug', 'short_description', 'sort_order', 'is_active']) form[key] = solution[key] ?? '';
-    form.image = null; form.remove_image = false; imageUrl.value = solution.image_url;
+    iconEntry.value = { icon: solution.image_url || '', _icon: null };
     form.clearErrors(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function reset() { editing.value = null; imageUrl.value = null; form.reset(); form.clearErrors(); }
+function reset() { editing.value = null; iconEntry.value = { icon: '', _icon: null }; form.reset(); form.clearErrors(); }
 function save() {
-    form.transform(data => ({ ...data, _method: editing.value ? 'put' : 'post' })).post(editing.value ? route('backend.solutions.update', editing.value) : route('backend.solutions.store'), { forceFormData: true, preserveScroll: true, onSuccess: reset });
+    form.transform(data => ({
+        ...data,
+        _method: editing.value ? 'put' : 'post',
+        image: iconEntry.value._icon,
+        remove_image: !iconEntry.value.icon && !iconEntry.value._icon,
+    })).post(editing.value ? route('backend.solutions.update', editing.value) : route('backend.solutions.store'), { forceFormData: true, preserveScroll: true, onSuccess: reset });
 }
 function remove(solution) {
     if (confirm('Remove ' + solution.title + ' from the website?')) router.delete(route('backend.solutions.destroy', solution.id));
@@ -33,7 +38,7 @@ function remove(solution) {
             <div class="grid gap-4 sm:grid-cols-2"><Field v-model="form.title" label="Title" /><Field v-model="form.slug" label="Slug" /></div>
             <Field v-model="form.short_description" label="Short description (up to 500 characters)" multiline />
             <div class="grid gap-4 sm:grid-cols-2"><Field v-model="form.sort_order" label="Sort order" type="number" /><label class="flex items-center gap-2"><input v-model="form.is_active" type="checkbox" class="rounded"> Active / published</label></div>
-            <div><p class="text-sm mb-2">Listing image (optional)</p><ImageUpload v-model="form.image" :current-url="form.remove_image ? null : imageUrl" /><button v-if="imageUrl || form.image" type="button" @click="form.image = null; form.remove_image = true" class="mt-2 text-sm text-red-500">Remove image</button></div>
+            <SectionIcon :key="editing" :entry="iconEntry" :current-url="iconEntry.icon" />
             <ul v-if="Object.keys(form.errors).length" role="alert" class="text-sm text-red-600"><li v-for="(error, field) in form.errors" :key="field">{{ error }}</li></ul>
             <div class="flex justify-end gap-3"><button type="button" @click="reset" class="px-4 py-2 rounded-xl bg-gray-100">{{ editing ? 'Cancel' : 'Reset' }}</button><button :disabled="form.processing" class="px-5 py-2 rounded-xl bg-blue-600 text-white disabled:opacity-50">{{ form.processing ? 'Saving…' : 'Save solution' }}</button></div>
         </form>

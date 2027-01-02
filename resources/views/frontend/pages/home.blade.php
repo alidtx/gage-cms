@@ -253,7 +253,9 @@
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             @foreach($solutionCards as $solution)
                 <article class="flex flex-col rounded-[14px] border border-[#dfe2e7] p-6">
-                    @if($solution->image_path)
+                    @if(str_ends_with($solution->image_path ?? '', '.svg'))
+                        <span class="icon-box"><img src="{{ Storage::disk('public')->url($solution->image_path) }}" alt="" width="32" height="32" loading="lazy"></span>
+                    @elseif($solution->image_path)
                         <img src="{{ Storage::disk('public')->url($solution->image_path) }}" alt="{{ $solution->title }}" class="mb-4 aspect-video w-full rounded-lg object-cover" loading="lazy">
                     @else
                         <span class="icon-box">@include('frontend.components.section-icon', ['icon' => match($solution->slug) { 'resorts-hotels' => 'hotel', 'banks-diplomatic-missions' => 'bank', 'industrial-fuel-utilities' => 'factory', default => 'building' }])</span>

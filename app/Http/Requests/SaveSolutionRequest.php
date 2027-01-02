@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\StaticSvg;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -28,8 +29,13 @@ class SaveSolutionRequest extends FormRequest
             'short_description' => ['nullable', 'string', 'max:500'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:2147483647'],
             'is_active' => ['required', 'boolean'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+            'image' => ['bail', 'nullable', 'file', 'max:64', 'extensions:svg', new StaticSvg],
             'remove_image' => ['sometimes', 'boolean'],
         ];
+    }
+
+    public function attributes(): array
+    {
+        return ['image' => 'SVG icon'];
     }
 }

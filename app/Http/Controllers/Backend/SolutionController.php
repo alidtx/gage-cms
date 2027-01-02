@@ -8,6 +8,8 @@ use App\Models\Solution;
 use App\Services\SolutionContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,7 +50,11 @@ class SolutionController extends Controller
         $solution->fill($request->safe()->only(['title', 'slug', 'short_description', 'sort_order']));
         $oldImage = $solution->image_path;
         if ($request->hasFile('image')) {
-            $solution->image_path = $request->file('image')->store('solutions/'.$solution->id, 'public');
+            $path = $request->file('image')->storeAs('solutions/'.$solution->id, Str::uuid().'.svg', 'public');
+            if (! $path) {
+                throw ValidationException::withMessages(['image' => 'The SVG icon could not be saved.']);
+            }
+            $solution->image_path = $path;
         } elseif ($request->boolean('remove_image')) {
             $solution->image_path = null;
         }
